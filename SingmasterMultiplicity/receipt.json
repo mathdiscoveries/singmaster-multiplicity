@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "pure_init_fast_path": false,
   "verify_file": "SingmasterMultiplicity/Verify.lean",
   "declarations_verified": 323,
   "axioms_stdout_sha256": "2daa7b5b8942e94c2cc342cd0c7675455803243b32038c7e500a70d670da513f",
@@ -2493,7 +2492,6 @@
         "statement": "SingmasterMultiplicity.pellM 1 ≠ 11"
       }
     ],
-    "bridges": [],
     "cited_hypotheses": [
       "SingmasterMultiplicity.HighColCensus10Pow30"
     ],
