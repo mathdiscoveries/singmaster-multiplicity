@@ -22,17 +22,17 @@
       "path": "SingmasterMultiplicity/fidelity.json",
       "source_sha256": "15271c39d90f6b56937e5ca376a62ff8893a476f462ed4786425492da7fa2ee5",
       "source_lines": 830,
-      "reader_sha256": "433cee5cd4db0367beacffcce7284b4f7639b8579b7b26001221504b1f88b509",
-      "reader_lines": 821,
-      "summary": "6 internal workflow fields removed"
+      "reader_sha256": "85fc8b41ed662823769e47e6290d9567063130658189f5fe83984420e5f16497",
+      "reader_lines": 760,
+      "summary": "12 internal workflow fields removed"
     },
     {
       "path": "SingmasterMultiplicity/receipt.json",
       "source_sha256": "35cef407cf56561ea2079b680babae2cbd485be2c876ecf03fbc7c94e68069a7",
       "source_lines": 3852,
-      "reader_sha256": "e689932c501ba81d75b7dc7d5dae3e64506f7bf4fb349e6384075e87982d8cdb",
-      "reader_lines": 3848,
-      "summary": "4 internal workflow fields removed"
+      "reader_sha256": "f94f26f0c67e09197ed6d61b7564373dab52d7e61c7e988fe8a65b6077203364",
+      "reader_lines": 3843,
+      "summary": "9 internal workflow fields removed"
     },
     {
       "path": "lake-manifest.json",
@@ -40,14 +40,6 @@
       "source_lines": 96,
       "reader_sha256": "72302427e098f22cea8cf644f7b7eec33f372956ab73ce450f0a2d6d6d7dcb55",
       "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
-    },
-    {
-      "path": "swh-archive.json",
-      "source_sha256": "13dfe9a4f25df1860f76f0e85c7119eca0226f163e702b72dd730f0f7cb41d1c",
-      "source_lines": 8,
-      "reader_sha256": "aa966d8d2b7d95fb4d9b9c90322587ffb6b0b3b5852d31ba1e31d76cb550c4b6",
-      "reader_lines": 8,
       "summary": "1 internal workflow field removed"
     }
   ]

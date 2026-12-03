@@ -416,7 +416,6 @@
       }
     ]
   },
-  "fidelity_evidence_sha256": "11156200df29f0517792ddc1429336bbabdcc37f3ad7ff7289fa4946abb8d254",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1054,8 +1053,7 @@
     ],
     "custom_definition_count": 306,
     "spec_comparator_checked": 73,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
@@ -2496,7 +2494,6 @@
       }
     ],
     "bridges": [],
-    "packet_sha256": "ded3fca95f05d0bb0bcd0a4190a1c1a99f185a3630a0fdb0e6318af70947b485",
     "cited_hypotheses": [
       "SingmasterMultiplicity.HighColCensus10Pow30"
     ],
@@ -2512,7 +2509,6 @@
   "target": "SingmasterMultiplicity",
   "spec_file": "Challenge.lean",
   "sanity_file": "SingmasterMultiplicity/Sanity.lean",
-  "source_doc": "lean/sources/claims.md",
   "source_files": 8,
   "sources_sha256": "7d1a13cbdf8769e93180b94b95e39e3eb616308174b71eacdbe9bb9cf254a049",
   "per_file_sha256": {
@@ -3754,8 +3750,7 @@
   "fidelity_mode": true,
   "fidelity_graded": true,
   "audit": {
-    "ok": true,
-    "file": "audit.md"
+    "ok": true
   },
   "sanity": {
     "ok": true,
