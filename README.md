@@ -1,0 +1,33 @@
+# Singmaster's Conjecture Fixed-Shift Classification, Diagonal Runge Barrier, Curve Smoothness, and Multiplicity Cap
+
+Lean 4 (`v4.35.0`) + Mathlib (`v4.35.0`) formalization for `singmaster-multiplicity` (`SingmasterMultiplicity`).
+
+> **Disclosure:** Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof. General Singmaster's Conjecture (`N(t) = O(1)`) remains open.
+
+## Scope & Compared Results (`55` Compared Theorems)
+
+`Challenge.lean` and `Solution.lean` (`comparator.json`) expose **55 compared theorems** (zero `sorry` outside `Challenge.lean`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only):
+
+1. **Multiplicity `N(t)`, Exact Small Values, & `(1, 1)` Infinite Family:** Unconditional finiteness of `binomSolutions t`, exact values `N(3003) = 8`, `N(120) = 6`, `N(210) = 6`, fixed-shift polynomial equivalence, Pell hyperbola characterization of `(1, 1)`, and the Lind–Singmaster–Tovey Fibonacci–Pell family yielding infinitely many integers with `N(t) ≥ 6`.
+2. **Shift Monotonicity, Smoothness at Infinity, Zero `ℂ`-Lines & Polynomial Parametrizations, & Slope Degree Dichotomy:** Strict monotonicity of the binomial shift ratio on `[d + e - 1, ∞)` for all `d ≥ 0, e ≥ 1, k > 0`, absence of vertical `ℂ`-lines on `C_{d,e}` (`d ≥ 0, e ≥ 1`), and for all positive integers `d, e ≥ 1`: simplicity of all complex roots of `z^(d+e) - (z + 1)^d`, unique positive irrational slope root `θ_{d,e} > 1`, complete absence of sloped `ℂ`-lines and non-constant complex polynomial parametrizations `(m(u), k(u))` on `C_{d,e}`, and `[ℚ(θ_{d,e}) : ℚ] ≤ 2` if and only if `d = e` (with `θ_{g,g} = (1 + √5)/2` and `[ℚ(θ_{d,e}) : ℚ] ≥ 3` for distinct positive integers `d ≠ e`).
+3. **Explicit Siegel-Free Diagonal Runge Invariant & `2 ≤ g ≤ 10` Emptiness:** `W_g(m, k) = 2(m^2 - mk - k^2) - (5g - 1)m - 2k`, universal `1/4` fractional gap, explicit all-`g ≥ 2` cutoff (`k < 5 g^3`, `m < 16 g^3`) and finiteness, uniqueness of `(1, 1)` among all quadratic-slope infinite shifts, complete zero-solution emptiness for `2 ≤ g ≤ 10`, and all-`g ≥ 2` degree-jump exclusions of columns `k = 1, 2`.
+4. **Affine Smoothness of `X_{k,2}` (`k ≥ 3`), `X_{k,3}` (`k ≥ 4`), Growth Barrier, & Lucas Exclusions:** Rolle critical-point localization in `(j, j + 1)` (`k ≥ 2, 0 ≤ j ≤ k - 2`) and `|P_k(x)| < (k - 1)! / 4` for `k ≥ 3, 0 ≤ j ≤ k - 2, x ∈ (j, j + 1)`, affine smoothness of `X_{k,2}` (`k ≥ 3`) and `X_{k,3}` (`k ≥ 4`) in `𝔸²(ℂ)`, doubly-exponential non-holonomic growth barrier against fixed-column hits of the `(1, 1)` family, and carry-first Lucas exclusions for `2 ≤ i ≤ 10`, `2 ≤ r ≤ 6`.
+5. **`ℤ[√3]` Descent to `10^{100}`, `N(t) ≤ 6` Cap, & All-`t` Archimedean Rigidity:** Exact integer tests for columns `2, 3, 4`, `10^{30} < C(104, 52)`, complete `ℤ[√3]` descent proving `(x, z, t) = (21, 10, 210)` unique for left-half `C(x, 2) = C(z, 4)` with `x ≥ 4, z ≥ 8, t ≤ 10^{100}` (and excluding left-half `(2, 3, 4)` triples with `x ≥ 4, y ≥ 6, z ≥ 8, t ≤ 10^{100}`), unconditional pure-kernel `N(t) ≤ 6` on `[2, 10^6] \ {3003}`, full `10^{30}` cap (`N(t) ≤ 6` on `[2, 10^{30}] \ {3003}`) parameterized strictly by the atomic `k ≥ 5` box census `HighColCensus10Pow30`, and all-`t` archimedean shift sandwich and superlinear row blow-up inequalities.
+
+## Honest Barriers & Trust Boundary
+
+- Fifty-three of the 55 compared theorems are proved unconditionally inside the Lean 4 kernel; `binomMult_le_six_to_10_pow_30` and `unique_mult_ge_seven_to_10_pow_30` parameterize only the finite `3,014,786`-pair `k ≥ 5` box census `HighColCensus10Pow30` (independently verified in zero-float Python).
+- Remaining irreducible barriers outside pure-kernel Lean 4 (Siegel 1929 off-diagonal integral finiteness for distinct positive integers `d, e ≥ 1` in Corollary 10(2), Riemann–Hurwitz geometric genus of `X̃_{k,2}` (`k ≥ 3`) / `X̃_{k,3}` (`k ≥ 4`), and `11 ≤ i ≤ 75` Lucas witness primes up to `344,251`) are documented in `BARRIERS.md` and `sources/claims.md`.
+
+## Layout
+
+- `Challenge.lean` / `Solution.lean` / `comparator.json` — Palomar Comparator specification (`15` primary definitions, `55` compared theorems) and solution re-export.
+- `SingmasterMultiplicity.lean` — Root library importing `Defs`, `FibonacciAndSlope`, `DiagonalRunge`, `ExclusionsAndCap`, `Hardening`, and `Sanity`.
+- `SingmasterMultiplicity/Defs.lean` — Unified specification definitions extracted verbatim from `Challenge.lean` (`15` primary definitions).
+- `SingmasterMultiplicity/Sanity.lean` — Affirmative and negative tests for all 14 non-`Prop` public definitions plus canonical non-vacuity witnesses for all 49 binder-bearing compared theorems.
+- `SingmasterMultiplicity/Verify.lean` — Complete `#print axioms` audit across all `323` public declarations.
+- `sources/claims.md` & `BARRIERS.md` — Canonical claim ledger and irreducible barrier disclosures.
+
+Companion page: https://mathdiscoveries.org/results/singmaster-multiplicity
+
+Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.

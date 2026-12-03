@@ -1,0 +1,574 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SingmasterMultiplicity.HighColCensus10Pow30",
+      "type": "Prop",
+      "value": "∀ (t k₁ k₂ k₃ n₁ n₂ n₃ : ℕ),\n  t ≤ 10 ^ 30 →\n    t ≠ 3003 →\n      2 ≤ k₁ →\n        k₁ < k₂ →\n          k₂ < k₃ →\n            5 ≤ k₃ →\n              2 * k₁ ≤ n₁ → 2 * k₂ ≤ n₂ → 2 * k₃ ≤ n₃ → n₁.choose k₁ = t → n₂.choose k₂ = t → n₃.choose k₃ = t → False"
+    },
+    {
+      "kind": "def",
+      "name": "SingmasterMultiplicity.IsShiftSolution",
+      "type": "ℕ → ℕ → ℕ → ℕ → Prop",
+      "value": "fun (d e m k : ℕ) => 1 ≤ k ∧ d + e ≤ m ∧ (m + k).choose k = (m + k - d).choose (k + e)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "SingmasterMultiplicity.W",
+      "type": "ℕ → ℤ → ℤ → ℤ",
+      "value": "fun (g : ℕ) (m k : ℤ) => 2 * (m ^ 2 - m * k - k ^ 2) - (5 * ↑g - 1) * m - 2 * k",
+      "value_typed": "fun (g : ℕ) (m k : ℤ) => 2 * (m ^ 2 - m * k - k ^ 2) - (5 * (↑g : ℤ) - 1) * m - 2 * k"
+    },
+    {
+      "kind": "def",
+      "name": "SingmasterMultiplicity.binomMult",
+      "type": "ℕ → ℕ",
+      "value": "fun (t : ℕ) => (SingmasterMultiplicity.binomSolutions t).ncard"
+    },
+    {
+      "kind": "def",
+      "name": "SingmasterMultiplicity.binomSolutions",
+      "type": "ℕ → Set (ℕ × ℕ)",
+      "value": "fun (t : ℕ) => {p : ℕ × ℕ | 1 ≤ p.2 ∧ p.2 ≤ p.1 - 1 ∧ p.1.choose p.2 = t}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SingmasterMultiplicity.fallingEvalR",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (k : ℕ) (x : ℝ) => ∏ r ∈ Finset.range k, (x - ↑r)",
+      "value_typed": "fun (k : ℕ) (x : ℝ) => ∏ r ∈ Finset.range k, (x - (↑r : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → R"
+      ],
+      "kind": "def",
+      "name": "SingmasterMultiplicity.fallingPoly",
+      "type": "(R : Type u_1) → [inst : CommRing R] → ℕ → Polynomial R",
+      "value": "fun (R : Type u_1) [CommRing R] (k : ℕ) => ∏ r ∈ Finset.range k, (Polynomial.X - Polynomial.C ↑r)",
+      "value_typed": "fun (R : Type u_1) [CommRing R] (k : ℕ) =>\n  ∏ r ∈ Finset.range k, (Polynomial.X - (Polynomial.C : R → Polynomial R) (↑r : R))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "SingmasterMultiplicity.numLg",
+      "type": "ℕ → ℤ",
+      "value": "fun (g : ℕ) => -(↑g - 1) * (25 * ↑g + 1)",
+      "value_typed": "fun (g : ℕ) => -((↑g : ℤ) - 1) * (25 * (↑g : ℤ) + 1)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SingmasterMultiplicity.pell24Pair.eq_1",
+          "statement": "SingmasterMultiplicity.pell24Pair 0 = (1, 1)"
+        },
+        {
+          "name": "SingmasterMultiplicity.pell24Pair.eq_2",
+          "statement": "∀ (m : ℕ),\n  SingmasterMultiplicity.pell24Pair m.succ =\n    match SingmasterMultiplicity.pell24Pair m with\n    | (u, s) => (2 * u + 3 * s, u + 2 * s)"
+        }
+      ],
+      "kind": "def",
+      "name": "SingmasterMultiplicity.pell24Pair",
+      "type": "ℕ → ℕ × ℕ",
+      "value": "fun (x : ℕ) => Nat.brecOn x SingmasterMultiplicity.pell24Pair._f"
+    },
+    {
+      "kind": "def",
+      "name": "SingmasterMultiplicity.pellK",
+      "type": "ℕ → ℕ",
+      "value": "fun (j : ℕ) => Nat.fib (2 * j) * Nat.fib (2 * j + 3)"
+    },
+    {
+      "kind": "def",
+      "name": "SingmasterMultiplicity.pellM",
+      "type": "ℕ → ℕ",
+      "value": "fun (j : ℕ) => Nat.fib (2 * j + 1) * Nat.fib (2 * j + 3)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "kind": "def",
+      "name": "SingmasterMultiplicity.shiftPolyC",
+      "type": "ℕ → ℕ → ℂ → ℂ → ℂ",
+      "value": "fun (d e : ℕ) (m k : ℂ) =>\n  (∏ i ∈ Finset.range d, (m + k - ↑i)) * ∏ j ∈ Finset.range e, (k + ↑j + 1) - ∏ r ∈ Finset.range (d + e), (m - ↑r)",
+      "value_typed": "fun (d e : ℕ) (m k : ℂ) =>\n  (∏ i ∈ Finset.range d, (m + k - (↑i : ℂ))) * ∏ j ∈ Finset.range e, (k + (↑j : ℂ) + 1) -\n    ∏ r ∈ Finset.range (d + e), (m - (↑r : ℂ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "SingmasterMultiplicity.shiftPolyZ",
+      "type": "ℕ → ℕ → ℤ → ℤ → ℤ",
+      "value": "fun (d e : ℕ) (m k : ℤ) =>\n  (∏ i ∈ Finset.range d, (m + k - ↑i)) * ∏ j ∈ Finset.range e, (k + ↑j + 1) - ∏ r ∈ Finset.range (d + e), (m - ↑r)",
+      "value_typed": "fun (d e : ℕ) (m k : ℤ) =>\n  (∏ i ∈ Finset.range d, (m + k - (↑i : ℤ))) * ∏ j ∈ Finset.range e, (k + (↑j : ℤ) + 1) -\n    ∏ r ∈ Finset.range (d + e), (m - (↑r : ℤ))"
+    },
+    {
+      "kind": "def",
+      "name": "SingmasterMultiplicity.wHi",
+      "type": "ℕ → ℤ",
+      "value": "fun (g : ℕ) => SingmasterMultiplicity.wLo g + 1"
+    },
+    {
+      "kind": "def",
+      "name": "SingmasterMultiplicity.wLo",
+      "type": "ℕ → ℤ",
+      "value": "fun (g : ℕ) => SingmasterMultiplicity.numLg g / 12"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SingmasterMultiplicity.IsShiftSolution",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.binomMult",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.binomSolutions",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.col2_iff_sq",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.col3_iff_falling",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.col4_iff_double_sq",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.diagonal_col_empty_of_degree_jump",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.fallingEvalR_abs_lt_of_mem_Ioo",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.fallingEvalR_abs_lt_of_mem_Ioo",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.prong3_archimedean_shift_sandwich",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.shiftRatio_strictMono",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.shift_curve_no_polynomial_parametrization",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.slope_complex_roots_simple",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.slope_root_diag_eq_goldenRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.slope_root_diag_eq_goldenRatio",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.wLo",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Int"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "SingmasterMultiplicity.W_one_eq_zero_iff_shift_1_1",
+      "statement": "∀ {m k : ℕ}, 1 ≤ k → 2 ≤ m → (SingmasterMultiplicity.W 1 ↑m ↑k = 0 ↔ SingmasterMultiplicity.IsShiftSolution 1 1 m k)",
+      "statement_sha256": "0b88e83c3e9fd5f28da440d5cc65c68d92240e59075dbad67511716f7fa16baa",
+      "statement_typed": "∀ {m k : ℕ}, 1 ≤ k → 2 ≤ m → (SingmasterMultiplicity.W 1 (↑m : ℤ) (↑k : ℤ) = 0 ↔ SingmasterMultiplicity.IsShiftSolution 1 1 m k)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "name": "SingmasterMultiplicity.X_k_2_affine_smooth",
+      "statement": "∀ {k : ℕ}, 3 ≤ k → ∀ (x n : ℂ), (2 * x - 1) ^ 2 * ↑k.factorial = 8 * Polynomial.eval n (SingmasterMultiplicity.fallingPoly ℂ k) + ↑k.factorial → 4 * (2 * x - 1) * ↑k.factorial ≠ 0 ∨ -8 * Polynomial.eval n (Polynomial.derivative (SingmasterMultiplicity.fallingPoly ℂ k)) ≠ 0",
+      "statement_sha256": "71ef4b070ad6f687d3b09c512a0fd1e79428d19625892d205bea95c20c48feba",
+      "statement_typed": "∀ {k : ℕ}, 3 ≤ k → ∀ (x n : ℂ), (2 * x - 1) ^ 2 * (↑k.factorial : ℂ) = 8 * Polynomial.eval n (SingmasterMultiplicity.fallingPoly ℂ k) + (↑k.factorial : ℂ) → 4 * (2 * x - 1) * (↑k.factorial : ℂ) ≠ 0 ∨ -8 * Polynomial.eval n ((Polynomial.derivative : Polynomial ℂ → Polynomial ℂ) (SingmasterMultiplicity.fallingPoly ℂ k)) ≠ 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "name": "SingmasterMultiplicity.X_k_3_affine_smooth",
+      "statement": "∀ {k : ℕ}, 4 ≤ k → ∀ (x n : ℂ), ((x - 1) ^ 3 - (x - 1)) * ↑k.factorial = 6 * Polynomial.eval n (SingmasterMultiplicity.fallingPoly ℂ k) → (3 * (x - 1) ^ 2 - 1) * ↑k.factorial ≠ 0 ∨ -6 * Polynomial.eval n (Polynomial.derivative (SingmasterMultiplicity.fallingPoly ℂ k)) ≠ 0",
+      "statement_sha256": "90a340b7fff54c3f22f6e7892e4705b413afabf7232265bef2060b98f8b49304",
+      "statement_typed": "∀ {k : ℕ}, 4 ≤ k → ∀ (x n : ℂ), ((x - 1) ^ 3 - (x - 1)) * (↑k.factorial : ℂ) = 6 * Polynomial.eval n (SingmasterMultiplicity.fallingPoly ℂ k) → (3 * (x - 1) ^ 2 - 1) * (↑k.factorial : ℂ) ≠ 0 ∨ -6 * Polynomial.eval n ((Polynomial.derivative : Polynomial ℂ → Polynomial ℂ) (SingmasterMultiplicity.fallingPoly ℂ k)) ≠ 0"
+    },
+    {
+      "name": "SingmasterMultiplicity.binomMult_120",
+      "statement": "SingmasterMultiplicity.binomMult 120 = 6",
+      "statement_sha256": "71d25695c70501a04da531f5d3583d729b91ddc93a12aa8b3bd198fbe8c121ea"
+    },
+    {
+      "name": "SingmasterMultiplicity.binomMult_210",
+      "statement": "SingmasterMultiplicity.binomMult 210 = 6",
+      "statement_sha256": "346a932c93011bb3acd78dfc680e38c2d944c85e0cfeb49362d05a8906d1abfc"
+    },
+    {
+      "name": "SingmasterMultiplicity.binomMult_3003",
+      "statement": "SingmasterMultiplicity.binomMult 3003 = 8",
+      "statement_sha256": "cbc37e86c5b552bd3116070e699ada84a333a42ab7cad536a541fc5f0b1c906e"
+    },
+    {
+      "name": "SingmasterMultiplicity.binomMult_le_six_of_le_million",
+      "statement": "∀ {t : ℕ}, 2 ≤ t → t ≠ 3003 → t ≤ 10 ^ 6 → SingmasterMultiplicity.binomMult t ≤ 6",
+      "statement_sha256": "10e7cf769bc47bf4fc26891ce359b3152645fb120421af4986aedd0571c645fb"
+    },
+    {
+      "name": "SingmasterMultiplicity.binomMult_le_six_to_10_pow_30",
+      "statement": "SingmasterMultiplicity.HighColCensus10Pow30 → ∀ (t : ℕ), 2 ≤ t → t ≠ 3003 → t ≤ 10 ^ 30 → SingmasterMultiplicity.binomMult t ≤ 6",
+      "statement_sha256": "1e601e58bb15b1ff0e91bc3afaf61040c4380c9b1d04b3ee0b390c6750ee4d4f"
+    },
+    {
+      "name": "SingmasterMultiplicity.binomSolutions_finite",
+      "statement": "∀ (t : ℕ), (SingmasterMultiplicity.binomSolutions t).Finite",
+      "statement_sha256": "d38300232ab9cebf4fc2ad6befb402520e717f966afaeca4b7bdfe4d3b2ac5a1"
+    },
+    {
+      "name": "SingmasterMultiplicity.centralBinom_52_gt_10_pow_30",
+      "statement": "10 ^ 30 < Nat.choose 104 52",
+      "statement_sha256": "e1bb614da39182d18dc4167b32128e372b68f6ee51dc54d5d6ca7cb41d4f09e7"
+    },
+    {
+      "name": "SingmasterMultiplicity.col2_eq_col4_unique_le_10_pow_100",
+      "statement": "∀ {x z t : ℕ}, 4 ≤ x → 8 ≤ z → x.choose 2 = t → z.choose 4 = t → t ≤ 10 ^ 100 → x = 21 ∧ z = 10 ∧ t = 210",
+      "statement_sha256": "c9412c46fa9e761494cbcd9d173b7469cacf3f66cd6812ac6ee894058a2b6edf"
+    },
+    {
+      "name": "SingmasterMultiplicity.col2_iff_sq",
+      "statement": "∀ {n t : ℕ}, 2 ≤ n → (n.choose 2 = t ↔ (2 * n - 1) ^ 2 = 8 * t + 1)",
+      "statement_sha256": "c44e3e763afa6a7a1a352b3152961840e8dd29b56e1b45855db0a281b5dec143"
+    },
+    {
+      "name": "SingmasterMultiplicity.col3_iff_falling",
+      "statement": "∀ {n t : ℕ}, 3 ≤ n → (n.choose 3 = t ↔ n * (n - 1) * (n - 2) = 6 * t)",
+      "statement_sha256": "151a5eb3f2fdffac1756d6106ae5c8601651ca4f2e9f89e267cf53640aa4fc0b"
+    },
+    {
+      "name": "SingmasterMultiplicity.col4_iff_double_sq",
+      "statement": "∀ {n t : ℕ}, 4 ≤ n → (n.choose 4 = t ↔ ∃ (u : ℕ), u ^ 2 = 24 * t + 1 ∧ (2 * n - 3) ^ 2 = 4 * u + 5)",
+      "statement_sha256": "b4033e0880c15a7acbaf65aee82ecaaa2ad12fbfaa3f545b66dfb849b38a6fdc"
+    },
+    {
+      "name": "SingmasterMultiplicity.col_le_51_of_choose_le_10_pow_30",
+      "statement": "∀ {n k : ℕ}, 2 * k ≤ n → n.choose k ≤ 10 ^ 30 → k ≤ 51",
+      "statement_sha256": "65c2022d714fd86e5d30bcf79e595a14a2f7e7464edfbcaf2ee7df3481c8942a"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SingmasterMultiplicity.complex_crit_fallingPoly_real_interval",
+      "statement": "∀ {k : ℕ}, 2 ≤ k → ∀ {z : ℂ}, Polynomial.eval z (Polynomial.derivative (SingmasterMultiplicity.fallingPoly ℂ k)) = 0 → ∃ (j : ℕ) (ξ : ℝ), j + 1 < k ∧ ↑j < ξ ∧ ξ < ↑j + 1 ∧ z = ↑ξ",
+      "statement_sha256": "8587c826a7a33cd4edd868b2f9655851f9ec514fc8b1f9c8130ad493f663245c",
+      "statement_typed": "∀ {k : ℕ}, 2 ≤ k → ∀ {z : ℂ}, Polynomial.eval z ((Polynomial.derivative : Polynomial ℂ → Polynomial ℂ) (SingmasterMultiplicity.fallingPoly ℂ k)) = 0 → ∃ (j : ℕ) (ξ : ℝ), j + 1 < k ∧ (↑j : ℝ) < ξ ∧ ξ < (↑j : ℝ) + 1 ∧ z = (↑ξ : ℂ)"
+    },
+    {
+      "name": "SingmasterMultiplicity.diagonal_col1_empty_all_g",
+      "statement": "∀ {g m : ℕ}, 2 ≤ g → ¬SingmasterMultiplicity.IsShiftSolution g g m 1",
+      "statement_sha256": "c12a1cee06329dc3e1289ead1bad6734c3884dd2abee502004b1519def595d87"
+    },
+    {
+      "name": "SingmasterMultiplicity.diagonal_col2_empty_all_g",
+      "statement": "∀ {g m : ℕ}, 2 ≤ g → ¬SingmasterMultiplicity.IsShiftSolution g g m 2",
+      "statement_sha256": "e196e9d5cb87c582cb789b171a61e1d155d0a458fa63fe8443bb3ab08c858a59"
+    },
+    {
+      "name": "SingmasterMultiplicity.diagonal_col_empty_of_degree_jump",
+      "statement": "∀ {g k m : ℕ}, 1 ≤ k → (k + 1) * 2 ^ k - k ≤ g → ¬SingmasterMultiplicity.IsShiftSolution g g m k",
+      "statement_sha256": "721541cf4eab76016a483f98b2fd355f0572c00fff65cde4f3f9dbacf2e33221"
+    },
+    {
+      "name": "SingmasterMultiplicity.diagonal_runge_finite_all_g",
+      "statement": "∀ {g : ℕ}, 2 ≤ g → {p : ℕ × ℕ | SingmasterMultiplicity.IsShiftSolution g g p.1 p.2}.Finite",
+      "statement_sha256": "795c296b4b2dcc2225c1462fd5cdae4156b49bd1120a7be67fd4ab4a20ab4e74"
+    },
+    {
+      "name": "SingmasterMultiplicity.diagonal_runge_no_solution_above_cutoff",
+      "statement": "∀ {g m k : ℕ}, 2 ≤ g → 5 * g ^ 3 ≤ k ∨ 16 * g ^ 3 ≤ m → ¬SingmasterMultiplicity.IsShiftSolution g g m k",
+      "statement_sha256": "6b5fc5d34b0a6c94d0686dd0d5da3803938ea35bc11a175b2ec2eed8a885c132"
+    },
+    {
+      "name": "SingmasterMultiplicity.diagonal_shift_empty_2_to_10",
+      "statement": "∀ {g m k : ℕ}, 2 ≤ g → g ≤ 10 → ¬SingmasterMultiplicity.IsShiftSolution g g m k",
+      "statement_sha256": "11e97fc83dcb3561e5b6304ba866fa570cfed6a5f787eded41f479f7a0b45542"
+    },
+    {
+      "name": "SingmasterMultiplicity.diagonal_shift_infinite_iff_eq_one",
+      "statement": "∀ {g : ℕ}, 1 ≤ g → ({p : ℕ × ℕ | SingmasterMultiplicity.IsShiftSolution g g p.1 p.2}.Infinite ↔ g = 1)",
+      "statement_sha256": "2c405a6303e11e44a08c69a9db02ce49ca629e13527568a51ceaa3e03a30cc94"
+    },
+    {
+      "name": "SingmasterMultiplicity.exists_unique_gt_one_slope",
+      "statement": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → ∃! θ : ℝ, 1 < θ ∧ θ ^ (d + e) = (θ + 1) ^ d",
+      "statement_sha256": "a5d8a08cc89cff0bebdc912e766ebd1b6b8ddc031ec2274fdb84d9ad9ef94f83"
+    },
+    {
+      "name": "SingmasterMultiplicity.exists_unique_pos_slope",
+      "statement": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → ∃! θ : ℝ, 0 < θ ∧ θ ^ (d + e) = (θ + 1) ^ d",
+      "statement_sha256": "e68616ba679a8b5791ca0a6c37e6622267a8d08a19c11c012793f4949c95093e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SingmasterMultiplicity.fallingEvalR_abs_lt_of_mem_Ioo",
+      "statement": "∀ {k j : ℕ}, 3 ≤ k → j + 1 < k → ∀ {x : ℝ}, ↑j < x → x < ↑j + 1 → |SingmasterMultiplicity.fallingEvalR k x| < ↑(k - 1).factorial / 4",
+      "statement_sha256": "5682cea0e9a7af14e0b8f278466a1b84ec6d34a0991edaec07e8fbbe223f8909",
+      "statement_typed": "∀ {k j : ℕ}, 3 ≤ k → j + 1 < k → ∀ {x : ℝ}, (↑j : ℝ) < x → x < (↑j : ℝ) + 1 → |SingmasterMultiplicity.fallingEvalR k x| < (↑(k - 1).factorial : ℝ) / 4"
+    },
+    {
+      "name": "SingmasterMultiplicity.infinitely_many_binomMult_ge_six",
+      "statement": "{t : ℕ | 6 ≤ SingmasterMultiplicity.binomMult t}.Infinite",
+      "statement_sha256": "2088c9966355176435b85f80e55af2bbc088d0f9416574859afca6705ccd4a1b"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "SingmasterMultiplicity.isShiftSolution_iff_shiftPolyZ",
+      "statement": "∀ (d e m k : ℕ), SingmasterMultiplicity.IsShiftSolution d e m k ↔ 1 ≤ k ∧ d + e ≤ m ∧ SingmasterMultiplicity.shiftPolyZ d e ↑m ↑k = 0",
+      "statement_sha256": "3ecba7c579508bbf0f6a8ac1639076e50ff2e2e5e6e61fcd68a55b85bf5426ef",
+      "statement_typed": "∀ (d e m k : ℕ), SingmasterMultiplicity.IsShiftSolution d e m k ↔ 1 ≤ k ∧ d + e ≤ m ∧ SingmasterMultiplicity.shiftPolyZ d e (↑m : ℤ) (↑k : ℤ) = 0"
+    },
+    {
+      "name": "SingmasterMultiplicity.no_col234_triple_up_to_10_pow_100",
+      "statement": "∀ {x y z t : ℕ}, 4 ≤ x → 6 ≤ y → 8 ≤ z → t ≤ 10 ^ 100 → ¬(x.choose 2 = t ∧ y.choose 3 = t ∧ z.choose 4 = t)",
+      "statement_sha256": "45b374daeadba0d38212e5fc97f3683612fdf68dfaece539e16c7017da6884a2"
+    },
+    {
+      "name": "SingmasterMultiplicity.no_exp_bounded_col_hit_pell",
+      "statement": "∀ (r : ℕ) {x : ℕ → ℕ} {C A : ℕ}, (∀ (j : ℕ), x j ≤ C * A ^ j) → {j : ℕ | 1 ≤ j ∧ (x j).choose r = (SingmasterMultiplicity.pellM j + SingmasterMultiplicity.pellK j).choose (SingmasterMultiplicity.pellK j)}.Finite",
+      "statement_sha256": "9fa2c95faf328415c6d0c395b9594e57b72dc6d4be700ea873adc2824c90ee13"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "SingmasterMultiplicity.pell24_complete",
+      "statement": "∀ {u s : ℕ}, 1 ≤ u → 1 ≤ s → ↑u ^ 2 - 3 * ↑s ^ 2 = -2 → ∃ (m : ℕ), SingmasterMultiplicity.pell24Pair m = (u, s)",
+      "statement_sha256": "4a4d93999d7e95a131cb18a4e47fc25820ff22f5952e01a680782f375a211995",
+      "statement_typed": "∀ {u s : ℕ}, 1 ≤ u → 1 ≤ s → (↑u : ℤ) ^ 2 - 3 * (↑s : ℤ) ^ 2 = -2 → ∃ (m : ℕ), SingmasterMultiplicity.pell24Pair m = (u, s)"
+    },
+    {
+      "name": "SingmasterMultiplicity.pell_binom_not_col2_to_col6_le_10",
+      "statement": "∀ {i r : ℕ}, 2 ≤ i → i ≤ 10 → 2 ≤ r → r ≤ 6 → ∀ (x : ℕ), (SingmasterMultiplicity.pellM i + SingmasterMultiplicity.pellK i).choose (SingmasterMultiplicity.pellK i) ≠ x.choose r",
+      "statement_sha256": "421dcd603c45c6f9773969e6ed53bb7649c4447912eb0d274410e7095862bdc8"
+    },
+    {
+      "name": "SingmasterMultiplicity.pell_isShiftSolution_1_1",
+      "statement": "∀ {j : ℕ}, 1 ≤ j → SingmasterMultiplicity.IsShiftSolution 1 1 (SingmasterMultiplicity.pellM j) (SingmasterMultiplicity.pellK j)",
+      "statement_sha256": "a3943a65bfe8d32b21420a7b0b26c14becc2c73132ed6f1dcf1d22908d63f5ed"
+    },
+    {
+      "name": "SingmasterMultiplicity.prong3_archimedean_shift_sandwich",
+      "statement": "∀ {n₁ k₁ n₂ k₂ : ℕ}, 1 ≤ k₁ → k₁ < k₂ → 2 * k₂ ≤ n₂ → n₁.choose k₁ = n₂.choose k₂ → n₂ < n₁ ∧ (n₂ - k₂ + 1) ^ (n₁ - n₂ + (k₂ - k₁)) ≤ n₁ ^ (n₁ - n₂) * k₂ ^ (k₂ - k₁) ∧ (n₂ + 1) ^ (n₁ - n₂) * (k₁ + 1) ^ (k₂ - k₁) ≤ (n₁ - k₁) ^ (n₁ - n₂ + (k₂ - k₁))",
+      "statement_sha256": "0215f2a5f53bda252eea68ee28c1e905fe21826241c86dc7e36dfa491a3dbbbc"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "SingmasterMultiplicity.prong3_superlinear_row_blowup",
+      "statement": "∀ {n₁ k₁ n₂ k₂ : ℕ}, 2 ≤ k₁ → k₁ < k₂ → 2 * k₂ ≤ n₂ → n₁.choose k₁ = n₂.choose k₂ → ↑(2 ^ k₁ * k₁.factorial) ^ 2 * ↑n₂ ^ (2 * k₂) < 2 ^ k₂ * ↑k₂.factorial ^ 2 * (2 * ↑n₁ - (↑k₁ - 1)) ^ (2 * k₁)",
+      "statement_sha256": "fc2a1f9893d50f5e9a12fc5cc9434b86afbcbade10345229226e30885917d285",
+      "statement_typed": "∀ {n₁ k₁ n₂ k₂ : ℕ}, 2 ≤ k₁ → k₁ < k₂ → 2 * k₂ ≤ n₂ → n₁.choose k₁ = n₂.choose k₂ → (↑(2 ^ k₁ * k₁.factorial) : ℤ) ^ 2 * (↑n₂ : ℤ) ^ (2 * k₂) < 2 ^ k₂ * (↑k₂.factorial : ℤ) ^ 2 * (2 * (↑n₁ : ℤ) - ((↑k₁ : ℤ) - 1)) ^ (2 * k₁)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SingmasterMultiplicity.shiftRatio_strictMono",
+      "statement": "∀ {d e : ℕ}, 1 ≤ e → ∀ {k m₁ m₂ : ℝ}, 0 < k → ↑(d + e) - 1 ≤ m₁ → m₁ < m₂ → (∏ r ∈ Finset.range (d + e), (m₁ - ↑r)) / ∏ i ∈ Finset.range d, (m₁ + k - ↑i) < (∏ r ∈ Finset.range (d + e), (m₂ - ↑r)) / ∏ i ∈ Finset.range d, (m₂ + k - ↑i)",
+      "statement_sha256": "ce43cb8893c7e90d8b88a2722d4131771ed731b779eb35617a1628dd40e068cb",
+      "statement_typed": "∀ {d e : ℕ}, 1 ≤ e → ∀ {k m₁ m₂ : ℝ}, 0 < k → (↑(d + e) : ℝ) - 1 ≤ m₁ → m₁ < m₂ → (∏ r ∈ Finset.range (d + e), (m₁ - (↑r : ℝ))) / ∏ i ∈ Finset.range d, (m₁ + k - (↑i : ℝ)) < (∏ r ∈ Finset.range (d + e), (m₂ - (↑r : ℝ))) / ∏ i ∈ Finset.range d, (m₂ + k - (↑i : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "SingmasterMultiplicity.shift_1_1_iff_pell",
+      "statement": "∀ (m k : ℕ), SingmasterMultiplicity.IsShiftSolution 1 1 m k ↔ 1 ≤ k ∧ 2 ≤ m ∧ 5 * (2 * ↑m - ↑k - 2) ^ 2 - (5 * ↑k + 4) ^ 2 = 4",
+      "statement_sha256": "e3d8db0da6f5500e2608fff0ba1846ca791e626dc4b7c43596286ac9a67b8bc8",
+      "statement_typed": "∀ (m k : ℕ), SingmasterMultiplicity.IsShiftSolution 1 1 m k ↔ 1 ≤ k ∧ 2 ≤ m ∧ 5 * (2 * (↑m : ℤ) - (↑k : ℤ) - 2) ^ 2 - (5 * (↑k : ℤ) + 4) ^ 2 = 4"
+    },
+    {
+      "name": "SingmasterMultiplicity.shift_1_1_infinite",
+      "statement": "{p : ℕ × ℕ | SingmasterMultiplicity.IsShiftSolution 1 1 p.1 p.2}.Infinite",
+      "statement_sha256": "d08ef9defc4188dbb4023ffbf483c07e18f21f2196433dcf1a086c0e36d25921"
+    },
+    {
+      "name": "SingmasterMultiplicity.shift_curve_no_polynomial_parametrization",
+      "statement": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → ∀ (m k : Polynomial ℂ), m.natDegree ≠ 0 ∨ k.natDegree ≠ 0 → ¬∀ (u : ℂ), SingmasterMultiplicity.shiftPolyC d e (Polynomial.eval u m) (Polynomial.eval u k) = 0",
+      "statement_sha256": "68520dcdf69b7255f37cec6a64b4a037c1eb002ccd3f4c909f20f5cd2a73442d"
+    },
+    {
+      "name": "SingmasterMultiplicity.shift_curve_no_sloped_line",
+      "statement": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → ∀ (θ α : ℂ), ¬∀ (k : ℂ), SingmasterMultiplicity.shiftPolyC d e (θ * k + α) k = 0",
+      "statement_sha256": "9a377121a5de5c08ec3329d4663019de9f6de12d7cabc1a1a1d03374e8b1e9d9"
+    },
+    {
+      "name": "SingmasterMultiplicity.shift_curve_no_vertical_line",
+      "statement": "∀ {d e : ℕ}, 1 ≤ e → ∀ (c : ℂ), ¬∀ (m : ℂ), SingmasterMultiplicity.shiftPolyC d e m c = 0",
+      "statement_sha256": "1229876adc396575e1f32548669d2bc07cc097be0fcf1d31ca5e4b2daee1550e"
+    },
+    {
+      "name": "SingmasterMultiplicity.six_le_binomMult_pell",
+      "statement": "∀ {j : ℕ}, 1 ≤ j → 6 ≤ SingmasterMultiplicity.binomMult ((SingmasterMultiplicity.pellM j + SingmasterMultiplicity.pellK j).choose (SingmasterMultiplicity.pellK j))",
+      "statement_sha256": "157859db70e04a2fa47f05a516069899c8c244ed577fc82d7fb031b069cb5607"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "name": "SingmasterMultiplicity.slope_complex_roots_simple",
+      "statement": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → ∀ {z : ℂ}, z ^ (d + e) = (z + 1) ^ d → ↑(d + e) * z ^ (d + e - 1) ≠ ↑d * (z + 1) ^ (d - 1)",
+      "statement_sha256": "83014398e022f9362a1080528c346e6b54d620b2bf3a22d838dd829fb202c762",
+      "statement_typed": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → ∀ {z : ℂ}, z ^ (d + e) = (z + 1) ^ d → (↑(d + e) : ℂ) * z ^ (d + e - 1) ≠ (↑d : ℂ) * (z + 1) ^ (d - 1)"
+    },
+    {
+      "name": "SingmasterMultiplicity.slope_no_rational_root_rat",
+      "statement": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → ∀ (q : ℚ), q ^ (d + e) ≠ (q + 1) ^ d",
+      "statement_sha256": "c63930213e7d70fefb11d33a1653c2511eac582b9f6dc1fac4561604c429cc75"
+    },
+    {
+      "name": "SingmasterMultiplicity.slope_root_diag_eq_goldenRatio",
+      "statement": "∀ {g : ℕ}, 1 ≤ g → ∀ {θ : ℝ}, 0 < θ → θ ^ (g + g) = (θ + 1) ^ g → θ = (1 + √5) / 2",
+      "statement_sha256": "20297b8fef3bbe31812bf15344d81d1c38830e96dcd1d98bd5c8c04e3e0013d3"
+    },
+    {
+      "name": "SingmasterMultiplicity.slope_root_irrational",
+      "statement": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → ∀ {θ : ℝ}, 0 < θ → θ ^ (d + e) = (θ + 1) ^ d → Irrational θ",
+      "statement_sha256": "6a302aa44067d5d88d76160bb8cea820393ebd56b5d1ee076ecffcc861854b2f"
+    },
+    {
+      "name": "SingmasterMultiplicity.slope_root_quadratic_iff_diag",
+      "statement": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → ∀ {θ : ℝ}, 0 < θ → θ ^ (d + e) = (θ + 1) ^ d → (Module.finrank ℚ ↥ℚ⟮θ⟯ ≤ 2 ↔ d = e)",
+      "statement_sha256": "8b6e30a42bfe81a6c2a12dc1edd9e911e7a9ee1a7bb47e3a1d64dd9344b1e4c1"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "name": "SingmasterMultiplicity.slope_root_quadratic_iff_eq",
+      "statement": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → ∀ {θ : ℝ}, 0 < θ → θ ^ (d + e) = (θ + 1) ^ d → ((∃ (b : ℤ) (c : ℤ), θ ^ 2 + ↑b * θ + ↑c = 0) ↔ d = e)",
+      "statement_sha256": "f382390ad0c41a72b229907e9205e30fb811b61a7098ffc421f35a046116e9ce",
+      "statement_typed": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → ∀ {θ : ℝ}, 0 < θ → θ ^ (d + e) = (θ + 1) ^ d → ((∃ (b : ℤ) (c : ℤ), θ ^ 2 + (↑b : ℝ) * θ + (↑c : ℝ) = 0) ↔ d = e)"
+    },
+    {
+      "name": "SingmasterMultiplicity.slope_root_three_le_finrank_of_ne",
+      "statement": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → d ≠ e → ∀ {θ : ℝ}, 0 < θ → θ ^ (d + e) = (θ + 1) ^ d → 3 ≤ Module.finrank ℚ ↥ℚ⟮θ⟯",
+      "statement_sha256": "fa727e2feb2791856ed4c78cd49c87bd5913fe786d7292980c9e8c40f530656e"
+    },
+    {
+      "name": "SingmasterMultiplicity.three_left_cols_of_binomMult_ge_seven",
+      "statement": "∀ {t : ℕ}, 7 ≤ SingmasterMultiplicity.binomMult t → ∃ (k₁ : ℕ) (k₂ : ℕ) (k₃ : ℕ) (n₁ : ℕ) (n₂ : ℕ) (n₃ : ℕ), 2 ≤ k₁ ∧ k₁ < k₂ ∧ k₂ < k₃ ∧ 2 * k₁ ≤ n₁ ∧ 2 * k₂ ≤ n₂ ∧ 2 * k₃ ≤ n₃ ∧ n₁.choose k₁ = t ∧ n₂.choose k₂ = t ∧ n₃.choose k₃ = t",
+      "statement_sha256": "d749e9f05822f53acb4e0dad1d81484a2dee4868f7636de5e9af3a0c2fc3aa65"
+    },
+    {
+      "name": "SingmasterMultiplicity.twelve_mul_wLo_le_and_wHi_gap",
+      "statement": "∀ (g : ℕ), 12 * SingmasterMultiplicity.wLo g ≤ SingmasterMultiplicity.numLg g ∧ SingmasterMultiplicity.numLg g + 3 ≤ 12 * SingmasterMultiplicity.wHi g",
+      "statement_sha256": "d9faebb0db47356e06faf4affb2bdbdb5092f9497ed7187c0423a923811dca38"
+    },
+    {
+      "name": "SingmasterMultiplicity.two_pow_lt_pell_binom",
+      "statement": "∀ {j : ℕ}, 1 ≤ j → 2 ^ SingmasterMultiplicity.pellK j < (SingmasterMultiplicity.pellM j + SingmasterMultiplicity.pellK j).choose (SingmasterMultiplicity.pellK j)",
+      "statement_sha256": "70dd7db4c19623eaa2c6ef78e6c06bffd1aa49a0f68b294353ac8330370b8f02"
+    },
+    {
+      "name": "SingmasterMultiplicity.unique_mult_ge_seven_le_million",
+      "statement": "∀ {t : ℕ}, 2 ≤ t → t ≤ 10 ^ 6 → (7 ≤ SingmasterMultiplicity.binomMult t ↔ t = 3003)",
+      "statement_sha256": "a0814b31f5c127f1079c0ee34edbe3ae156c5e006ab6b483db642cd15e55ac90"
+    },
+    {
+      "name": "SingmasterMultiplicity.unique_mult_ge_seven_to_10_pow_30",
+      "statement": "SingmasterMultiplicity.HighColCensus10Pow30 → ∀ {t : ℕ}, 2 ≤ t → t ≤ 10 ^ 30 → (7 ≤ SingmasterMultiplicity.binomMult t ↔ t = 3003)",
+      "statement_sha256": "57e386a55550162e57607086c5665d76393890459da2350def3a3457f12801c6"
+    },
+    {
+      "name": "SingmasterMultiplicity.unique_quadratic_slope_infinite_shift_root",
+      "statement": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → ((∃ (θ : ℝ), 0 < θ ∧ θ ^ (d + e) = (θ + 1) ^ d ∧ Module.finrank ℚ ↥ℚ⟮θ⟯ ≤ 2) ∧ {p : ℕ × ℕ | SingmasterMultiplicity.IsShiftSolution d e p.1 p.2}.Infinite ↔ d = 1 ∧ e = 1)",
+      "statement_sha256": "20f29f4c07bc25ddaa4d28acd88436893017c0fb74e11ceb5aa0105f9319d5e1"
+    }
+  ]
+}

@@ -1,0 +1,821 @@
+{
+  "schema_version": 2,
+  "target": "SingmasterMultiplicity",
+  "spec_module": "Challenge",
+  "source_doc": "claims.md",
+  "sources_sha256": "7d1a13cbdf8769e93180b94b95e39e3eb616308174b71eacdbe9bb9cf254a049",
+  "packet_sha256": "ded3fca95f05d0bb0bcd0a4190a1c1a99f185a3630a0fdb0e6318af70947b485",
+  "first_reading_sha256": "e797c3e3e8109e89597de606d95ab9e3ffbab5cdd8a0e3e4272b49c759dbf569",
+  "auditors": [
+    {
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "e797c3e3e8109e89597de606d95ab9e3ffbab5cdd8a0e3e4272b49c759dbf569"
+    }
+  ],
+  "external_hypotheses": [
+    {
+      "name": "SingmasterMultiplicity.HighColCensus10Pow30",
+      "declaration": "SingmasterMultiplicity.HighColCensus10Pow30",
+      "class": "external_compute_scale",
+      "atomic": true,
+      "citation": "Exhaustive zero-float Python verification across all 3,014,786 left-half pairs (n, k) with 5 <= k <= 51, 2k <= n, and C(n, k) <= 10^30 across three independent zero-float verifiers: m1_verify.py (m1_receipt.json internal receipt_sha256 94f9617de77ca2a4b7a1ac2e48f944ad295e1735920534931d99bca4e49beadf, raw file SHA-256 069b9db70d80423ae3cd43a49beaeaf2ab937406852cc606cf40457d59d455a1), verify_singmaster.py, and blind_verify_singmaster.py (blind_receipt.json internal receipt_sha256 15f12a287c43f3f3d4a679dc52234b99834c87599587d923c38009b33abdc3ef, raw file SHA-256 4431d2f0397d0bf717a1df8746dce84b676566e0b33666ffbd2e3023d431ebbd; see BARRIERS.md B4).",
+      "barrier": "Exhaustively scanning all 3,014,786 left-half pairs (n, k) with 5 <= k <= 51, 2k <= n, and C(n, k) <= 10^30 against columns 2, 3, 4 and all other k >= 5 (~34,259x the 88-pair 10^6 kernel census) exceeds pure-kernel Lean 4 decide reduction limits without native_decide (see BARRIERS.md B4).",
+      "used_by": [
+        "SingmasterMultiplicity.binomMult_le_six_to_10_pow_30",
+        "SingmasterMultiplicity.unique_mult_ge_seven_to_10_pow_30"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.binomSolutions_finite",
+      "lean_statement_sha256": "d38300232ab9cebf4fc2ad6befb402520e717f966afaeca4b7bdfe4d3b2ac5a1",
+      "informal_statement": "For every natural number `t : ℕ`, the unrestricted interior Pascal solution set `binomSolutions t` is unconditionally finite.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.binomSolutions_finite_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Finiteness quantifies over all natural values t, including 0 and 1, with no row cutoff."
+    },
+    {
+      "claim_id": "C02",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.binomMult_3003",
+      "lean_statement_sha256": "cbc37e86c5b552bd3116070e699ada84a333a42ab7cad536a541fc5f0b1c906e",
+      "informal_statement": "The exact Singmaster multiplicity of `3003` is `binomMult 3003 = 8`.",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The closed equality counts all eight ordered interior occurrences, including reflected columns."
+    },
+    {
+      "claim_id": "C03",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.binomMult_120",
+      "lean_statement_sha256": "71d25695c70501a04da531f5d3583d729b91ddc93a12aa8b3bd198fbe8c121ea",
+      "informal_statement": "The exact Singmaster multiplicity of `120` is `binomMult 120 = 6`.",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The closed equality gives six interior occurrences of 120 without a cutoff."
+    },
+    {
+      "claim_id": "C04",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.binomMult_210",
+      "lean_statement_sha256": "346a932c93011bb3acd78dfc680e38c2d944c85e0cfeb49362d05a8906d1abfc",
+      "informal_statement": "The exact Singmaster multiplicity of `210` is `binomMult 210 = 6`.",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The closed equality gives six interior occurrences of 210 without a cutoff."
+    },
+    {
+      "claim_id": "C05",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.isShiftSolution_iff_shiftPolyZ",
+      "lean_statement_sha256": "3ecba7c579508bbf0f6a8ac1639076e50ff2e2e5e6e61fcd68a55b85bf5426ef",
+      "informal_statement": "Exact polynomial equivalence for fixed-shift collisions: for all `d, e, m, k : ℕ`, `IsShiftSolution d e m k` holds if and only if `1 ≤ k`, `d + e ≤ m`, and `shiftPolyZ d e (m : ℤ) (k : ℤ) = 0`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.isShiftSolution_iff_shiftPolyZ_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both directions retain k ≥ 1 and m ≥ d+e. Both coordinates are cast to integers before evaluating the cleared polynomial."
+    },
+    {
+      "claim_id": "C06",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.shift_1_1_iff_pell",
+      "lean_statement_sha256": "e3d8db0da6f5500e2608fff0ba1846ca791e626dc4b7c43596286ac9a67b8bc8",
+      "informal_statement": "Exact Pell hyperbola equivalence for shift `(1, 1)`: for all `m, k : ℕ`, `IsShiftSolution 1 1 m k` holds if and only if `1 ≤ k`, `2 ≤ m`, and `5 * (2 * m - k - 2)^2 - (5 * k + 4)^2 = 4` in `ℤ`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.shift_1_1_iff_pell_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The two inequalities belong on the Pell side of the equivalence. Squaring and subtraction take place in ℤ. The revised alignment includes both natural bounds and the signed equation."
+    },
+    {
+      "claim_id": "C07",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.pell_isShiftSolution_1_1",
+      "lean_statement_sha256": "a3943a65bfe8d32b21420a7b0b26c14becc2c73132ed6f1dcf1d22908d63f5ed",
+      "informal_statement": "For every `j : ℕ` with `1 ≤ j`, the Lind–Singmaster–Tovey pair `(pellM j, pellK j)` satisfies `IsShiftSolution 1 1 (pellM j) (pellK j)`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.pell_isShiftSolution_1_1_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The Fibonacci coordinates solve the shift for each natural index starting at 1."
+    },
+    {
+      "claim_id": "C08",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.shift_1_1_infinite",
+      "lean_statement_sha256": "d08ef9defc4188dbb4023ffbf483c07e18f21f2196433dcf1a086c0e36d25921",
+      "informal_statement": "The set `{p : ℕ × ℕ | IsShiftSolution 1 1 p.1 p.2}` of positive-integer solutions to shift `(1, 1)` is infinite.",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Infinitude concerns ordered solution pairs for (1,1), with positivity supplied by the shift predicate."
+    },
+    {
+      "claim_id": "C09",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.six_le_binomMult_pell",
+      "lean_statement_sha256": "157859db70e04a2fa47f05a516069899c8c244ed577fc82d7fb031b069cb5607",
+      "informal_statement": "For every `j : ℕ` with `1 ≤ j`, the Fibonacci–Pell binomial value satisfies `6 ≤ binomMult ((pellM j + pellK j).choose (pellK j))`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.six_le_binomMult_pell_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For each j ≥ 1 the bound of six is inclusive and applies to the coefficient in row M+K, column K."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.infinitely_many_binomMult_ge_six",
+      "lean_statement_sha256": "2088c9966355176435b85f80e55af2bbc088d0f9416574859afca6705ccd4a1b",
+      "informal_statement": "The set `{t : ℕ | 6 ≤ binomMult t}` of natural numbers with Singmaster multiplicity at least `6` is infinite (Lind 1968 / Singmaster 1975).",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Infinitude concerns distinct natural values t with multiplicity at least six."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.shiftRatio_strictMono",
+      "lean_statement_sha256": "ce43cb8893c7e90d8b88a2722d4131771ed731b779eb35617a1628dd40e068cb",
+      "informal_statement": "Universal strict monotonicity of the binomial shift ratio (generalized to all `d : ℕ, e ≥ 1`): for all `d, e : ℕ` with `1 ≤ e`, every real `k > 0`, and reals `m₁ < m₂` with `(d + e : ℝ) - 1 ≤ m₁`, the shift ratio `(∏ r ∈ range (d + e), (m - r)) / (∏ i ∈ range d, (m + k - i))` is strictly larger at `m₂` than at `m₁`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.shiftRatio_strictMono_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The left endpoint d+e−1 is included. Both denominators are positive for k>0, including the empty product when d=0. Both package READMEs give the half-line for this result. Its d=0 extension is specific to this ratio and cannot justify an extension of the slope classification."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.slope_complex_roots_simple",
+      "lean_statement_sha256": "83014398e022f9362a1080528c346e6b54d620b2bf3a22d838dd829fb202c762",
+      "informal_statement": "Simplicity of complex slope roots: for all `d, e : ℕ` with `1 ≤ d` and `1 ≤ e`, and every complex root `z : ℂ` of `z^(d + e) = (z + 1)^d`, the derivative satisfies `(d + e : ℂ) * z^(d + e - 1) ≠ (d : ℂ) * (z + 1)^(d - 1)`, so every complex root of `g_{d,e}` is simple.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.slope_complex_roots_simple_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "At every complex root the two derivative terms differ for positive d,e, exactly excluding multiple roots."
+    },
+    {
+      "claim_id": "C13",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.exists_unique_gt_one_slope",
+      "lean_statement_sha256": "a5d8a08cc89cff0bebdc912e766ebd1b6b8ddc031ec2274fdb84d9ad9ef94f83",
+      "informal_statement": "For all `d, e : ℕ` with `1 ≤ d` and `1 ≤ e`, there exists a unique real `θ > 1` satisfying `θ^(d + e) = (θ + 1)^d`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.exists_unique_gt_one_slope_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Unique existence ranges over real roots strictly above one."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.exists_unique_pos_slope",
+      "lean_statement_sha256": "e68616ba679a8b5791ca0a6c37e6622267a8d08a19c11c012793f4949c95093e",
+      "informal_statement": "For all `d, e : ℕ` with `1 ≤ d` and `1 ≤ e`, there exists a unique positive real `θ > 0` satisfying `θ^(d + e) = (θ + 1)^d`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.exists_unique_pos_slope_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Unique existence ranges over all strictly positive real roots."
+    },
+    {
+      "claim_id": "C15",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.slope_no_rational_root_rat",
+      "lean_statement_sha256": "c63930213e7d70fefb11d33a1653c2511eac582b9f6dc1fac4561604c429cc75",
+      "informal_statement": "For all `d, e : ℕ` with `1 ≤ d` and `1 ≤ e`, and every rational `q : ℚ`, `q^(d + e) ≠ (q + 1)^d`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.slope_no_rational_root_rat_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The non-equality is over every rational q of either sign, with positive d,e."
+    },
+    {
+      "claim_id": "C16",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.slope_root_irrational",
+      "lean_statement_sha256": "6a302aa44067d5d88d76160bb8cea820393ebd56b5d1ee076ecffcc861854b2f",
+      "informal_statement": "For all `d, e : ℕ` with `1 ≤ d` and `1 ≤ e`, every positive real `θ > 0` satisfying `θ^(d + e) = (θ + 1)^d` is irrational (`Irrational θ`).",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.slope_root_irrational_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Irrationality concerns each positive real root of the displayed equation. For d=0 and e=1 the positive root is 1. The positive-shift restriction matters in public summaries."
+    },
+    {
+      "claim_id": "C17",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.shift_curve_no_vertical_line",
+      "lean_statement_sha256": "1229876adc396575e1f32548669d2bc07cc097be0fcf1d31ca5e4b2daee1550e",
+      "informal_statement": "For all `d, e : ℕ` with `1 ≤ e` and every `c : ℂ`, `shiftPolyC d e m c = 0` does not hold for all `m : ℂ` (no vertical complex line lies on `C_{d,e}`).",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.shift_curve_no_vertical_line_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The second coordinate is fixed at any complex c. Only e must be positive, so d=0 is covered."
+    },
+    {
+      "claim_id": "C18",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.shift_curve_no_sloped_line",
+      "lean_statement_sha256": "9a377121a5de5c08ec3329d4663019de9f6de12d7cabc1a1a1d03374e8b1e9d9",
+      "informal_statement": "For all `d, e : ℕ` with `1 ≤ d` and `1 ≤ e`, and all `θ, α : ℂ`, `shiftPolyC d e (θ * k + α) k = 0` does not hold for all `k : ℂ` (no sloped complex line lies on `C_{d,e}`).",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.shift_curve_no_sloped_line_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both shifts are positive. Negating vanishing on the entire graph includes the constant first-coordinate case θ=0."
+    },
+    {
+      "claim_id": "C19",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.shift_curve_no_polynomial_parametrization",
+      "lean_statement_sha256": "68520dcdf69b7255f37cec6a64b4a037c1eb002ccd3f4c909f20f5cd2a73442d",
+      "informal_statement": "Corollary 10(1) — absence of non-constant complex polynomial parametrizations: for all `d, e : ℕ` with `1 ≤ d` and `1 ≤ e`, and all complex polynomials `m, k : ℂ[X]` with `m.natDegree ≠ 0 ∨ k.natDegree ≠ 0`, `shiftPolyC d e (eval u m) (eval u k) = 0` does not hold for all `u : ℂ`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.shift_curve_no_polynomial_parametrization_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both shifts are positive. natDegree zero characterizes all constants including zero. The two evaluations share u, and over infinite ℂ universal vanishing is precisely a polynomial identity. At d=0 and e=1 the map (u+1,u) lies on the curve. Explicit positive shifts are necessary in standalone summaries."
+    },
+    {
+      "claim_id": "C20",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.slope_root_diag_eq_goldenRatio",
+      "lean_statement_sha256": "20297b8fef3bbe31812bf15344d81d1c38830e96dcd1d98bd5c8c04e3e0013d3",
+      "informal_statement": "On every diagonal shift `d = e = g ≥ 1` and every positive real `θ > 0` satisfying `θ^(g + g) = (θ + 1)^g`, `θ = (1 + √5) / 2`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.slope_root_diag_eq_goldenRatio_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The positive root on the positive diagonal equals the real golden ratio with its positive square root."
+    },
+    {
+      "claim_id": "C21",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.slope_root_quadratic_iff_diag",
+      "lean_statement_sha256": "8b6e30a42bfe81a6c2a12dc1edd9e911e7a9ee1a7bb47e3a1d64dd9344b1e4c1",
+      "informal_statement": "For all `d, e : ℕ` with `1 ≤ d` and `1 ≤ e` and every positive real `θ > 0` satisfying `θ^(d + e) = (θ + 1)^d`, `[ℚ(θ) : ℚ] ≤ 2` (`Module.finrank ℚ ℚ⟮θ⟯ ≤ 2`) if and only if `d = e`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.slope_root_quadratic_iff_diag_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The positive root is algebraic since e>0 makes the rational slope polynomial monic of degree d+e. The finite extension degree is at most two exactly on the diagonal."
+    },
+    {
+      "claim_id": "C22",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.slope_root_quadratic_iff_eq",
+      "lean_statement_sha256": "f382390ad0c41a72b229907e9205e30fb811b61a7098ffc421f35a046116e9ce",
+      "informal_statement": "For all `d, e : ℕ` with `1 ≤ d` and `1 ≤ e` and every positive real `θ > 0` satisfying `θ^(d + e) = (θ + 1)^d`, there exist integers `b, c : ℤ` with `θ^2 + b * θ + c = 0` if and only if `d = e`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.slope_root_quadratic_iff_eq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The quantified b,c are integers and the equation is monic with real evaluations. The equivalence goes in both directions."
+    },
+    {
+      "claim_id": "C23",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.slope_root_three_le_finrank_of_ne",
+      "lean_statement_sha256": "fa727e2feb2791856ed4c78cd49c87bd5913fe786d7292980c9e8c40f530656e",
+      "informal_statement": "For all `d, e : ℕ` with `1 ≤ d`, `1 ≤ e`, `d ≠ e`, and every positive real `θ > 0` satisfying `θ^(d + e) = (θ + 1)^d`, `3 ≤ [ℚ(θ) : ℚ]` (`3 ≤ Module.finrank ℚ ℚ⟮θ⟯`).",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.slope_root_three_le_finrank_of_ne_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Unequal positive shifts give degree at least three for each positive slope root in the same finite simple extension. The positive-shift restriction also matters in the off-diagonal degree summary. The boundary example has degree one."
+    },
+    {
+      "claim_id": "C24",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.W_one_eq_zero_iff_shift_1_1",
+      "lean_statement_sha256": "0b88e83c3e9fd5f28da440d5cc65c68d92240e59075dbad67511716f7fa16baa",
+      "informal_statement": "Exact `g = 1` Pell equivalence: for all `m, k : ℕ` with `1 ≤ k` and `2 ≤ m`, `W 1 (m : ℤ) (k : ℤ) = 0` if and only if `IsShiftSolution 1 1 m k`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.W_one_eq_zero_iff_shift_1_1_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Under k≥1 and m≥2 the integer zero test for W at g=1 is equivalent to the shift predicate."
+    },
+    {
+      "claim_id": "C25",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.twelve_mul_wLo_le_and_wHi_gap",
+      "lean_statement_sha256": "d9faebb0db47356e06faf4affb2bdbdb5092f9497ed7187c0423a923811dca38",
+      "informal_statement": "Universal `1/4` fractional gap: for every `g : ℕ`, `12 * wLo g ≤ numLg g` and `numLg g + 3 ≤ 12 * wHi g`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.twelve_mul_wLo_le_and_wHi_gap_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both inequalities hold for every natural g. The distance to the next integer is at least 3/12, with equality possible."
+    },
+    {
+      "claim_id": "C26",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.diagonal_runge_no_solution_above_cutoff",
+      "lean_statement_sha256": "6b5fc5d34b0a6c94d0686dd0d5da3803938ea35bc11a175b2ec2eed8a885c132",
+      "informal_statement": "Siegel-free explicit diagonal Runge cutoff: for all `g, m, k : ℕ` with `2 ≤ g`, if `5 * g^3 ≤ k` or `16 * g^3 ≤ m`, then `¬ IsShiftSolution g g m k`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.diagonal_runge_no_solution_above_cutoff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Either inclusive cutoff excludes a solution for g≥2. A solution must obey both strict upper bounds."
+    },
+    {
+      "claim_id": "C27",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.diagonal_runge_finite_all_g",
+      "lean_statement_sha256": "795c296b4b2dcc2225c1462fd5cdae4156b49bd1120a7be67fd4ab4a20ab4e74",
+      "informal_statement": "Unconditional Siegel-free diagonal finiteness: for every `g : ℕ` with `2 ≤ g`, the solution set `{p : ℕ × ℕ | IsShiftSolution g g p.1 p.2}` is finite.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.diagonal_runge_finite_all_g_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Finiteness concerns the entire ordered natural solution set for each diagonal g≥2."
+    },
+    {
+      "claim_id": "C28",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.diagonal_shift_infinite_iff_eq_one",
+      "lean_statement_sha256": "2c405a6303e11e44a08c69a9db02ce49ca629e13527568a51ceaa3e03a30cc94",
+      "informal_statement": "For every `g : ℕ` with `1 ≤ g`, `{p : ℕ × ℕ | IsShiftSolution g g p.1 p.2}` is infinite if and only if `g = 1`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.diagonal_shift_infinite_iff_eq_one_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The finite/infinite characterization is an equivalence on g≥1."
+    },
+    {
+      "claim_id": "C29",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.unique_quadratic_slope_infinite_shift_root",
+      "lean_statement_sha256": "20f29f4c07bc25ddaa4d28acd88436893017c0fb74e11ceb5aa0105f9319d5e1",
+      "informal_statement": "For all `d, e : ℕ` with `1 ≤ d` and `1 ≤ e`, `(d, e)` simultaneously admits a positive real slope root `θ > 0` with `θ^(d + e) = (θ + 1)^d` and `[ℚ(θ) : ℚ] ≤ 2` AND infinitely many positive-integer solutions `IsShiftSolution d e p.1 p.2` if and only if `d = 1 ∧ e = 1`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.unique_quadratic_slope_infinite_shift_root_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "A positive algebraic root of degree at most two and infinitely many solution pairs must occur together. Their conjunction characterizes (1,1). The catalog short title now retains infinitude."
+    },
+    {
+      "claim_id": "C30",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.diagonal_shift_empty_2_to_10",
+      "lean_statement_sha256": "11e97fc83dcb3561e5b6304ba866fa570cfed6a5f787eded41f479f7a0b45542",
+      "informal_statement": "For all `g, m, k : ℕ` with `2 ≤ g` and `g ≤ 10`, `¬ IsShiftSolution g g m k` (complete zero-solution emptiness on diagonal shifts `2 ≤ g ≤ 10`).",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.diagonal_shift_empty_2_to_10_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Every m,k is excluded for each g in the closed range 2 through 10."
+    },
+    {
+      "claim_id": "C31",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.diagonal_col_empty_of_degree_jump",
+      "lean_statement_sha256": "721541cf4eab76016a483f98b2fd355f0572c00fff65cde4f3f9dbacf2e33221",
+      "informal_statement": "All-`g` degree-jump column exclusion: for all `g, k, m : ℕ` with `1 ≤ k` and `(k + 1) * 2^k - k ≤ g`, `¬ IsShiftSolution g g m k`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.diagonal_col_empty_of_degree_jump_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For every positive column k the inclusive threshold on g excludes every m. Its natural subtraction is exact."
+    },
+    {
+      "claim_id": "C32",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.diagonal_col1_empty_all_g",
+      "lean_statement_sha256": "c12a1cee06329dc3e1289ead1bad6734c3884dd2abee502004b1519def595d87",
+      "informal_statement": "For all `g, m : ℕ` with `2 ≤ g`, `¬ IsShiftSolution g g m 1` (column `k = 1` is empty on every diagonal shift `g ≥ 2`).",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.diagonal_col1_empty_all_g_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The first column is empty for every m and every g≥2."
+    },
+    {
+      "claim_id": "C33",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.diagonal_col2_empty_all_g",
+      "lean_statement_sha256": "e196e9d5cb87c582cb789b171a61e1d155d0a458fa63fe8443bb3ab08c858a59",
+      "informal_statement": "For all `g, m : ℕ` with `2 ≤ g`, `¬ IsShiftSolution g g m 2` (column `k = 2` is empty on every diagonal shift `g ≥ 2`).",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.diagonal_col2_empty_all_g_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The second column is empty for every m and every g≥2."
+    },
+    {
+      "claim_id": "C34",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.complex_crit_fallingPoly_real_interval",
+      "lean_statement_sha256": "8587c826a7a33cd4edd868b2f9655851f9ec514fc8b1f9c8130ad493f663245c",
+      "informal_statement": "Rolle localization: for every `k : ℕ` with `2 ≤ k` and every `z : ℂ` with `eval z (derivative (fallingPoly ℂ k)) = 0`, there exist `j : ℕ` with `j + 1 < k` and `ξ : ℝ` with `(j : ℝ) < ξ < (j : ℝ) + 1` such that `z = (ξ : ℂ)`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.complex_crit_fallingPoly_real_interval_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Every complex derivative root is a real point strictly between consecutive roots j and j+1, with j+1<k."
+    },
+    {
+      "claim_id": "C35",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.fallingEvalR_abs_lt_of_mem_Ioo",
+      "lean_statement_sha256": "5682cea0e9a7af14e0b8f278466a1b84ec6d34a0991edaec07e8fbbe223f8909",
+      "informal_statement": "Strict Rolle critical-value bound: for all `k, j : ℕ` with `3 ≤ k` and `j + 1 < k`, and every real `x` with `(j : ℝ) < x < (j : ℝ) + 1`, `|fallingEvalR k x| < ((k - 1)! : ℝ) / 4`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.fallingEvalR_abs_lt_of_mem_Ioo_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The strict real bound applies to every x in each root gap with j+1<k and k≥3. It does not bound x outside those gaps. The package READMEs and the barrier description give the root-gap domain."
+    },
+    {
+      "claim_id": "C36",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.X_k_2_affine_smooth",
+      "lean_statement_sha256": "71ef4b070ad6f687d3b09c512a0fd1e79428d19625892d205bea95c20c48feba",
+      "informal_statement": "For every `k : ℕ` with `3 ≤ k` and every `(x, n) ∈ ℂ²` on the affine curve `(2x - 1)^2 * k! = 8 * eval n (fallingPoly ℂ k) + k!`, at least one partial derivative is nonzero (`4 * (2x - 1) * k! ≠ 0 ∨ -8 * eval n (derivative (fallingPoly ℂ k)) ≠ 0`), proving `X_{k,2}` is smooth in `𝔸²(ℂ)`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.X_k_2_affine_smooth_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For k≥3 the disjunction is precisely the affine gradient test for the cleared quadratic equation at every complex point on it. The archive and catalog smoothness summaries give k ≥ 3."
+    },
+    {
+      "claim_id": "C37",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.X_k_3_affine_smooth",
+      "lean_statement_sha256": "90a340b7fff54c3f22f6e7892e4705b413afabf7232265bef2060b98f8b49304",
+      "informal_statement": "For every `k : ℕ` with `4 ≤ k` and every `(x, n) ∈ ℂ²` on the affine curve `((x - 1)^3 - (x - 1)) * k! = 6 * eval n (fallingPoly ℂ k)`, at least one partial derivative is nonzero (`(3 * (x - 1)^2 - 1) * k! ≠ 0 ∨ -6 * eval n (derivative (fallingPoly ℂ k)) ≠ 0`), proving `X_{k,3}` is smooth in `𝔸²(ℂ)`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.X_k_3_affine_smooth_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For k≥4 the two nonzero alternatives are the partials of the cleared cubic equation, at points on that affine curve. The archive and catalog smoothness summaries give k ≥ 4."
+    },
+    {
+      "claim_id": "C38",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.two_pow_lt_pell_binom",
+      "lean_statement_sha256": "70dd7db4c19623eaa2c6ef78e6c06bffd1aa49a0f68b294353ac8330370b8f02",
+      "informal_statement": "For every `j : ℕ` with `1 ≤ j`, `2^(pellK j) < (pellM j + pellK j).choose (pellK j)`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.two_pow_lt_pell_binom_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For each j≥1 the lower bound is strict with exponent K, not the index j."
+    },
+    {
+      "claim_id": "C39",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.no_exp_bounded_col_hit_pell",
+      "lean_statement_sha256": "9fa2c95faf328415c6d0c395b9594e57b72dc6d4be700ea873adc2824c90ee13",
+      "informal_statement": "Doubly-exponential non-holonomic barrier: for every fixed column `r : ℕ`, sequence `x : ℕ → ℕ`, and `C, A : ℕ` satisfying `∀ j, x j ≤ C * A^j`, the set `{j : ℕ | 1 ≤ j ∧ (x j).choose r = (pellM j + pellK j).choose (pellK j)}` is finite.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.no_exp_bounded_col_hit_pell_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For fixed r and one sequence bounded at every j by C times A^j, only finitely many positive indices are hits."
+    },
+    {
+      "claim_id": "C40",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.pell_binom_not_col2_to_col6_le_10",
+      "lean_statement_sha256": "421dcd603c45c6f9773969e6ed53bb7649c4447912eb0d274410e7095862bdc8",
+      "informal_statement": "Carry-first Lucas in-kernel prefix (`45` pairs): for all `i, r : ℕ` with `2 ≤ i ≤ 10`, `2 ≤ r ≤ 6`, and every `x : ℕ`, `(pellM i + pellK i).choose (pellK i) ≠ x.choose r`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.pell_binom_not_col2_to_col6_le_10_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The inclusive rectangle 2≤i≤10 and 2≤r≤6 gives 45 pairs, each excluding every natural row x."
+    },
+    {
+      "claim_id": "C41",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.col2_iff_sq",
+      "lean_statement_sha256": "c44e3e763afa6a7a1a352b3152961840e8dd29b56e1b45855db0a281b5dec143",
+      "informal_statement": "Exact integer square test for column `k = 2`: for all `n, t : ℕ` with `2 ≤ n`, `n.choose 2 = t` if and only if `(2 * n - 1)^2 = 8 * t + 1`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.col2_iff_sq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For n≥2 the natural square test is an equivalence, with ordinary subtraction in 2n−1."
+    },
+    {
+      "claim_id": "C42",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.col3_iff_falling",
+      "lean_statement_sha256": "151a5eb3f2fdffac1756d6106ae5c8601651ca4f2e9f89e267cf53640aa4fc0b",
+      "informal_statement": "Exact falling-cubic test for column `k = 3`: for all `n, t : ℕ` with `3 ≤ n`, `n.choose 3 = t` if and only if `n * (n - 1) * (n - 2) = 6 * t`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.col3_iff_falling_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For n≥3 the falling cubic equality with 6t is equivalent to the column-three test."
+    },
+    {
+      "claim_id": "C43",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.col4_iff_double_sq",
+      "lean_statement_sha256": "b4033e0880c15a7acbaf65aee82ecaaa2ad12fbfaa3f545b66dfb849b38a6fdc",
+      "informal_statement": "Exact double-square test for column `k = 4`: for all `n, t : ℕ` with `4 ≤ n`, `n.choose 4 = t` if and only if `∃ u : ℕ, u^2 = 24 * t + 1 ∧ (2 * n - 3)^2 = 4 * u + 5`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.col4_iff_double_sq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For n≥4 the same natural u must satisfy both square identities. Both are needed in the reverse direction."
+    },
+    {
+      "claim_id": "C44",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.centralBinom_52_gt_10_pow_30",
+      "lean_statement_sha256": "e1bb614da39182d18dc4167b32128e372b68f6ee51dc54d5d6ca7cb41d4f09e7",
+      "informal_statement": "Central binomial lower bound `10^30 < Nat.choose 104 52`.",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The closed central-binomial comparison is strict and has row 104 and column 52."
+    },
+    {
+      "claim_id": "C45",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.col_le_51_of_choose_le_10_pow_30",
+      "lean_statement_sha256": "65c2022d714fd86e5d30bcf79e595a14a2f7e7464edfbcaf2ee7df3481c8942a",
+      "informal_statement": "For all `n, k : ℕ` with `2 * k ≤ n` and `n.choose k ≤ 10^30`, `k ≤ 51`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.col_le_51_of_choose_le_10_pow_30_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both left-half and value bounds are inclusive. The natural column upper bound is 51."
+    },
+    {
+      "claim_id": "C46",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.three_left_cols_of_binomMult_ge_seven",
+      "lean_statement_sha256": "d749e9f05822f53acb4e0dad1d81484a2dee4868f7636de5e9af3a0c2fc3aa65",
+      "informal_statement": "Pigeonhole left-half reduction: for every `t : ℕ` with `7 ≤ binomMult t`, there exist `k₁, k₂, k₃, n₁, n₂, n₃ : ℕ` with `2 ≤ k₁ < k₂ < k₃`, `2 * k_i ≤ n_i`, and `n_i.choose k_i = t` for `i = 1, 2, 3`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.three_left_cols_of_binomMult_ge_seven_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Seven occurrences force three strictly increasing columns starting at two, with each row in the left half and all three values equal to t."
+    },
+    {
+      "claim_id": "C47",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.pell24_complete",
+      "lean_statement_sha256": "4a4d93999d7e95a131cb18a4e47fc25820ff22f5952e01a680782f375a211995",
+      "informal_statement": "Complete elementary `ℤ[√3]` descent: for all `u, s : ℕ` with `1 ≤ u`, `1 ≤ s`, and `(u : ℤ)^2 - 3 * (s : ℤ)^2 = -2`, there exists `m : ℕ` such that `pell24Pair m = (u, s)`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.pell24_complete_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Every positive natural solution of the signed norm equation has an index in the recurrence. Existence suffices."
+    },
+    {
+      "claim_id": "C48",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.col2_eq_col4_unique_le_10_pow_100",
+      "lean_statement_sha256": "c9412c46fa9e761494cbcd9d173b7469cacf3f66cd6812ac6ee894058a2b6edf",
+      "informal_statement": "For all `x, z, t : ℕ` with `4 ≤ x`, `8 ≤ z`, `x.choose 2 = t`, `z.choose 4 = t`, and `t ≤ 10^100`, we have `x = 21 ∧ z = 10 ∧ t = 210`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.col2_eq_col4_unique_le_10_pow_100_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both left-half restrictions x≥4 and z≥8 precede uniqueness. The witness (21,10,210) attains it. The public descent summaries specify the left half."
+    },
+    {
+      "claim_id": "C49",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.no_col234_triple_up_to_10_pow_100",
+      "lean_statement_sha256": "45b374daeadba0d38212e5fc97f3683612fdf68dfaece539e16c7017da6884a2",
+      "informal_statement": "For all `x, y, z, t : ℕ` with `4 ≤ x`, `6 ≤ y`, `8 ≤ z`, and `t ≤ 10^100`, `¬(x.choose 2 = t ∧ y.choose 3 = t ∧ z.choose 4 = t)`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.no_col234_triple_up_to_10_pow_100_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The denial concerns a simultaneous three-way equality with x≥4, y≥6, z≥8 and t≤10^100."
+    },
+    {
+      "claim_id": "C50",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.binomMult_le_six_of_le_million",
+      "lean_statement_sha256": "10e7cf769bc47bf4fc26891ce359b3152645fb120421af4986aedd0571c645fb",
+      "informal_statement": "Unconditional in-kernel multiplicity cap: for every `t : ℕ` with `2 ≤ t`, `t ≠ 3003`, and `t ≤ 10^6`, `binomMult t ≤ 6`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.binomMult_le_six_of_le_million_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The unconditional cap covers 2≤t≤10^6 with 3003 expressly removed."
+    },
+    {
+      "claim_id": "C51",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.unique_mult_ge_seven_le_million",
+      "lean_statement_sha256": "a0814b31f5c127f1079c0ee34edbe3ae156c5e006ab6b483db642cd15e55ac90",
+      "informal_statement": "Unconditional in-kernel uniqueness: for every `t : ℕ` with `2 ≤ t` and `t ≤ 10^6`, `7 ≤ binomMult t ↔ t = 3003`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.unique_mult_ge_seven_le_million_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Within the inclusive million range starting at two, multiplicity at least seven is equivalent to equality with 3003."
+    },
+    {
+      "claim_id": "C52",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.binomMult_le_six_to_10_pow_30",
+      "lean_statement_sha256": "1e601e58bb15b1ff0e91bc3afaf61040c4380c9b1d04b3ee0b390c6750ee4d4f",
+      "informal_statement": "Full `10^30` multiplicity cap (conditional on `HighColCensus10Pow30`): assuming the atomic external `k ≥ 5` box census `HighColCensus10Pow30`, for every `t : ℕ` with `2 ≤ t`, `t ≠ 3003`, and `t ≤ 10^30`, `binomMult t ≤ 6`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.binomMult_le_six_to_10_pow_30_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The single census premise precedes the cap on 2≤t≤10^30 except 3003. The other branch of the triple reduction follows from C49. The archive description retains both the exception and the census premise."
+    },
+    {
+      "claim_id": "C53",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.unique_mult_ge_seven_to_10_pow_30",
+      "lean_statement_sha256": "57e386a55550162e57607086c5665d76393890459da2350def3a3457f12801c6",
+      "informal_statement": "Full `10^30` uniqueness (conditional on `HighColCensus10Pow30`): assuming the atomic external `k ≥ 5` box census `HighColCensus10Pow30`, for every `t : ℕ` with `2 ≤ t` and `t ≤ 10^30`, `7 ≤ binomMult t ↔ t = 3003`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.unique_mult_ge_seven_to_10_pow_30_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The same census premise precedes uniqueness on the full inclusive interval starting at two. C02 supplies the exceptional direction."
+    },
+    {
+      "claim_id": "C54",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.prong3_archimedean_shift_sandwich",
+      "lean_statement_sha256": "0215f2a5f53bda252eea68ee28c1e905fe21826241c86dc7e36dfa491a3dbbbc",
+      "informal_statement": "For all `n₁, k₁, n₂, k₂ : ℕ` with `1 ≤ k₁`, `k₁ < k₂`, `2 * k₂ ≤ n₂`, and `n₁.choose k₁ = n₂.choose k₂`, we have `n₂ < n₁`, `(n₂ - k₂ + 1)^(n₁ - n₂ + (k₂ - k₁)) ≤ n₁^(n₁ - n₂) * k₂^(k₂ - k₁)`, and `(n₂ + 1)^(n₁ - n₂) * (k₁ + 1)^(k₂ - k₁) ≤ (n₁ - k₁)^(n₁ - n₂ + (k₂ - k₁))`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.prong3_archimedean_shift_sandwich_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Row drop is asserted together with both weak product bounds. Only the second row needs an explicit left-half premise."
+    },
+    {
+      "claim_id": "C55",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.prong3_superlinear_row_blowup",
+      "lean_statement_sha256": "fc2a1f9893d50f5e9a12fc5cc9434b86afbcbade10345229226e30885917d285",
+      "informal_statement": "For all `n₁, k₁, n₂, k₂ : ℕ` with `2 ≤ k₁`, `k₁ < k₂`, `2 * k₂ ≤ n₂`, and `n₁.choose k₁ = n₂.choose k₂`, the cleared-power superlinear row blow-up inequality `((2^k₁ * k₁.factorial : ℕ) : ℤ)^2 * (n₂ : ℤ)^(2 * k₂) < 2^k₂ * (k₂.factorial : ℤ)^2 * (2 * (n₁ : ℤ) - ((k₁ : ℤ) - 1))^(2 * k₁)` holds in `ℤ`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.prong3_superlinear_row_blowup_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The strict cleared-power inequality requires k₁≥2 and k₁<k₂. The factorial product on the left is cast whole, and the differences on the right are signed."
+    },
+    {
+      "claim_id": "B1",
+      "is_main": false,
+      "informal_statement": "Corollary 10(2) non-parametric integral finiteness `|C_{d,e}(ℤ_{>0})| < ∞` for distinct positive integers `d, e ≥ 1` (`d ≠ e`) (and the associated general `ℚ̄[u, u⁻¹]` curve-morphism barrier), which invoke Siegel's 1929 theorem on integral points on affine curves with `≥ 3` places at infinity plus projective curve normalization and Zariski-closure geometric irreducibility over `ℚ̄` (not in Mathlib `v4.35.0`). The polynomial-parametrization corollary (Corollary 10(1)) is now formalized unconditionally in Lean (`C19`).",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Corollary 10(2) invokes Siegel (1929) for integral points on affine curves with at least three places at infinity, with projective normalization, geometric irreducibility of the Zariski closure over ℚ̄, and associated Laurent curve morphisms. C19 proves Corollary 10(1) unconditionally.",
+      "notes": "The source claim now requires distinct positive shifts, excluding the infinite family (k+1,k) at (d,e)=(0,1)."
+    },
+    {
+      "claim_id": "B2",
+      "is_main": false,
+      "informal_statement": "Exact geometric genus formulas `g(X̃_{k,2}) = ⌊(k - 1)/2⌋` (`k ≥ 3`) and `g(X̃_{k,3}) = k - 1 - 1_{3 ∣ k}` (`k ≥ 4`), which invoke smooth projective normalization of singular plane curves at infinity and the Riemann–Hurwitz ramification formula (not in Mathlib `v4.35.0`).",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "The geometric genera require smooth projective normalization and the Riemann–Hurwitz ramification formula for the degree-two and degree-three covers. C36 and C37 control the affine gradients."
+    },
+    {
+      "claim_id": "B3",
+      "is_main": false,
+      "informal_statement": "Remaining `325` carry-first Lucas + `𝔽_p[x]`-GCD witness certificates (`median p = 8,747`, `max p = 344,251`, cumulative `∑ p = 8,575,899`, `~1,909×` the in-kernel `2 ≤ i ≤ 10` residue-scan work `∑ p = 4,491`, on `64`-digit `n_{75}` and `~3.18 × 10^{62}`-digit binomials) verified independently in `~13 s` in zero-float Python across `m1_verify.py`, `verify_singmaster.py`, and `blind_verify_singmaster.py` (`m1_receipt.json` internal `receipt_sha256` `94f9617de77ca2a4b7a1ac2e48f944ad295e1735920534931d99bca4e49beadf`), beyond practical pure-kernel `decide` scale without `native_decide`.",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "BARRIERS.md B3 documents 325 further Lucas and finite-field polynomial GCD witnesses, median p = 8,747, maximum p = 344,251, and ∑p = 8,575,899 versus 4,491 in the kernel prefix (about 1,909×). The 64-digit row n₇₅ indexes a coefficient of about 3.18×10^62 digits. Bulk checking the remaining certificates exceeds the practical scale of the reported kernel residue scan."
+    },
+    {
+      "claim_id": "B4",
+      "is_main": false,
+      "informal_statement": "Exhaustive zero-float scan across all `3,014,786` left-half pairs `(n, k)` with `5 ≤ k ≤ 51`, `2k ≤ n`, and `C(n, k) ≤ 10^{30}` (`~34,259×` the `88`-pair `10^6` kernel census) discharging the atomic predicate `HighColCensus10Pow30` independently in `~11 s` across three zero-float Python verifiers (`m1_verify.py`, `verify_singmaster.py`, `blind_verify_singmaster.py`; `m1_receipt.json` internal `receipt_sha256` `94f9617de77ca2a4b7a1ac2e48f944ad295e1735920534931d99bca4e49beadf`, `blind_receipt.json` internal `receipt_sha256` `15f12a287c43f3f3d4a679dc52234b99834c87599587d923c38009b33abdc3ef`), beyond practical pure-kernel `decide` scale without `native_decide`.",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "BARRIERS.md B4 attributes the finite high-column census to an external scan of 3,014,786 pairs with 5 ≤ k ≤ 51, 2k ≤ n and C(n,k) ≤ 10^30. Testing their other representations discharges HighColCensus10Pow30."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "SingmasterMultiplicity.fallingEvalR_abs_lt_of_mem_Ioo",
+      "justification": "The natural factorial is cast to ℝ and divided by the nonzero real numeral 4."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SingmasterMultiplicity.shiftRatio_strictMono",
+      "justification": "For i<d, m≥d+e−1 and e≥1 give m+k−i>0 at both evaluation points. For d=0 both denominator products equal one."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SingmasterMultiplicity.slope_root_diag_eq_goldenRatio",
+      "justification": "The quotient is in ℝ and its literal divisor 2 is nonzero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SingmasterMultiplicity.wLo",
+      "justification": "Int.ediv with divisor +12 takes the floor even on negative inputs. At g=2, −51=12(−5)+9."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SingmasterMultiplicity.binomMult",
+      "justification": "C01 proves binomSolutions t finite for every natural t. Its ncard therefore always has its finite-cardinality meaning."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SingmasterMultiplicity.shift_curve_no_polynomial_parametrization",
+      "justification": "The zero polynomial equals C 0 and has natDegree zero. A nonzero polynomial of natDegree zero has only a constant coefficient, and conversely every C c has natDegree zero. The disjunction identifies precisely pairs with a nonconstant coordinate."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SingmasterMultiplicity.slope_root_diag_eq_goldenRatio",
+      "justification": "Real.sqrt is evaluated at 5>0, in its ordinary positive-root domain."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.IsShiftSolution",
+      "justification": "The second row uses natural m+k−d. The same predicate requires d≤d+e≤m, hence prevents underflow and gives room for k+e."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.W",
+      "justification": "Both inputs m,k are integers and g is cast before 5g−1. The quadratic and all outer differences are signed."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.X_k_2_affine_smooth",
+      "justification": "The coordinate x is complex, so 2x−1 is complex subtraction in the equation and its first partial."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.X_k_3_affine_smooth",
+      "justification": "The differences x−1, (x−1)³−(x−1), and 3(x−1)²−1 are complex, with no natural subtraction."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.binomSolutions",
+      "justification": "At n=0 or 1 the bound k≤n−1 contradicts k≥1. At n≥2 it is the ordinary interior endpoint."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.col2_iff_sq",
+      "justification": "n≥2 implies 2n≥1 for the natural difference in the square base."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.col3_iff_falling",
+      "justification": "n≥3 protects both natural factors n−1 and n−2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.col4_iff_double_sq",
+      "justification": "n≥4 implies 2n≥3 for the natural difference 2n−3."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.diagonal_col_empty_of_degree_jump",
+      "justification": "2^k≥1 implies (k+1)2^k≥k+1, so subtracting k is exact even at the threshold."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.fallingEvalR",
+      "justification": "The range index r is cast to ℝ before taking x−r."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.fallingEvalR_abs_lt_of_mem_Ioo",
+      "justification": "k≥3 makes the natural factorial input k−1 at least two."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.fallingPoly",
+      "justification": "X−C(r) is subtraction in Polynomial R over the given commutative ring."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.numLg",
+      "justification": "The cast of g to ℤ precedes g−1, giving −1 inside the factor at g=0."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.pell24_complete",
+      "justification": "Both natural coordinates are cast to ℤ before u²−3s², whose value can be −2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.prong3_archimedean_shift_sandwich",
+      "justification": "2k₂≤n₂ and k₁<k₂ protect n₂−k₂ and k₂−k₁. The first asserted conjunct n₂<n₁ then protects n₁−n₂ and n₁−k₁ simultaneously."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.prong3_superlinear_row_blowup",
+      "justification": "The cleared base 2n₁−(k₁−1) uses ℤ after both casts. The exponents are products in ℕ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.shiftPolyC",
+      "justification": "All three product ranges have natural lengths. Differences of factors and the final product difference take place in ℂ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.shiftPolyZ",
+      "justification": "All factor differences and the final subtraction of products lie in ℤ. Natural range lengths have no subtraction."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.shiftRatio_strictMono",
+      "justification": "The endpoint (d+e)−1 is formed after the real cast. The product factors also subtract real casts of the indices."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.shift_1_1_iff_pell",
+      "justification": "The casts of m and k place 2m−k−2 and the outer difference of squared terms in ℤ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.slope_complex_roots_simple",
+      "justification": "d≥1 protects d−1 and d+e≥2 protects d+e−1 in the natural exponents."
+    }
+  ],
+  "claims_md_sha256": "cc2072f361a58b24759f1123ad78cd909c59f4426cd86bce5e266f28966c5c88"
+}

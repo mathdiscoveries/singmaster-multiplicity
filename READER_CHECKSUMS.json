@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "9f5299f487b903f3a4396dc15f7fe03804f90cb29452294fbc966723442d5b10",
+      "source_lines": 31,
+      "reader_sha256": "26affe4b4bed76bf94de0c9baebe4f83eb80860183a6b0f291201c8ddba583a9",
+      "reader_lines": 33,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "SingmasterMultiplicity/fidelity.json",
+      "source_sha256": "15271c39d90f6b56937e5ca376a62ff8893a476f462ed4786425492da7fa2ee5",
+      "source_lines": 830,
+      "reader_sha256": "433cee5cd4db0367beacffcce7284b4f7639b8579b7b26001221504b1f88b509",
+      "reader_lines": 821,
+      "summary": "6 internal workflow fields removed"
+    },
+    {
+      "path": "SingmasterMultiplicity/receipt.json",
+      "source_sha256": "35cef407cf56561ea2079b680babae2cbd485be2c876ecf03fbc7c94e68069a7",
+      "source_lines": 3852,
+      "reader_sha256": "e689932c501ba81d75b7dc7d5dae3e64506f7bf4fb349e6384075e87982d8cdb",
+      "reader_lines": 3848,
+      "summary": "4 internal workflow fields removed"
+    },
+    {
+      "path": "swh-archive.json",
+      "source_sha256": "13dfe9a4f25df1860f76f0e85c7119eca0226f163e702b72dd730f0f7cb41d1c",
+      "source_lines": 8,
+      "reader_sha256": "aa966d8d2b7d95fb4d9b9c90322587ffb6b0b3b5852d31ba1e31d76cb550c4b6",
+      "reader_lines": 8,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}
