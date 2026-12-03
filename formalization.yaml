@@ -41,15 +41,15 @@ sources:
       - "D. A. Lind"
     type: paper
     location: "The Fibonacci Quarterly 6 (1968), no. 3, 86-93"
-    relationship: background
-    note: "Background classical reference for the (1, 1) Fibonacci-Pell binomial collision family giving infinitely many integers with multiplicity at least 6."
+    relationship: independently-proves
+    note: "Classical (1, 1) Fibonacci-Pell binomial collision family giving infinitely many integers with multiplicity at least 6, independently proved in Lean 4 (infinitely_many_binomMult_ge_six)."
   - title: "Repeated binomial coefficients and Fibonacci numbers"
     authors:
       - "David Singmaster"
     type: paper
     location: "The Fibonacci Quarterly 13 (1975), no. 4, 295-298"
-    relationship: background
-    note: "Background classical reference establishing infinitely many integers with Pascal's triangle multiplicity at least 6 via the (1, 1) Fibonacci family."
+    relationship: independently-proves
+    note: "Classical proof of infinitely many integers with Pascal's triangle multiplicity at least 6 via the (1, 1) Fibonacci family, independently proved in Lean 4 (infinitely_many_binomMult_ge_six)."
   - title: "Über einige Anwendungen diophantischer Approximationen"
     authors:
       - "C. L. Siegel"
