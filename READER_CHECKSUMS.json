@@ -11,6 +11,14 @@
       "summary": "reader checksum note added"
     },
     {
+      "path": "SingmasterMultiplicity/fidelity-packet.json",
+      "source_sha256": "1e28fcbb696b06a216412e4b4c674c33d3e4c8b0d1b4ddd74377cea9b9949fbe",
+      "source_lines": 574,
+      "reader_sha256": "6a4c239cd8f0a4cbcc453743433c2039e32521b46214331f1ee025ece1931061",
+      "reader_lines": 574,
+      "summary": "1 internal workflow field removed"
+    },
+    {
       "path": "SingmasterMultiplicity/fidelity.json",
       "source_sha256": "15271c39d90f6b56937e5ca376a62ff8893a476f462ed4786425492da7fa2ee5",
       "source_lines": 830,
@@ -25,6 +33,14 @@
       "reader_sha256": "e689932c501ba81d75b7dc7d5dae3e64506f7bf4fb349e6384075e87982d8cdb",
       "reader_lines": 3848,
       "summary": "4 internal workflow fields removed"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "72302427e098f22cea8cf644f7b7eec33f372956ab73ce450f0a2d6d6d7dcb55",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
     },
     {
       "path": "swh-archive.json",

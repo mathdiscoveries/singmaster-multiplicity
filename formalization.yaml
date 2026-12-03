@@ -50,6 +50,14 @@ sources:
     location: "The Fibonacci Quarterly 13 (1975), no. 4, 295-298"
     relationship: background
     note: "Background classical reference establishing infinitely many integers with Pascal's triangle multiplicity at least 6 via the (1, 1) Fibonacci family."
+  - title: "Über einige Anwendungen diophantischer Approximationen"
+    authors:
+      - "C. L. Siegel"
+    type: paper
+    location: "Abh. Preuss. Akad. Wiss. Phys.-Math. Kl. 1929, no. 1, 1-70"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Finiteness of integral points on affine geometrically irreducible curves with at least three places at infinity (Sec. 1, Sec. 2 / Barrier B1)."
 
 related_formalizations: []
 
@@ -80,7 +88,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI review systems"
-  notes: "Checked via SingmasterMultiplicity/Verify.lean (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+  notes: "Checked via SingmasterMultiplicity/Verify.lean (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Independent mechanical replay in the Palomar submission pipeline is pending submission. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SingmasterMultiplicity"
