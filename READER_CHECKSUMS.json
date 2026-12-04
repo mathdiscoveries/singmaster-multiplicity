@@ -30,9 +30,9 @@
       "path": "SingmasterMultiplicity/receipt.json",
       "source_sha256": "35cef407cf56561ea2079b680babae2cbd485be2c876ecf03fbc7c94e68069a7",
       "source_lines": 3852,
-      "reader_sha256": "77665215e84340c4a4443f175ebf9f37bed6304c2e88e92e9c5135dacf808992",
-      "reader_lines": 3841,
-      "summary": "11 internal workflow fields removed"
+      "reader_sha256": "561b4e0165a9de87194f3559ec7ddb85039d33c2c69ac64446519bb5f9f82bee",
+      "reader_lines": 3839,
+      "summary": "13 internal workflow fields removed"
     },
     {
       "path": "lake-manifest.json",
