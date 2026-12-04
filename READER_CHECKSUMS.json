@@ -4,9 +4,9 @@
   "files": [
     {
       "path": "README.md",
-      "source_sha256": "9f5299f487b903f3a4396dc15f7fe03804f90cb29452294fbc966723442d5b10",
+      "source_sha256": "b385e88aa57cd6dfea37c13454dc018aa01ab11462042d776339fa654cc7295e",
       "source_lines": 31,
-      "reader_sha256": "26affe4b4bed76bf94de0c9baebe4f83eb80860183a6b0f291201c8ddba583a9",
+      "reader_sha256": "57f9eefed82a80c941ba6a23729de5fc5710ec8f2682a06db221a5103637a3c4",
       "reader_lines": 33,
       "summary": "reader checksum note added"
     },

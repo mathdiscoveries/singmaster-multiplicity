@@ -17,7 +17,7 @@ Lean 4 (`v4.35.0`) + Mathlib (`v4.35.0`) formalization for `singmaster-multiplic
 ## Honest Barriers & Trust Boundary
 
 - Fifty-three of the 55 compared theorems are proved unconditionally inside the Lean 4 kernel; `binomMult_le_six_to_10_pow_30` and `unique_mult_ge_seven_to_10_pow_30` parameterize only the finite `3,014,786`-pair `k ≥ 5` box census `HighColCensus10Pow30` (independently verified in zero-float Python).
-- Remaining irreducible barriers outside pure-kernel Lean 4 (Siegel 1929 off-diagonal integral finiteness for distinct positive integers `d, e ≥ 1` in Corollary 10(2), Riemann–Hurwitz geometric genus of `X̃_{k,2}` (`k ≥ 3`) / `X̃_{k,3}` (`k ≥ 4`), and `11 ≤ i ≤ 75` Lucas witness primes up to `344,251`) are documented in `BARRIERS.md` and `sources/claims.md`.
+- Remaining irreducible barriers outside pure-kernel Lean 4 (Siegel 1929 off-diagonal integral finiteness for distinct positive integers `d, e ≥ 1` in Corollary 10(2), Riemann–Hurwitz geometric genus of `X̃_{k,2}` (`k ≥ 3`) / `X̃_{k,3}` (`k ≥ 4`), and `11 ≤ i ≤ 75` Lucas witness primes up to `344,251`) are documented in `BARRIERS.md` and the companion archive at `https://mathdiscoveries.org/results/singmaster-multiplicity`.
 
 ## Layout
 
@@ -26,7 +26,7 @@ Lean 4 (`v4.35.0`) + Mathlib (`v4.35.0`) formalization for `singmaster-multiplic
 - `SingmasterMultiplicity/Defs.lean` — Unified specification definitions extracted verbatim from `Challenge.lean` (`15` primary definitions).
 - `SingmasterMultiplicity/Sanity.lean` — Affirmative and negative tests for all 14 non-`Prop` public definitions plus canonical non-vacuity witnesses for all 49 binder-bearing compared theorems.
 - `SingmasterMultiplicity/Verify.lean` — Complete `#print axioms` audit across all `323` public declarations.
-- `sources/claims.md` & `BARRIERS.md` — Canonical claim ledger and irreducible barrier disclosures.
+- `BARRIERS.md` & `https://mathdiscoveries.org/results/singmaster-multiplicity` — Irreducible barrier disclosures and companion claim ledger.
 
 Companion page: https://mathdiscoveries.org/results/singmaster-multiplicity
 
