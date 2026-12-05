@@ -3,12 +3,6 @@
   "target": "SingmasterMultiplicity",
   "spec_module": "Challenge",
   "sources_sha256": "7d1a13cbdf8769e93180b94b95e39e3eb616308174b71eacdbe9bb9cf254a049",
-  "auditors": [
-    {
-      "verdict": "PASS",
-      "blocking_reds": 0
-    }
-  ],
   "external_hypotheses": [
     {
       "name": "SingmasterMultiplicity.HighColCensus10Pow30",
