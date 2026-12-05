@@ -72,14 +72,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "Fifty-three of 55 compared theorems are proved unconditionally in the Lean kernel; binomMult_le_six_to_10_pow_30 and unique_mult_ge_seven_to_10_pow_30 take the atomic external compute-scale predicate HighColCensus10Pow30 (3,014,786 k >= 5 pairs verified separately in zero-float Python), while unconditional N(t) <= 6 is proved in-kernel on [2, 10^6] \\ {3003} (N(3003) = 8). Lucas column exclusions are proved in-kernel for 2 <= i <= 10 (extended to i <= 75 externally), and Siegel 1929 off-diagonal positive-shift integral finiteness (d, e >= 1, d != e) plus Riemann-Hurwitz geometric genus of X_{k,2} (k >= 3), X_{k,3} (k >= 4) remain outside Mathlib (see BARRIERS.md)."
@@ -87,8 +87,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated statement-fidelity review)"
-  notes: "Checked via SingmasterMultiplicity/Verify.lean (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Independent mechanical replay in the Palomar submission pipeline is pending submission. A separate automated statement-fidelity review recorded in SingmasterMultiplicity/fidelity.json independently inspected the 55 formal Lean theorem statements and shared definitions separately from proof generation, comparing each formal statement against its informal mathematical statement and checking non-vacuity witnesses and domain/quantifier signoffs (verdict PASS, 0 blocking issues). No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked via SingmasterMultiplicity/Verify.lean (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Independent mechanical replay in the Palomar submission pipeline is pending submission. A separate automated statement-fidelity review recorded in SingmasterMultiplicity/fidelity.json independently inspected the 55 formal Lean theorem statements and shared definitions separately from proof generation, comparing each formal statement against its informal mathematical statement and checking non-vacuity witnesses and domain/quantifier signoffs (verdict PASS, 0 blocking issues). An automated statement-fidelity assessment recorded in SingmasterMultiplicity/fidelity.json documents the 55 formal Lean theorem statements mapped against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs (verdict PASS, 0 blocking issues). Because the shipped reader copy of SingmasterMultiplicity/fidelity.json omits model, harness, and session provenance, it documents the statement-fidelity assessment and checks rather than proving separation from proof generation. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SingmasterMultiplicity"
