@@ -30,4 +30,10 @@ Lean 4 (`v4.35.0`) + Mathlib (`v4.35.0`) formalization for `singmaster-multiplic
 
 Companion page: https://mathdiscoveries.org/results/singmaster-multiplicity
 
+## Prior Work and Antecedents
+
+- **D. A. Lind**, *"The quadratic field Q(sqrt(5)) and a certain Diophantine equation"* (The Fibonacci Quarterly 6 (1968), no. 3, 86-93) — Classical (1, 1) Fibonacci-Pell binomial collision family giving infinitely many integers with multiplicity at least 6, independently proved in Lean 4 (infinitely_many_binomMult_ge_six).
+- **David Singmaster**, *"Repeated binomial coefficients and Fibonacci numbers"* (The Fibonacci Quarterly 13 (1975), no. 4, 295-298) — Classical proof of infinitely many integers with Pascal's triangle multiplicity at least 6 via the (1, 1) Fibonacci family, independently proved in Lean 4 (infinitely_many_binomMult_ge_six).
+- **C. L. Siegel**, *"Über einige Anwendungen diophantischer Approximationen"* (Abh. Preuss. Akad. Wiss. Phys.-Math. Kl. 1929, no. 1, 1-70) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Finiteness of integral points on affine geometrically irreducible curves with at least three places at...
+
 Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.

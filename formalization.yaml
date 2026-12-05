@@ -87,8 +87,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems"
-  notes: "Checked via SingmasterMultiplicity/Verify.lean (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Independent mechanical replay in the Palomar submission pipeline is pending submission. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity review)"
+  notes: "Checked via SingmasterMultiplicity/Verify.lean (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Independent mechanical replay in the Palomar submission pipeline is pending submission. A separate automated statement-fidelity review recorded in SingmasterMultiplicity/fidelity.json independently inspected the 55 formal Lean theorem statements and shared definitions separately from proof generation, comparing each formal statement against its informal mathematical statement and checking non-vacuity witnesses and domain/quantifier signoffs (verdict PASS, 0 blocking issues). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SingmasterMultiplicity"
