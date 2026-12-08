@@ -58,6 +58,14 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Finiteness of integral points on affine geometrically irreducible curves with at least three places at infinity (Sec. 1, Sec. 2 / Barrier B1)."
+  - title: "Solution of a problem on figurate numbers"
+    authors:
+      - "E. T. Avanesov"
+    type: paper
+    location: "Acta Arithmetica 12 (1966/67), 409-420"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical complete determination of all positive-integer solutions to C(x, 2) = C(y, 3) (common values 1, 10, 120, 1540, 7140). Combined with elementary column-4 checks, Avanesov's result already implies the global absence of left-half (2, 3, 4) binomial triples without any 10^100 cutoff; the present Lean 4 formalization instead proves the elementary finite-range Z[sqrt(3)] descent up to 10^100 (col2_eq_col4_unique_le_10_pow_100, no_col234_triple_up_to_10_pow_100) self-contained inside the kernel."
 
 related_formalizations: []
 

@@ -12,10 +12,10 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "3962293c135f9217138a79439454ebf9aae5dafa368eccd8485a79ad76dcc640",
-      "source_lines": 37,
-      "reader_sha256": "7b47aea1b9449b4a9fdfc5790588f1c1888e95c76c33bbeb5b81c868418ede40",
-      "reader_lines": 39,
+      "source_sha256": "9119dc562b293194cf8435a1eaadc84be3c84d4db0c1373f4b8a88f67156e200",
+      "source_lines": 38,
+      "reader_sha256": "1c31142ed5854765b36635170558f869bab18be6f7b85c0b9044f5f81dd9ae39",
+      "reader_lines": 40,
       "summary": "reader checksum note added"
     },
     {
@@ -36,8 +36,8 @@
     },
     {
       "path": "SingmasterMultiplicity/receipt.json",
-      "source_sha256": "1e51dd3ef2710f3a788744ddc89d563c8536cd52833a9042b6251776177356e6",
-      "source_lines": 3855,
+      "source_sha256": "7250b8af9d958052f57ccd7e50d057ffb624d3bb1e1ade373ae2162c78381242",
+      "source_lines": 3859,
       "reader_sha256": "f2f6ab018f7b39775d73810e11ae3e83cb912a5c2449c19634c2fa72871a46f7",
       "reader_lines": 3839,
       "summary": "standalone reader metadata export"

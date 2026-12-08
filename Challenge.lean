@@ -40,13 +40,13 @@ and all 55 compared main and supporting theorems for `SingmasterMultiplicity`:
   the quadratic degree dichotomy `[ℚ(θ_{d,e}) : ℚ] ≤ 2 ↔ d = e`.
 * Explicit Siegel-free diagonal Runge quadratic invariant `W_g(m, k)`, `1/4` fractional gap,
   all-`g ≥ 2` cutoff (`k < 5 g^3`, `m < 16 g^3`) and finiteness, uniqueness of `(1, 1)` among all
-  quadratic-slope shifts, complete zero-solution emptiness for `2 ≤ g ≤ 10`, and all-`g ≥ 2`
-  degree-jump exclusions for columns `k = 1, 2`.
+  quadratic-slope shifts admitting infinitely many positive-integer solutions, complete zero-solution
+  emptiness for `2 ≤ g ≤ 10`, and all-`g ≥ 2` degree-jump exclusions for columns `k = 1, 2`.
 * Rolle critical-value bounds and affine smoothness of `X_{k,2}` (`k ≥ 3`) and `X_{k,3}`
   (`k ≥ 4`) over `ℂ`, doubly-exponential non-holonomic growth barrier against fixed-column hits
   of the `(1, 1)` family, and carry-first Lucas exclusions for `2 ≤ i ≤ 10`, `2 ≤ r ≤ 6`.
-* Elementary `ℤ[√3]` Pell descent solving `C(x, 2) = C(z, 4)` uniquely at `t = 210` up to
-  `10 ^ 100`, unconditional in-kernel `N(t) ≤ 6` cap for `2 ≤ t ≤ 10 ^ 6` (`t ≠ 3003`),
+* Elementary `ℤ[√3]` Pell descent solving left-half `C(x, 2) = C(z, 4)` (`x ≥ 4`, `z ≥ 8`)
+  uniquely at `(x, z, t) = (21, 10, 210)` up to `10 ^ 100`, unconditional in-kernel `N(t) ≤ 6` cap for `2 ≤ t ≤ 10 ^ 6` (`t ≠ 3003`),
   `10 ^ 30` cap parameterized strictly by the atomic `k ≥ 5` box census `HighColCensus10Pow30`,
   and all-`t` archimedean shift sandwich and superlinear row blow-up inequalities.
 
@@ -294,7 +294,7 @@ theorem diagonal_shift_infinite_iff_eq_one {g : ℕ} (hg : 1 ≤ g) :
     { p : ℕ × ℕ | IsShiftSolution g g p.1 p.2 }.Infinite ↔ g = 1 := by
   sorry
 
-/-- Uniqueness of `(1, 1)` among all fixed shifts `(d, e) ≥ (1, 1)` with quadratic asymptotic slope (`[ℚ(θ) : ℚ] ≤ 2`). -/
+/-- Uniqueness of `(1, 1)` among all fixed shifts `(d, e) ≥ (1, 1)` with quadratic asymptotic slope (`[ℚ(θ) : ℚ] ≤ 2`) that admit infinitely many positive-integer shift solutions. -/
 theorem unique_quadratic_slope_infinite_shift_root {d e : ℕ} (hd : 1 ≤ d) (he : 1 ≤ e) :
     ((∃ θ : ℝ, 0 < θ ∧ θ ^ (d + e) = (θ + 1) ^ d ∧
         Module.finrank ℚ (IntermediateField.adjoin ℚ ({θ} : Set ℝ)) ≤ 2) ∧
@@ -412,13 +412,13 @@ theorem pell24_complete {u s : ℕ} (hu : 1 ≤ u) (hs : 1 ≤ s)
     ∃ m : ℕ, pell24Pair m = (u, s) := by
   sorry
 
-/-- Unconditional uniqueness of `(21, 10, 210)` for `C(x, 2) = C(z, 4)` up to `10 ^ 100`. -/
+/-- Unconditional uniqueness of `(x, z, t) = (21, 10, 210)` for left-half `C(x, 2) = C(z, 4)` with `x ≥ 4`, `z ≥ 8`, and `t ≤ 10 ^ 100`. -/
 theorem col2_eq_col4_unique_le_10_pow_100 {x z t : ℕ} (hx : 4 ≤ x) (hz : 8 ≤ z)
     (hc2 : Nat.choose x 2 = t) (hc4 : Nat.choose z 4 = t) (ht : t ≤ 10 ^ 100) :
     x = 21 ∧ z = 10 ∧ t = 210 := by
   sorry
 
-/-- Unconditional absence of any `(2, 3, 4)` binomial triple up to `10 ^ 100`. -/
+/-- Unconditional absence of any left-half `(2, 3, 4)` binomial triple with `x ≥ 4`, `y ≥ 6`, `z ≥ 8`, and `t ≤ 10 ^ 100`. -/
 theorem no_col234_triple_up_to_10_pow_100 {x y z t : ℕ}
     (hx : 4 ≤ x) (hy : 6 ≤ y) (hz : 8 ≤ z) (ht : t ≤ 10 ^ 100) :
     ¬ (Nat.choose x 2 = t ∧ Nat.choose y 3 = t ∧ Nat.choose z 4 = t) := by
