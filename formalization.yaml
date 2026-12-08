@@ -66,6 +66,22 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Classical complete determination of all positive-integer solutions to C(x, 2) = C(y, 3) (common values 1, 10, 120, 1540, 7140). Combined with elementary column-4 checks, Avanesov's result already implies the global absence of left-half (2, 3, 4) binomial triples without any 10^100 cutoff; the present Lean 4 formalization instead proves the elementary finite-range Z[sqrt(3)] descent up to 10^100 (col2_eq_col4_unique_le_10_pow_100, no_col234_triple_up_to_10_pow_100) self-contained inside the kernel."
+  - title: "A note on the Diophantine equation (x choose 4) = (y choose 2)"
+    authors:
+      - "Á. Pintér"
+    type: paper
+    location: "Publicationes Mathematicae Debrecen 47 (1995), no. 3-4, 411-415"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical complete global solution of C(x, 2) = C(z, 4) via elliptic curves and linear forms in elliptic logarithms (proving (x, z, t) = (21, 10, 210) is the unique left-half solution with x >= 4, z >= 8 without any 10^100 bound). Cited to distinguish the stronger classical global result from the self-contained elementary finite-range Z[sqrt(3)] descent formalized in Lean 4 (col2_eq_col4_unique_le_10_pow_100)."
+  - title: "A binomial Diophantine equation"
+    authors:
+      - "B. M. M. de Weger"
+    type: paper
+    location: "The Quarterly Journal of Mathematics (Oxford) 47 (1996), 221-231"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical complete global solution of C(x, 2) = C(z, 4) showing (x, z, t) = (21, 10, 210) is the unique non-trivial positive-integer solution with z >= 8 (without any 10^100 bound). Cited to distinguish the established global mathematical theorem from the self-contained elementary finite-range Lean 4 verification up to 10^100 (col2_eq_col4_unique_le_10_pow_100, no_col234_triple_up_to_10_pow_100)."
 
 related_formalizations: []
 
