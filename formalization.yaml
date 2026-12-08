@@ -82,6 +82,32 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Classical complete global solution of C(x, 2) = C(z, 4) showing (x, z, t) = (21, 10, 210) is the unique non-trivial positive-integer solution with z >= 8 (without any 10^100 bound). Cited to distinguish the established global mathematical theorem from the self-contained elementary finite-range Lean 4 verification up to 10^100 (col2_eq_col4_unique_le_10_pow_100, no_col234_triple_up_to_10_pow_100)."
+  - title: "Equal binomial coefficients: some elementary considerations"
+    authors:
+      - "B. M. M. de Weger"
+    type: paper
+    location: "Journal of Number Theory 63 (1997), no. 2, 373-386"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical elementary analysis and computational search for equal binomial coefficients and Singmaster multiplicity benchmarks."
+  - title: "Improved bounds on the number of ways of expressing t as a binomial coefficient"
+    authors:
+      - "D. M. Kane"
+    type: paper
+    location: "Integers 7 (2007), #A53"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Best known unconditional asymptotic upper bound N(t) = O((log t)(log log log t) / (log log t)^3) toward Singmaster's Conjecture."
+  - title: "Binomial collisions and near collisions"
+    authors:
+      - "A. Blokhuis"
+      - "A. E. Brouwer"
+      - "B. M. M. de Weger"
+    type: paper
+    location: "Integers 17 (2017), #A64"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Published computational verification of binomial collisions up to 10^60 (establishing that 3003 is the only integer below 10^60 with binomial multiplicity exceeding 6, substantially exceeding both the unconditional 10^6 range and the conditional 10^30 range of this package). Cited to distinguish the self-contained Lean 4 verification (binomMult_le_six_of_le_million, binomMult_le_six_to_10_pow_30) from the previously established larger-range computational benchmark."
 
 related_formalizations: []
 
