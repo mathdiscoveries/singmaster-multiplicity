@@ -3,13 +3,14 @@
   "target": "SingmasterMultiplicity",
   "spec_module": "Challenge",
   "sources_sha256": "7d1a13cbdf8769e93180b94b95e39e3eb616308174b71eacdbe9bb9cf254a049",
+  "scope": "55 compared Challenge.lean theorems, with 323 public theorems and lemmas explicitly listed in Verify.lean across the 10-file Lean package (Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean holds the 55 intentional Palomar Comparator sorry placeholders). The 53 unconditional pure-kernel theorems include Corollary 10(1), shift_curve_no_polynomial_parametrization. The two 10^30 results binomMult_le_six_to_10_pow_30 and unique_mult_ge_seven_to_10_pow_30 assume only the atomic external_compute_scale predicate HighColCensus10Pow30 in addition to their ordinary mathematical inputs. B1–B4 cover Siegel and Laurent morphisms, normalized genera, the extended Lucas table, and the external census. The general Singmaster conjecture N(t) = O(1) remains open. All 55 ledger comparisons are exact. C11 and C17 retain d ≥ 0, e ≥ 1. B1 requires distinct positive integers d, e ≥ 1. Frozen source comments are advisory. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "external_hypotheses": [
     {
       "name": "SingmasterMultiplicity.HighColCensus10Pow30",
       "declaration": "SingmasterMultiplicity.HighColCensus10Pow30",
       "class": "external_compute_scale",
       "atomic": true,
-      "citation": "Exhaustive zero-float Python verification across all 3,014,786 left-half pairs (n, k) with 5 <= k <= 51, 2k <= n, and C(n, k) <= 10^30 across three independent zero-float verifiers: Reported external computations (not included in this standalone package) (archived external computation receipts (not included in this standalone package) internal receipt_sha256 94f9617de77ca2a4b7a1ac2e48f944ad295e1735920534931d99bca4e49beadf, raw file SHA-256 069b9db70d80423ae3cd43a49beaeaf2ab937406852cc606cf40457d59d455a1), reported external computations (not included in this standalone package), and reported external computations (not included in this standalone package) (archived external computation receipts (not included in this standalone package) internal receipt_sha256 15f12a287c43f3f3d4a679dc52234b99834c87599587d923c38009b33abdc3ef, raw file SHA-256 4431d2f0397d0bf717a1df8746dce84b676566e0b33666ffbd2e3023d431ebbd; see BARRIERS.md B4).",
+      "citation": "Reported in companion materials (https://mathdiscoveries.org/results/singmaster-multiplicity; see BARRIERS.md B4) as an external zero-float Python census across all 3,014,786 left-half pairs (n, k) with 5 <= k <= 51, 2k <= n, and C(n, k) <= 10^30; external scripts and outputs are not included in and cannot be confirmed from this standalone Lean package.",
       "barrier": "Exhaustively scanning all 3,014,786 left-half pairs (n, k) with 5 <= k <= 51, 2k <= n, and C(n, k) <= 10^30 against columns 2, 3, 4 and all other k >= 5 (~34,259x the 88-pair 10^6 kernel census) exceeds pure-kernel Lean 4 decide reduction limits without native_decide (see BARRIERS.md B4).",
       "used_by": [
         "SingmasterMultiplicity.binomMult_le_six_to_10_pow_30",
@@ -591,7 +592,7 @@
     {
       "claim_id": "B3",
       "is_main": false,
-      "informal_statement": "Remaining `325` carry-first Lucas + `𝔽_p[x]`-GCD witness certificates (`median p = 8,747`, `max p = 344,251`, cumulative `∑ p = 8,575,899`, `~1,909×` the in-kernel `2 ≤ i ≤ 10` residue-scan work `∑ p = 4,491`, on `64`-digit `n_{75}` and `~3.18 × 10^{62}`-digit binomials) verified independently in `~13 s` in zero-float Python across reported external computations (not included in this standalone package), and reported external computations (not included in this standalone package) (archived external computation receipts (not included in this standalone package) internal `receipt_sha256` `94f9617de77ca2a4b7a1ac2e48f944ad295e1735920534931d99bca4e49beadf`), beyond practical pure-kernel `decide` scale without `native_decide`.",
+      "informal_statement": "Remaining `325` carry-first Lucas + `𝔽_p[x]`-GCD witness certificates (`median p = 8,747`, `max p = 344,251`, cumulative `∑ p = 8,575,899`, `~1,909×` the in-kernel `2 ≤ i ≤ 10` residue-scan work `∑ p = 4,491`, on `64`-digit `n_{75}` and `~3.18 × 10^{62}`-digit binomials), reported in companion materials as external zero-float Python checks (`~13 s` reported for all `370` witnesses together with the full `k ≥ 5` box census; external scripts and outputs are not included in and cannot be confirmed from this standalone package; see `BARRIERS.md` B3), beyond practical pure-kernel `decide` scale without `native_decide`.",
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,
@@ -601,7 +602,7 @@
     {
       "claim_id": "B4",
       "is_main": false,
-      "informal_statement": "Exhaustive zero-float scan across all `3,014,786` left-half pairs `(n, k)` with `5 ≤ k ≤ 51`, `2k ≤ n`, and `C(n, k) ≤ 10^{30}` (`~34,259×` the `88`-pair `10^6` kernel census) discharging the atomic predicate `HighColCensus10Pow30` independently in `~11 s` across three zero-float Python verifiers (reported external computations (not included in this standalone package); archived external computation receipts (not included in this standalone package) internal `receipt_sha256` `94f9617de77ca2a4b7a1ac2e48f944ad295e1735920534931d99bca4e49beadf`, archived external computation receipts (not included in this standalone package) internal `receipt_sha256` `15f12a287c43f3f3d4a679dc52234b99834c87599587d923c38009b33abdc3ef`), beyond practical pure-kernel `decide` scale without `native_decide`.",
+      "informal_statement": "Exhaustive zero-float scan across all `3,014,786` left-half pairs `(n, k)` with `5 ≤ k ≤ 51`, `2k ≤ n`, and `C(n, k) ≤ 10^{30}` (`~34,259×` the `88`-pair `10^6` kernel census), reported in companion materials as an external zero-float Python census discharging the atomic predicate `HighColCensus10Pow30` (`~11 s`, not included in or independently verifiable from this standalone package; see `BARRIERS.md` B4), beyond practical pure-kernel `decide` scale without `native_decide`.",
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,

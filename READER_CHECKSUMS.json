@@ -12,11 +12,11 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "abe9559f2f4ddb5ac0f1749484e90e9823036be06cb2d86c128181adec30a6f2",
+      "source_sha256": "3962293c135f9217138a79439454ebf9aae5dafa368eccd8485a79ad76dcc640",
       "source_lines": 37,
-      "reader_sha256": "3872c8c6115bed7551d545b46e67020fa2bdc90e76ac1ba39d111be75c8651d4",
+      "reader_sha256": "7b47aea1b9449b4a9fdfc5790588f1c1888e95c76c33bbeb5b81c868418ede40",
       "reader_lines": 39,
-      "summary": "standalone reader metadata export; reader checksum note added"
+      "summary": "reader checksum note added"
     },
     {
       "path": "SingmasterMultiplicity/fidelity-packet.json",
@@ -28,18 +28,18 @@
     },
     {
       "path": "SingmasterMultiplicity/fidelity.json",
-      "source_sha256": "15271c39d90f6b56937e5ca376a62ff8893a476f462ed4786425492da7fa2ee5",
+      "source_sha256": "6a0392ea2ecfcb2f71ec4689c8636065dea6572f5b3e3aa90245ceb50e44c789",
       "source_lines": 830,
-      "reader_sha256": "d2c23a749c3fd8bf42feb5ef3285a6dbb0a12574cb4f75cde5ff3adb852652e9",
-      "reader_lines": 754,
+      "reader_sha256": "a2f1cc14673d0e89f6528db518a18a0602c3e7c747a075a3a8d274dca6ad3d91",
+      "reader_lines": 755,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "SingmasterMultiplicity/receipt.json",
-      "source_sha256": "35cef407cf56561ea2079b680babae2cbd485be2c876ecf03fbc7c94e68069a7",
-      "source_lines": 3852,
-      "reader_sha256": "6d47748c147422e74a9a47c8bf6ed64ceebc1bd2bb927a93617ccb644691a268",
-      "reader_lines": 3838,
+      "source_sha256": "1e51dd3ef2710f3a788744ddc89d563c8536cd52833a9042b6251776177356e6",
+      "source_lines": 3855,
+      "reader_sha256": "f2f6ab018f7b39775d73810e11ae3e83cb912a5c2449c19634c2fa72871a46f7",
+      "reader_lines": 3839,
       "summary": "standalone reader metadata export"
     },
     {

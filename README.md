@@ -6,7 +6,7 @@ Lean 4 (`v4.35.0`) + Mathlib (`v4.35.0`) formalization for `singmaster-multiplic
 
 ## Scope & Compared Results (`55` Compared Theorems)
 
-`Challenge.lean` and `Solution.lean` (`comparator.json`) expose **55 compared theorems** (zero `sorry` outside `Challenge.lean`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only):
+`Challenge.lean` and `Solution.lean` (`comparator.json`) expose **55 compared theorems**; `Solution.lean` and the audited library contain zero `sorry`, zero `native_decide`, and standard axioms `{propext, Classical.choice, Quot.sound}` only, while `Challenge.lean` holds the 55 intentional Palomar Comparator `sorry` placeholders against which Palomar Comparator checks `Solution.lean`:
 
 1. **Multiplicity `N(t)`, Exact Small Values, & `(1, 1)` Infinite Family:** Unconditional finiteness of `binomSolutions t`, exact values `N(3003) = 8`, `N(120) = 6`, `N(210) = 6`, fixed-shift polynomial equivalence, Pell hyperbola characterization of `(1, 1)`, and the Lind–Singmaster–Tovey Fibonacci–Pell family yielding infinitely many integers with `N(t) ≥ 6`.
 2. **Shift Monotonicity, Smoothness at Infinity, Zero `ℂ`-Lines & Polynomial Parametrizations, & Slope Degree Dichotomy:** Strict monotonicity of the binomial shift ratio on `[d + e - 1, ∞)` for all `d ≥ 0, e ≥ 1, k > 0`, absence of vertical `ℂ`-lines on `C_{d,e}` (`d ≥ 0, e ≥ 1`), and for all positive integers `d, e ≥ 1`: simplicity of all complex roots of `z^(d+e) - (z + 1)^d`, unique positive irrational slope root `θ_{d,e} > 1`, complete absence of sloped `ℂ`-lines and non-constant complex polynomial parametrizations `(m(u), k(u))` on `C_{d,e}`, and `[ℚ(θ_{d,e}) : ℚ] ≤ 2` if and only if `d = e` (with `θ_{g,g} = (1 + √5)/2` and `[ℚ(θ_{d,e}) : ℚ] ≥ 3` for distinct positive integers `d ≠ e`).
@@ -16,7 +16,7 @@ Lean 4 (`v4.35.0`) + Mathlib (`v4.35.0`) formalization for `singmaster-multiplic
 
 ## Honest Barriers & Trust Boundary
 
-- Fifty-three of the 55 compared theorems are proved unconditionally inside the Lean 4 kernel; `binomMult_le_six_to_10_pow_30` and `unique_mult_ge_seven_to_10_pow_30` parameterize only the finite `3,014,786`-pair `k ≥ 5` box census `HighColCensus10Pow30` (verified in zero-float Python).
+- Fifty-three of the 55 compared theorems are proved unconditionally inside the Lean 4 kernel; `binomMult_le_six_to_10_pow_30` and `unique_mult_ge_seven_to_10_pow_30` parameterize only the finite `3,014,786`-pair `k ≥ 5` box census `HighColCensus10Pow30` (reported in companion materials as an external zero-float Python computation not included in or independently verifiable from this standalone package).
 - Remaining irreducible barriers outside pure-kernel Lean 4 (Siegel 1929 off-diagonal integral finiteness for distinct positive integers `d, e ≥ 1` in Corollary 10(2), Riemann–Hurwitz geometric genus of `X̃_{k,2}` (`k ≥ 3`) / `X̃_{k,3}` (`k ≥ 4`), and `11 ≤ i ≤ 75` Lucas witness primes up to `344,251`) are documented in `BARRIERS.md` and the companion archive at `https://mathdiscoveries.org/results/singmaster-multiplicity`.
 
 ## Layout
@@ -25,7 +25,7 @@ Lean 4 (`v4.35.0`) + Mathlib (`v4.35.0`) formalization for `singmaster-multiplic
 - `SingmasterMultiplicity.lean` — Root library importing `Defs`, `FibonacciAndSlope`, `DiagonalRunge`, `ExclusionsAndCap`, `Hardening`, and `Sanity`.
 - `SingmasterMultiplicity/Defs.lean` — Unified specification definitions extracted verbatim from `Challenge.lean` (`15` primary definitions).
 - `SingmasterMultiplicity/Sanity.lean` — Affirmative and negative tests for all 14 non-`Prop` public definitions plus canonical non-vacuity witnesses for all 49 binder-bearing compared theorems.
-- `SingmasterMultiplicity/Verify.lean` — Complete `#print axioms` audit across all `323` public declarations.
+- `SingmasterMultiplicity/Verify.lean` — `#print axioms` audit across the `323` public theorems and lemmas explicitly listed in `Verify.lean`.
 - `BARRIERS.md` & `https://mathdiscoveries.org/results/singmaster-multiplicity` — Irreducible barrier disclosures and companion claim ledger.
 
 Companion page: https://mathdiscoveries.org/results/singmaster-multiplicity
