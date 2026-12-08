@@ -73,7 +73,7 @@ sources:
     location: "Publicationes Mathematicae Debrecen 47 (1995), no. 3-4, 411-415"
     relationship: background
     author_endorsement: not-contacted
-    note: "Classical complete global solution of C(x, 2) = C(z, 4) via elliptic curves and linear forms in elliptic logarithms (proving (x, z, t) = (21, 10, 210) is the unique left-half solution with x >= 4, z >= 8 without any 10^100 bound). Cited to distinguish the stronger classical global result from the self-contained elementary finite-range Z[sqrt(3)] descent formalized in Lean 4 (col2_eq_col4_unique_le_10_pow_100)."
+    note: "Classical complete global solution of C(x, 2) = C(z, 4) via elliptic curves and linear forms in elliptic logarithms (proving (x, z, t) = (21, 10, 210) is the unique left-half solution with x >= 4, z >= 8 without any 10^100 bound). Cited to distinguish the stronger classical global result from the self-contained elementary finite-range Z[sqrt(3)] descent up to 10^100 (col2_eq_col4_unique_le_10_pow_100)."
   - title: "A binomial Diophantine equation"
     authors:
       - "B. M. M. de Weger"
