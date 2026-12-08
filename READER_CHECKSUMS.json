@@ -3,12 +3,20 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
+      "path": "CITATION.cff",
+      "source_sha256": "224e8f1f035b79c5144eff4f8a83d4f34c4c7ab2e11f971475579606bda321d3",
+      "source_lines": 10,
+      "reader_sha256": "d6dc725fb9be0a710fe8fcb7ffa868a7bf4661ffc78f9ca9a26ca0211ed104bc",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "README.md",
       "source_sha256": "abe9559f2f4ddb5ac0f1749484e90e9823036be06cb2d86c128181adec30a6f2",
       "source_lines": 37,
-      "reader_sha256": "564dff0d30943fd126a8fa730f7617d9a224832322fddf35803425e67f1ffd56",
+      "reader_sha256": "3872c8c6115bed7551d545b46e67020fa2bdc90e76ac1ba39d111be75c8651d4",
       "reader_lines": 39,
-      "summary": "reader checksum note added"
+      "summary": "standalone reader metadata export; reader checksum note added"
     },
     {
       "path": "SingmasterMultiplicity/fidelity-packet.json",
@@ -22,7 +30,7 @@
       "path": "SingmasterMultiplicity/fidelity.json",
       "source_sha256": "15271c39d90f6b56937e5ca376a62ff8893a476f462ed4786425492da7fa2ee5",
       "source_lines": 830,
-      "reader_sha256": "74dc5f9f138641e311b434855fcc25259a059bd9ebf85e6c8a416ea5d3b826b2",
+      "reader_sha256": "d2c23a749c3fd8bf42feb5ef3285a6dbb0a12574cb4f75cde5ff3adb852652e9",
       "reader_lines": 754,
       "summary": "standalone reader metadata export"
     },
