@@ -3,15 +3,6 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
-      "path": "Challenge.lean",
-      "source_sha256": "71a9dc4443c631bf3d231f61a2b37319bd802fc41d8d9d578362e1cc383910a7",
-      "source_lines": 466,
-      "reader_sha256": "71a9dc4443c631bf3d231f61a2b37319bd802fc41d8d9d578362e1cc383910a7",
-      "reader_lines": 466,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "d004e92f1f1a9e0178dc078f66d15ba4d1369465c428d0f1b91f8832c5fa6d93"
-    },
-    {
       "path": "README.md",
       "source_sha256": "d9a13afb7e09ef3f126aa06d62063bd16e8c39391be328512dd0d272faa33f56",
       "source_lines": 45,
