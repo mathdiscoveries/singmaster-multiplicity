@@ -20,15 +20,6 @@
       "summary": "reader checksum note added"
     },
     {
-      "path": "SingmasterMultiplicity/Hardening.lean",
-      "source_sha256": "c26d64b80a5a1e53d4b561a217d79946ca16cf2623a231bcc7cdd90b7d70e7f8",
-      "source_lines": 1417,
-      "reader_sha256": "c26d64b80a5a1e53d4b561a217d79946ca16cf2623a231bcc7cdd90b7d70e7f8",
-      "reader_lines": 1417,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "5dba3b1274599a10a24ae7a499d828158ce43e9341d43540362e5ed017ff5bb0"
-    },
-    {
       "path": "SingmasterMultiplicity/fidelity-packet.json",
       "source_sha256": "1e28fcbb696b06a216412e4b4c674c33d3e4c8b0d1b4ddd74377cea9b9949fbe",
       "source_lines": 574,
