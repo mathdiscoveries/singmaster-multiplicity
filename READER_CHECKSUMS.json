@@ -3,12 +3,30 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
+      "path": "Challenge.lean",
+      "source_sha256": "71a9dc4443c631bf3d231f61a2b37319bd802fc41d8d9d578362e1cc383910a7",
+      "source_lines": 466,
+      "reader_sha256": "71a9dc4443c631bf3d231f61a2b37319bd802fc41d8d9d578362e1cc383910a7",
+      "reader_lines": 466,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d004e92f1f1a9e0178dc078f66d15ba4d1369465c428d0f1b91f8832c5fa6d93"
+    },
+    {
       "path": "README.md",
       "source_sha256": "d9a13afb7e09ef3f126aa06d62063bd16e8c39391be328512dd0d272faa33f56",
       "source_lines": 45,
       "reader_sha256": "db4386635a81aceb2f3706ea5573ba5e6abdaf678a20e58944e819e16beba77a",
       "reader_lines": 47,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "SingmasterMultiplicity/Hardening.lean",
+      "source_sha256": "c26d64b80a5a1e53d4b561a217d79946ca16cf2623a231bcc7cdd90b7d70e7f8",
+      "source_lines": 1417,
+      "reader_sha256": "c26d64b80a5a1e53d4b561a217d79946ca16cf2623a231bcc7cdd90b7d70e7f8",
+      "reader_lines": 1417,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5dba3b1274599a10a24ae7a499d828158ce43e9341d43540362e5ed017ff5bb0"
     },
     {
       "path": "SingmasterMultiplicity/fidelity-packet.json",
@@ -20,18 +38,18 @@
     },
     {
       "path": "SingmasterMultiplicity/fidelity.json",
-      "source_sha256": "6a0392ea2ecfcb2f71ec4689c8636065dea6572f5b3e3aa90245ceb50e44c789",
-      "source_lines": 830,
-      "reader_sha256": "a2f1cc14673d0e89f6528db518a18a0602c3e7c747a075a3a8d274dca6ad3d91",
+      "source_sha256": "bff99c083af85aa7862d9d066712ed22fc57e25a37fa11557fa2dda98ec1f82e",
+      "source_lines": 840,
+      "reader_sha256": "cee17f788f4a41bdd5001803201fb63cdb6d87b9d5ae408914c9caa69cda453e",
       "reader_lines": 755,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "SingmasterMultiplicity/receipt.json",
-      "source_sha256": "7250b8af9d958052f57ccd7e50d057ffb624d3bb1e1ade373ae2162c78381242",
-      "source_lines": 3859,
-      "reader_sha256": "b4e11e020216037a0291b35ea8a273782465eb652faab2fad896d4025c452aa2",
-      "reader_lines": 3846,
+      "source_sha256": "72dbf60b8c4d8206f58c5a43ab10c33959c6dd41177bd86bc041dc03b485a766",
+      "source_lines": 3963,
+      "reader_sha256": "2fb49c3b8ece34fbd048e7ae8ed66c8b230648bd4517ba6a87476898bec88d8e",
+      "reader_lines": 3845,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {

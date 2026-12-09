@@ -43,8 +43,8 @@ and all 55 compared main and supporting theorems for `SingmasterMultiplicity`:
   quadratic-slope shifts admitting infinitely many positive-integer solutions, complete zero-solution
   emptiness for `2 ≤ g ≤ 10`, and all-`g ≥ 2` degree-jump exclusions for columns `k = 1, 2`.
 * Rolle critical-value bounds and affine smoothness of `X_{k,2}` (`k ≥ 3`) and `X_{k,3}`
-  (`k ≥ 4`) over `ℂ`, doubly-exponential non-holonomic growth barrier against fixed-column hits
-  of the `(1, 1)` family, and carry-first Lucas exclusions for `2 ≤ i ≤ 10`, `2 ≤ r ≤ 6`.
+  (`k ≥ 4`) over `ℂ`, doubly-exponential growth barrier against fixed-column hits
+  by exponentially bounded sequences (`x j ≤ C * A ^ j`), and carry-first Lucas exclusions for `2 ≤ i ≤ 10`, `2 ≤ r ≤ 6`.
 * Elementary `ℤ[√3]` Pell descent solving left-half `C(x, 2) = C(z, 4)` (`x ≥ 4`, `z ≥ 8`)
   uniquely at `(x, z, t) = (21, 10, 210)` up to `10 ^ 100`, unconditional in-kernel `N(t) ≤ 6` cap for `2 ≤ t ≤ 10 ^ 6` (`t ≠ 3003`),
   `10 ^ 30` cap parameterized strictly by the atomic `k ≥ 5` box census `HighColCensus10Pow30`,
@@ -358,7 +358,7 @@ theorem two_pow_lt_pell_binom {j : ℕ} (hj : 1 ≤ j) :
     2 ^ pellK j < Nat.choose (pellM j + pellK j) (pellK j) := by
   sorry
 
-/-- Doubly-exponential non-holonomic barrier: any exponentially bounded sequence hits `m_j` in column `r` finitely often. -/
+/-- Doubly-exponential growth barrier: any exponentially bounded sequence (`x j ≤ C * A ^ j`) hits `m_j` in column `r` finitely often. -/
 theorem no_exp_bounded_col_hit_pell (r : ℕ) {x : ℕ → ℕ} {C A : ℕ}
     (hbd : ∀ j : ℕ, x j ≤ C * A ^ j) :
     { j : ℕ | 1 ≤ j ∧ Nat.choose (x j) r = Nat.choose (pellM j + pellK j) (pellK j) }.Finite := by

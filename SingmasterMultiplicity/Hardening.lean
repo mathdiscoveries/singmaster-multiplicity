@@ -29,7 +29,7 @@ non-vacuous theorem interfaces for `Challenge.lean` / Palomar Comparator:
    for `d ≠ e`, uniqueness of `(1, 1)` among quadratic-slope infinite shifts, and non-vacuous
    contrapositive forms of the all-`g ≥ 2` Runge cutoff (`k < 5 * g ^ 3 ∧ m < 16 * g ^ 3`) and
    `(2, 3, 4)` triple exclusion up to `10 ^ 100`.
-4. **Doubly-Exponential Non-Holonomic Growth Barrier (`no_exp_bounded_col_hit_pell`):** For any
+4. **Doubly-Exponential Growth Barrier (`no_exp_bounded_col_hit_pell`):** For any
    fixed column `r` and any exponentially bounded sequence `x_j ≤ C * A ^ j`,
    `C(x_j, r) = C(pellM j + pellK j, pellK j)` holds for only finitely many `j`.
 5. **External Compute-Scale Census Interface (`HighColCensus10Pow30`):** Parameterless
@@ -1043,7 +1043,7 @@ theorem shift_curve_no_polynomial_parametrization {d e : ℕ} (hd : 1 ≤ d) (he
     rw [hP0, coeff_zero] at hcoeff
     exact pow_ne_zero (d + e) hklc hcoeff.symm
 
-/-! ## 4. Theorem 2(2): Doubly-Exponential Non-Holonomic Growth Barrier -/
+/-! ## 4. Theorem 2(2): Doubly-Exponential Growth Barrier Against Exponentially Bounded Sequences -/
 
 lemma two_pow_le_fib_two_mul_add_three (j : ℕ) : 2 ^ j ≤ Nat.fib (2 * j + 3) := by
   induction j with
