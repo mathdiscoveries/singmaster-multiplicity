@@ -1148,8 +1148,10 @@ theorem no_exp_bounded_col_hit_pell (r : ℕ) {x : ℕ → ℕ} {C A : ℕ}
 /-! ## 5. External Compute-Scale `10 ^ 30` Multiplicity Cap & Sieve Bridge -/
 
 /-- **Theorem 3.2 (`binomMult_le_six_to_10_pow_30`):** Parameterized strictly by the atomic
-external `k ≥ 5` box census `HighColCensus10Pow30` (verified across all `3,014,786` pairs up to
-`10 ^ 30`), every integer `2 ≤ t ≤ 10 ^ 30` with `t ≠ 3003` satisfies `binomMult t ≤ 6`. -/
+external `k ≥ 5` box census hypothesis `HighColCensus10Pow30` (externally checked across
+all `3,014,786` pairs up to `10 ^ 30` in companion materials; cannot be independently
+confirmed from this standalone Lean package, see `BARRIERS.md` B4), every integer
+`2 ≤ t ≤ 10 ^ 30` with `t ≠ 3003` satisfies `binomMult t ≤ 6`. -/
 theorem binomMult_le_six_to_10_pow_30 (hcert : HighColCensus10Pow30) :
     ∀ t : ℕ, 2 ≤ t → t ≠ 3003 → t ≤ 10 ^ 30 → binomMult t ≤ 6 := by
   intro t _ hne ht

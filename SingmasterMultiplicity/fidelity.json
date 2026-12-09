@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "SingmasterMultiplicity",
   "spec_module": "Challenge",
-  "sources_sha256": "e31c36bbd3c547eff11f242da9f07694a890fe3a866dcf6d0d4c34dde92af41d",
+  "sources_sha256": "cf99187eeb42014ed521b013f94f5b5a91355073cd47ce26e68ea5dbf7e22e7c",
   "scope": "55 compared Challenge.lean theorems, with 323 public theorems and lemmas explicitly listed in Verify.lean across the 10-file Lean package (Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean holds the 55 intentional Palomar Comparator sorry placeholders). The 53 unconditional pure-kernel theorems include Corollary 10(1), shift_curve_no_polynomial_parametrization. The two 10^30 results binomMult_le_six_to_10_pow_30 and unique_mult_ge_seven_to_10_pow_30 assume only the atomic external_compute_scale predicate HighColCensus10Pow30 in addition to their ordinary mathematical inputs. B1–B4 cover Siegel and Laurent morphisms, normalized genera, the extended Lucas table, and the external census. The general Singmaster conjecture N(t) = O(1) remains open. All 55 ledger comparisons are exact. C11 and C17 retain d ≥ 0, e ≥ 1. B1 requires distinct positive integers d, e ≥ 1. Frozen source comments are advisory. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "external_hypotheses": [
     {
@@ -751,5 +751,6 @@
       "declaration": "SingmasterMultiplicity.slope_complex_roots_simple",
       "justification": "d≥1 protects d−1 and d+e≥2 protects d+e−1 in the natural exponents."
     }
-  ]
+  ],
+  "shipped_source_files": 8
 }

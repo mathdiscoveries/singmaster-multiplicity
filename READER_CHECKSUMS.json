@@ -22,16 +22,16 @@
       "path": "SingmasterMultiplicity/fidelity.json",
       "source_sha256": "bff99c083af85aa7862d9d066712ed22fc57e25a37fa11557fa2dda98ec1f82e",
       "source_lines": 840,
-      "reader_sha256": "cee17f788f4a41bdd5001803201fb63cdb6d87b9d5ae408914c9caa69cda453e",
-      "reader_lines": 755,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "76518630fa43f8b397b45741633746b2fa80edc9bcede139a37d9e40d7abb656",
+      "reader_lines": 756,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "SingmasterMultiplicity/receipt.json",
-      "source_sha256": "72dbf60b8c4d8206f58c5a43ab10c33959c6dd41177bd86bc041dc03b485a766",
-      "source_lines": 3963,
-      "reader_sha256": "2fb49c3b8ece34fbd048e7ae8ed66c8b230648bd4517ba6a87476898bec88d8e",
-      "reader_lines": 3845,
+      "source_sha256": "358f91a7de2f7fd599c8de2187e8620c765a54984d85153bcf7cdcea301bfb3e",
+      "source_lines": 3973,
+      "reader_sha256": "c9e483c9252b212b8c6940118951f93608aa4e4f3637047292e111116004f644",
+      "reader_lines": 3846,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
