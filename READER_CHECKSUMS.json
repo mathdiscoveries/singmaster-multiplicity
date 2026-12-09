@@ -1,21 +1,13 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
-      "path": "CITATION.cff",
-      "source_sha256": "224e8f1f035b79c5144eff4f8a83d4f34c4c7ab2e11f971475579606bda321d3",
-      "source_lines": 10,
-      "reader_sha256": "d6dc725fb9be0a710fe8fcb7ffa868a7bf4661ffc78f9ca9a26ca0211ed104bc",
-      "reader_lines": 11,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "README.md",
-      "source_sha256": "3626072b8bd2db2b247d87c17d126cd9e7c381b830c252a2e61c1e510e532c70",
-      "source_lines": 43,
-      "reader_sha256": "8a2442b3a77f6b9b4dc574e0be908a1a146893623bdb789e39f5872f96d68f64",
-      "reader_lines": 45,
+      "source_sha256": "c8d6d9ca7cbbbb5fb355be5ac1008c35216d7d146f934e0afa9a2a4ef35bc0f5",
+      "source_lines": 45,
+      "reader_sha256": "bbde44fc57a1d3ef91b781cc9c918b479fb92be8c3d679b633a4d56a5053b64b",
+      "reader_lines": 47,
       "summary": "reader checksum note added"
     },
     {
@@ -38,9 +30,9 @@
       "path": "SingmasterMultiplicity/receipt.json",
       "source_sha256": "7250b8af9d958052f57ccd7e50d057ffb624d3bb1e1ade373ae2162c78381242",
       "source_lines": 3859,
-      "reader_sha256": "f2f6ab018f7b39775d73810e11ae3e83cb912a5c2449c19634c2fa72871a46f7",
-      "reader_lines": 3839,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "b4e11e020216037a0291b35ea8a273782465eb652faab2fad896d4025c452aa2",
+      "reader_lines": 3846,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "lake-manifest.json",

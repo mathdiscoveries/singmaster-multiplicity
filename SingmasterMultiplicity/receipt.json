@@ -438,7 +438,7 @@
     "SingmasterMultiplicity/Hardening.lean": "5dba3b1274599a10a24ae7a499d828158ce43e9341d43540362e5ed017ff5bb0",
     "SingmasterMultiplicity/Sanity.lean": "624e7f2e28cd63c759bb79ac5d9a65e9eb0018bdaca35756225649ce29f8df37",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
+    "lake-manifest.json": "72302427e098f22cea8cf644f7b7eec33f372956ab73ce450f0a2d6d6d7dcb55"
   },
   "per_file_code_signatures": {
     "SingmasterMultiplicity.lean": {
@@ -1650,7 +1650,7 @@
   },
   "config_sha256": {
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lake-manifest.json": "72302427e098f22cea8cf644f7b7eec33f372956ab73ce450f0a2d6d6d7dcb55",
     "lakefile.toml": "08a951c3e7eaf5aba8ab92c17ac9abac53efbbb9598d5d061618e6c1273ac98c"
   },
   "allow_native_decide": false,
@@ -3834,6 +3834,13 @@
       "SingmasterMultiplicity.unique_mult_ge_seven_to_10_pow_30": [
         "hcert"
       ]
+    }
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "reader_sha256": "72302427e098f22cea8cf644f7b7eec33f372956ab73ce450f0a2d6d6d7dcb55",
+      "reason": "manifest-name-sync"
     }
   }
 }
