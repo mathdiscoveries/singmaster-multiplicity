@@ -56,8 +56,9 @@ sources:
       - "C. A. Tovey"
     type: paper
     location: "The Fibonacci Quarterly 23 (1985), no. 4, 356-358"
-    relationship: independently-proves
-    note: "Exact Fibonacci-Pell parametrization of C(n, k) = C(n - 1, k + 1) (the Lind-Singmaster-Tovey (1, 1) family), independently proved in Lean 4 (shift_1_1_iff_pell, pell_isShiftSolution_1_1, infinitely_many_binomMult_ge_six)."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical analysis and Fibonacci-Pell parametrization of the (1, 1) collision equation C(n, k) = C(n - 1, k + 1). In Lean 4, this package proves the exact Pell hyperbola characterization (shift_1_1_iff_pell), constructs the infinite Fibonacci-Pell solution family (pell_isShiftSolution_1_1, shift_1_1_infinite), and establishes multiplicity at least 6 along it (six_le_binomMult_pell, infinitely_many_binomMult_ge_six); an exhaustive proof that every admissible (1, 1) solution belongs to that Fibonacci family is not formalized in Lean."
   - title: "Repeated binomial coefficients and high-degree curves"
     authors:
       - "H. Jenkins"
@@ -66,7 +67,7 @@ sources:
     location: "Integers 16 (2016), #A69 (arXiv:1411.4111)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Introduced the asymptotic slope theta_{d,e}, ruled out quadratic factors of g_{d,e}(z) for d != e by Gauss's lemma (independently proved in Lean 4 in slope_root_quadratic_iff_diag, slope_root_quadratic_iff_eq, slope_root_three_le_finrank_of_ne; Theorem 9), deduced off-diagonal integral finiteness via Maillet-Siegel (Corollary 11 / Barrier B1, outside Lean), and proved ineffective genus-3 finiteness at g = 2."
+    note: "Introduced the asymptotic slope theta_{d,e} > 1 of g_{d,e}(z) = z^(d+e) - (z + 1)^d, ruled out quadratic minimal polynomials for the positive real slope root theta_{d,e} when d != e (independently proved in Lean 4 in slope_root_quadratic_iff_diag, slope_root_quadratic_iff_eq, slope_root_three_le_finrank_of_ne; Theorem 9; note this excludes quadratic minimal polynomials of theta_{d,e} > 1, not arbitrary non-real quadratic factors of g_{d,e}(z), e.g. z^2 + z + 1 divides g_{2,5}(z) = z^7 - (z + 1)^2), deduced off-diagonal integral finiteness via Maillet-Siegel (Corollary 11 / Barrier B1, outside Lean), and proved ineffective genus-3 finiteness at g = 2."
   - title: "Über einige Anwendungen diophantischer Approximationen"
     authors:
       - "C. L. Siegel"
@@ -201,7 +202,7 @@ alignment:
     - name: "slope_root_diag_eq_goldenRatio"
       informal: "Theorem 9 (diagonal value): on every diagonal shift d = e = g >= 1, the positive real slope root satisfies theta_{g,g} = (1 + sqrt(5)) / 2."
     - name: "slope_root_quadratic_iff_diag"
-      informal: "Theorem 9 (degree dichotomy; off-diagonal Gauss-lemma exclusion also in Jenkins 2016): for all d, e >= 1 and positive real slope root theta_{d,e} > 0, [Q(theta_{d,e}) : Q] <= 2 if and only if d = e."
+      informal: "Theorem 9 (degree dichotomy; off-diagonal exclusion of quadratic minimal polynomials for the positive real slope root also in Jenkins 2016): for all d, e >= 1 and positive real slope root theta_{d,e} > 0, [Q(theta_{d,e}) : Q] <= 2 if and only if d = e."
     - name: "slope_root_quadratic_iff_eq"
       informal: "Theorem 9 (quadratic polynomial form): for all d, e >= 1 and positive real slope root theta_{d,e} > 0, theta_{d,e} satisfies a monic integer quadratic polynomial if and only if d = e."
     - name: "slope_root_three_le_finrank_of_ne"
