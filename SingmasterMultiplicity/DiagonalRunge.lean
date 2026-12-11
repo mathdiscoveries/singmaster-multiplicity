@@ -2534,14 +2534,16 @@ theorem diagonal_col_empty_of_degree_jump {g k m : ℕ} (hk : 1 ≤ k)
   have hm_z : ((g + g : ℕ) : ℤ) ≤ (m : ℤ) := by exact_mod_cast hm_ge
   exact shiftPolyZ_ne_zero_of_bracket (by omega) (by exact_mod_cast hk) hm₀_ge hlo hhi hm_z hpoly0
 
-/-- Complete all-`g ≥ 2` emptiness of column `k = 1` on `C_{g,g}` (`g_cut(1) = 3` + `g = 2`). -/
+/-- All-`g ≥ 2` exclusion of admissible diagonal shift solutions in column `k = 1`
+(`¬ IsShiftSolution g g m 1`, requiring `m ≥ 2g` as a point on `C_{g,g}`; `g_cut(1) = 3` + `g = 2`). -/
 theorem diagonal_col1_empty_all_g {g m : ℕ} (hg : 2 ≤ g) :
     ¬ IsShiftSolution g g m 1 := by
   rcases le_or_gt g 10 with hle | hgt
   · exact diagonal_shift_empty_2_to_10 hg hle
   · exact diagonal_col_empty_of_degree_jump le_rfl (by norm_num; omega)
 
-/-- Complete all-`g ≥ 2` emptiness of column `k = 2` on `C_{g,g}` (`g_cut(2) = 10` + `2..10`). -/
+/-- All-`g ≥ 2` exclusion of admissible diagonal shift solutions in column `k = 2`
+(`¬ IsShiftSolution g g m 2`, requiring `m ≥ 2g` as a point on `C_{g,g}`; `g_cut(2) = 10` + `2..10`). -/
 theorem diagonal_col2_empty_all_g {g m : ℕ} (hg : 2 ≤ g) :
     ¬ IsShiftSolution g g m 2 := by
   rcases le_or_gt g 10 with hle | hgt

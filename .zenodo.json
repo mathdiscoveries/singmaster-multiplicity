@@ -6,7 +6,7 @@
     }
   ],
   "title": "Fixed-Shift Uniqueness, Diagonal Runge Barriers, Curve Smoothness, and Multiplicity Bounds for Singmaster's Conjecture",
-  "description": "Lean 4 + Mathlib formalization (singmaster-multiplicity; 55 compared theorems — 53 unconditional pure-kernel plus 2 parameterized over HighColCensus10Pow30; Solution.lean and the 323 public theorems and lemmas explicitly listed in Verify.lean have zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 55 intentional Palomar Comparator sorry placeholders) establishing the positive-shift (d, e >= 1) classification, absence of vertical complex lines (d >= 0, e >= 1) and of sloped complex lines and non-constant complex polynomial parametrizations on C_{d,e} for positive integers d, e >= 1, explicit Siegel-free diagonal Runge barrier for all g >= 2, complete emptiness for 2 <= g <= 10, affine smoothness of X_{k,2} (k >= 3) and X_{k,3} (k >= 4), doubly-exponential growth barrier against fixed-column hits by exponentially bounded sequences (x j <= C * A ^ j), Z[sqrt(3)] left-half (2, 4) descent to 10^100 (x >= 4, z >= 8), and multiplicity cap N(t) <= 6 on [2, 10^6] \\ {3003} (and on [2, 10^30] \\ {3003} conditional on HighColCensus10Pow30). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/singmaster-multiplicity",
+  "description": "Lean 4 + Mathlib formalization (singmaster-multiplicity; 60 compared theorems — 58 unconditional pure-kernel plus 2 parameterized over HighColCensus10Pow30; Solution.lean and the 343 public theorems and lemmas explicitly listed in Verify.lean have zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 60 intentional Palomar Comparator sorry placeholders) establishing the positive-shift (d, e >= 1) slope-root degree classification ([Q(theta_{d,e}) : Q] <= 2 iff d = e) and diagonal/quadratic-slope infinitude classification (general off-diagonal integral finiteness lies outside Lean per BARRIERS.md), absence of vertical complex lines (d >= 0, e >= 1) and of sloped complex lines and non-constant complex polynomial parametrizations on C_{d,e} for positive integers d, e >= 1, explicit Siegel-free diagonal Runge barrier for all g >= 2, complete emptiness for 2 <= g <= 10, affine smoothness and geometric irreducibility of X_{k,2} (k >= 3) and X_{k,3} (k >= 4) over C[X][Y], general Frobenius/Bezout soundness, 92 pure-kernel Lucas exclusions (all p <= 500 across 2 <= i <= 75, 2 <= r <= 6), doubly-exponential growth barrier against fixed-column hits by exponentially bounded sequences (x j <= C * A ^ j), Z[sqrt(3)] left-half (2, 4) descent plus kernel square test over Pell indices 0-88 to 10^100 (x >= 4, z >= 8), and multiplicity cap N(t) <= 6 on [2, 10^6] \\ {3003} (and on [2, 10^30] \\ {3003} conditional on HighColCensus10Pow30). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/singmaster-multiplicity",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -24,7 +24,37 @@
       "identifier": "https://mathdiscoveries.org/results/singmaster-multiplicity",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1093/qmath/haac006",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/00029890.1971.11992769",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2307/2319526",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0025-5718-99-01047-9",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4064/aa-95-3-261-288",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2140/ant.2008.2.859",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 }

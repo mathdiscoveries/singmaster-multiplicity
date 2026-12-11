@@ -141,7 +141,7 @@ theorem pell24Pair_affirmative : pell24Pair 3 = (71, 41) := by
 theorem pell24Pair_negative : pell24Pair 3 ≠ (1, 1) := by
   decide
 
-/-! ## 2. Non-Vacuity Witnesses for All 49 Binder-Bearing Compared Theorems -/
+/-! ## 2. Non-Vacuity Witnesses for All 55 Binder-Bearing Compared Theorems -/
 
 theorem binomSolutions_finite_nonvacuous :
     ∃ (t : ℕ), True :=
@@ -308,6 +308,22 @@ theorem X_k_3_affine_smooth_nonvacuous :
   rw [h0]
   ring
 
+theorem squarefree_eight_mul_fallingPoly_add_factorial_nonvacuous :
+    ∃ (k : ℕ), ∃ (_ : 3 ≤ k), True :=
+  ⟨3, by decide, trivial⟩
+
+theorem X_k_2_irreducible_over_polyC_nonvacuous :
+    ∃ (k : ℕ), ∃ (_ : 3 ≤ k), True :=
+  ⟨3, by decide, trivial⟩
+
+theorem no_poly_cubic_eq_fallingPoly_nonvacuous :
+    ∃ (k : ℕ), ∃ (_ : 4 ≤ k), ∃ (h : ℂ[X]), True :=
+  ⟨4, by decide, X, trivial⟩
+
+theorem X_k_3_irreducible_over_polyC_nonvacuous :
+    ∃ (k : ℕ), ∃ (_ : 4 ≤ k), True :=
+  ⟨4, by decide, trivial⟩
+
 theorem two_pow_lt_pell_binom_nonvacuous :
     ∃ (j : ℕ), ∃ (_ : 1 ≤ j), True :=
   ⟨1, by decide, trivial⟩
@@ -316,9 +332,25 @@ theorem no_exp_bounded_col_hit_pell_nonvacuous :
     ∃ (r : ℕ), ∃ (x : ℕ → ℕ), ∃ (C A : ℕ), ∃ (_ : ∀ j : ℕ, x j ≤ C * A ^ j), True :=
   ⟨2, fun _ => 0, 1, 1, fun _ => Nat.zero_le _, trivial⟩
 
-theorem pell_binom_not_col2_to_col6_le_10_nonvacuous :
-    ∃ (i r : ℕ), ∃ (_ : 2 ≤ i), ∃ (_ : i ≤ 10), ∃ (_ : 2 ≤ r), ∃ (_ : r ≤ 6), ∃ (x : ℕ), True :=
-  ⟨2, 2, by decide, by decide, by decide, by decide, 4, trivial⟩
+theorem no_root_mod_prime_of_frobenius_bezout_nonvacuous :
+    ∃ (p : ℕ) (_ : Fact p.Prime) (f u v : Polynomial (ZMod p)),
+      ∃ (_ : u * f + v * (X ^ p - X) = 1) (x : ZMod p), True := by
+  refine ⟨2, ⟨Nat.prime_two⟩, X ^ 2 + X + 1, 1, 1, ?_, 0, trivial⟩
+  have h2z : (2 : ZMod 2) = 0 := by decide
+  have h2 : (2 : Polynomial (ZMod 2)) = 0 := by
+    rw [← map_ofNat C 2, h2z, map_zero]
+  linear_combination X ^ 2 * h2
+
+theorem pell_binom_not_col2_to_col6_le_14_nonvacuous :
+    ∃ (i r : ℕ), ∃ (_ : 2 ≤ i), ∃ (_ : i ≤ 14), ∃ (_ : 2 ≤ r), ∃ (_ : r ≤ 6), ∃ (x : ℕ), True :=
+  ⟨11, 2, by decide, by decide, by decide, by decide, 4, trivial⟩
+
+theorem pell_binom_not_col2_to_col6_ext_le_500_nonvacuous :
+    ∃ (i r : ℕ), ∃ (_ : (i, r) ∈ [ (16, 2), (16, 4), (16, 5), (17, 3), (17, 4), (17, 5), (17, 6),
+      (19, 3), (19, 6), (20, 2), (20, 3), (20, 4), (20, 6),
+      (21, 2), (21, 3), (21, 4), (21, 6), (22, 2), (22, 4), (22, 5),
+      (23, 3), (23, 4), (23, 5), (23, 6), (27, 2), (27, 4), (27, 6) ]), ∃ (x : ℕ), True :=
+  ⟨16, 2, by decide, 4, trivial⟩
 
 theorem col2_iff_sq_nonvacuous :
     ∃ (n t : ℕ), ∃ (_ : 2 ≤ n), True :=

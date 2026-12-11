@@ -177,16 +177,42 @@
 'SingmasterMultiplicity.fallingEvalR_abs_lt_of_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingmasterMultiplicity.X_k_2_affine_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingmasterMultiplicity.X_k_3_affine_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingmasterMultiplicity.eval_deriv_eight_fallingPoly_add_fac_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SingmasterMultiplicity.squarefree_eight_mul_fallingPoly_add_factorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SingmasterMultiplicity.no_poly_sq_eq_eight_fallingPoly_add_factorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SingmasterMultiplicity.no_poly_cubic_eq_fallingPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingmasterMultiplicity.irreducible_of_monic_deg_le_three_no_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SingmasterMultiplicity.X_k_2_irreducible_over_polyC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingmasterMultiplicity.X_k_3_irreducible_over_polyC' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingmasterMultiplicity.two_pow_le_centralBinom' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingmasterMultiplicity.two_pow_lt_pell_binom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingmasterMultiplicity.no_root_mod_prime_of_frobenius_bezout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'SingmasterMultiplicity.fallMod_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingmasterMultiplicity.foldl_mod_mul_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingmasterMultiplicity.choose_mul_fac_eq_prod_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingmasterMultiplicity.fall_self_eq_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingmasterMultiplicity.prod_range_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingmasterMultiplicity.lucas_witness_excludes_column_D' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingmasterMultiplicity.lucas_witness_excludes_column' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingmasterMultiplicity.checkAllPellKillsLe10_true' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingmasterMultiplicity.pell_binom_not_col2_to_col6_le_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingmasterMultiplicity.checkPellKills11To14_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingmasterMultiplicity.pell_binom_not_col2_to_col6_le_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingmasterMultiplicity.checkPellKillsExtLe500A_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingmasterMultiplicity.checkPellKillsExtLe500B_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingmasterMultiplicity.pell_binom_not_col2_to_col6_ext_le_500' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'SingmasterMultiplicity.int_prod_le_prod_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingmasterMultiplicity.prong3_archimedean_shift_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingmasterMultiplicity.col2_iff_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -360,9 +386,20 @@
 'SingmasterMultiplicity.Sanity.X_k_3_affine_smooth_nonvacuous' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'SingmasterMultiplicity.Sanity.squarefree_eight_mul_fallingPoly_add_factorial_nonvacuous' does not depend on any axioms
+'SingmasterMultiplicity.Sanity.X_k_2_irreducible_over_polyC_nonvacuous' does not depend on any axioms
+'SingmasterMultiplicity.Sanity.no_poly_cubic_eq_fallingPoly_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SingmasterMultiplicity.Sanity.X_k_3_irreducible_over_polyC_nonvacuous' does not depend on any axioms
 'SingmasterMultiplicity.Sanity.two_pow_lt_pell_binom_nonvacuous' does not depend on any axioms
 'SingmasterMultiplicity.Sanity.no_exp_bounded_col_hit_pell_nonvacuous' depends on axioms: [propext]
-'SingmasterMultiplicity.Sanity.pell_binom_not_col2_to_col6_le_10_nonvacuous' does not depend on any axioms
+'SingmasterMultiplicity.Sanity.no_root_mod_prime_of_frobenius_bezout_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SingmasterMultiplicity.Sanity.pell_binom_not_col2_to_col6_le_14_nonvacuous' does not depend on any axioms
+'SingmasterMultiplicity.Sanity.pell_binom_not_col2_to_col6_ext_le_500_nonvacuous' depends on axioms: [propext,
+ Quot.sound]
 'SingmasterMultiplicity.Sanity.col2_iff_sq_nonvacuous' does not depend on any axioms
 'SingmasterMultiplicity.Sanity.col3_iff_falling_nonvacuous' does not depend on any axioms
 'SingmasterMultiplicity.Sanity.col4_iff_double_sq_nonvacuous' does not depend on any axioms

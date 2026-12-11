@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Squarefree.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -29,22 +30,26 @@ public import Mathlib.Topology.Order.IntermediateValue
 # Palomar Challenge: Singmaster's Conjecture Fixed-Shift Classification, Diagonal Runge Barrier, Curve Smoothness, and Multiplicity Cap
 
 Self-contained Lean 4 + Mathlib specification declaring the 15 primary mathematical definitions
-and all 55 compared main and supporting theorems for `SingmasterMultiplicity`:
+and all 60 compared main and supporting theorems for `SingmasterMultiplicity`:
 
 * Unrestricted Pascal's triangle multiplicity `binomSolutions`, `binomMult`, unconditional
   finiteness, exact values `N(3003) = 8`, `N(120) = 6`, `N(210) = 6`, and the Lind–Singmaster
   `(1, 1)` Pell–Fibonacci infinite family yielding infinitely many `N(t) ≥ 6`.
-* Universal fixed-shift curve polynomial `shiftPolyZ` / `shiftPolyC`, strict ratio monotonicity,
-  simplicity of all complex roots of `g_{d,e}(z) = z^(d+e) - (z + 1)^d`, absence of rational
-  slopes, complex lines, and non-constant complex polynomial parametrizations on `C_{d,e}`, and
-  the quadratic degree dichotomy `[ℚ(θ_{d,e}) : ℚ] ≤ 2 ↔ d = e`.
+* Universal fixed-shift curve polynomial `shiftPolyZ` / `shiftPolyC`, strict ratio monotonicity
+  (`d ≥ 0, e ≥ 1`), absence of vertical complex lines (`d ≥ 0, e ≥ 1`), and for positive integers
+  `d, e ≥ 1`: simplicity of all complex roots of `g_{d,e}(z) = z^(d+e) - (z + 1)^d`, absence of
+  rational slopes, sloped complex lines, and non-constant complex polynomial parametrizations on
+  `C_{d,e}`, and the quadratic degree dichotomy `[ℚ(θ_{d,e}) : ℚ] ≤ 2 ↔ d = e`.
 * Explicit Siegel-free diagonal Runge quadratic invariant `W_g(m, k)`, `1/4` fractional gap,
   all-`g ≥ 2` cutoff (`k < 5 g^3`, `m < 16 g^3`) and finiteness, uniqueness of `(1, 1)` among all
   quadratic-slope shifts admitting infinitely many positive-integer solutions, complete zero-solution
   emptiness for `2 ≤ g ≤ 10`, and all-`g ≥ 2` degree-jump exclusions for columns `k = 1, 2`.
-* Rolle critical-value bounds and affine smoothness of `X_{k,2}` (`k ≥ 3`) and `X_{k,3}`
-  (`k ≥ 4`) over `ℂ`, doubly-exponential growth barrier against fixed-column hits
-  by exponentially bounded sequences (`x j ≤ C * A ^ j`), and carry-first Lucas exclusions for `2 ≤ i ≤ 10`, `2 ≤ r ≤ 6`.
+* Rolle critical-value bounds, affine smoothness, squarefreeness, cubic section impossibility,
+  and geometric irreducibility of `X_{k,2}` (`k ≥ 3`) and `X_{k,3}` (`k ≥ 4`) over `ℂ`,
+  doubly-exponential growth barrier against fixed-column hits by exponentially bounded sequences
+  (`x j ≤ C * A ^ j`), finite-field Frobenius/Bézout root-exclusion soundness, and carry-first
+  Lucas exclusions for `2 ≤ i ≤ 14`, `2 ≤ r ≤ 6` (`65` contiguous pairs) plus `27` additional
+  `15 ≤ i ≤ 75` pairs with witness prime `p ≤ 500` (`92` pure-kernel pairs total).
 * Elementary `ℤ[√3]` Pell descent solving left-half `C(x, 2) = C(z, 4)` (`x ≥ 4`, `z ≥ 8`)
   uniquely at `(x, z, t) = (21, 10, 210)` up to `10 ^ 100`, unconditional in-kernel `N(t) ≤ 6` cap for `2 ≤ t ≤ 10 ^ 6` (`t ≠ 3003`),
   `10 ^ 30` cap parameterized strictly by the atomic `k ≥ 5` box census `HighColCensus10Pow30`,
@@ -273,7 +278,8 @@ theorem W_one_eq_zero_iff_shift_1_1 {m k : ℕ} (hk : 1 ≤ k) (hm : 2 ≤ m) :
     W 1 (m : ℤ) (k : ℤ) = 0 ↔ IsShiftSolution 1 1 m k := by
   sorry
 
-/-- Exact `1/4` fractional gap separating `L_g` from `⌊L_g⌋ + 1` across all `g : ℕ`. -/
+/-- Uniform fractional gap of at least `1/4` separating `L_g` from `wHi g` across all `g : ℕ`
+(gap `1` at `g = 1` and `1/4` at `g = 2`). -/
 theorem twelve_mul_wLo_le_and_wHi_gap (g : ℕ) :
     12 * wLo g ≤ numLg g ∧ numLg g + 3 ≤ 12 * wHi g := by
   sorry
@@ -289,7 +295,7 @@ theorem diagonal_runge_finite_all_g {g : ℕ} (hg : 2 ≤ g) :
     { p : ℕ × ℕ | IsShiftSolution g g p.1 p.2 }.Finite := by
   sorry
 
-/-- Exact diagonal infinitude characterization: `(g, g)` has infinitely many solutions iff `g = 1`. -/
+/-- Exact diagonal infinitude characterization for `g ≥ 1`: `(g, g)` has infinitely many solutions iff `g = 1`. -/
 theorem diagonal_shift_infinite_iff_eq_one {g : ℕ} (hg : 1 ≤ g) :
     { p : ℕ × ℕ | IsShiftSolution g g p.1 p.2 }.Infinite ↔ g = 1 := by
   sorry
@@ -313,12 +319,14 @@ theorem diagonal_col_empty_of_degree_jump {g k m : ℕ} (hk : 1 ≤ k)
     ¬ IsShiftSolution g g m k := by
   sorry
 
-/-- Complete emptiness of column `k = 1` on every diagonal shift `g ≥ 2`. -/
+/-- All-`g ≥ 2` exclusion of admissible diagonal shift solutions in column `k = 1`
+(`¬ IsShiftSolution g g m 1`, requiring `m ≥ 2g`). -/
 theorem diagonal_col1_empty_all_g {g m : ℕ} (hg : 2 ≤ g) :
     ¬ IsShiftSolution g g m 1 := by
   sorry
 
-/-- Complete emptiness of column `k = 2` on every diagonal shift `g ≥ 2`. -/
+/-- All-`g ≥ 2` exclusion of admissible diagonal shift solutions in column `k = 2`
+(`¬ IsShiftSolution g g m 2`, requiring `m ≥ 2g`). -/
 theorem diagonal_col2_empty_all_g {g m : ℕ} (hg : 2 ≤ g) :
     ¬ IsShiftSolution g g m 2 := by
   sorry
@@ -331,7 +339,7 @@ theorem complex_crit_fallingPoly_real_interval {k : ℕ} (hk : 2 ≤ k) {z : ℂ
     ∃ (j : ℕ) (ξ : ℝ), j + 1 < k ∧ (j : ℝ) < ξ ∧ ξ < (j : ℝ) + 1 ∧ z = (ξ : ℂ) := by
   sorry
 
-/-- Strict Rolle critical-value bound `|P_k(x)| < (k - 1)! / 4` on every unit interval `(j, j + 1)` (`k ≥ 3`). -/
+/-- Strict Rolle critical-value bound `|P_k(x)| < (k - 1)! / 4` on every gap `(j, j + 1)` between successive roots (`j + 1 < k`, `k ≥ 3`). -/
 theorem fallingEvalR_abs_lt_of_mem_Ioo {k j : ℕ} (hk : 3 ≤ k) (hj : j + 1 < k)
     {x : ℝ} (hlo : (j : ℝ) < x) (hhi : x < (j : ℝ) + 1) :
     |fallingEvalR k x| < ((k - 1).factorial : ℝ) / 4 := by
@@ -353,20 +361,62 @@ theorem X_k_3_affine_smooth {k : ℕ} (hk : 4 ≤ k) (x n : ℂ)
       -6 * eval n (derivative (fallingPoly ℂ k)) ≠ 0 := by
   sorry
 
+/-- Proposition 20 (Squarefreeness): `8 * P_k(X) + k! ∈ ℂ[X]` is squarefree for every `k ≥ 3`. -/
+theorem squarefree_eight_mul_fallingPoly_add_factorial {k : ℕ} (hk : 3 ≤ k) :
+    Squarefree ((8 : ℂ[X]) * fallingPoly ℂ k + C (k.factorial : ℂ)) := by
+  sorry
+
+/-- Proposition 20 (Geometric Irreducibility of `X_{k,2}`): `Y ^ 2 - ((8 / k!) * P_k(X) + 1)`
+is irreducible in `ℂ[X][Y]` for every `k ≥ 3`. -/
+theorem X_k_2_irreducible_over_polyC {k : ℕ} (hk : 3 ≤ k) :
+    Irreducible (X ^ 2 - C (C (8 / (k.factorial : ℂ)) * fallingPoly ℂ k + 1) : ℂ[X][X]) := by
+  sorry
+
+/-- Proposition 20 (No Cubic Polynomial Section): no `h ∈ ℂ[X]` satisfies
+`(h ^ 3 - h) * k! = 6 * P_k(X)` for `k ≥ 4`. -/
+theorem no_poly_cubic_eq_fallingPoly {k : ℕ} (hk : 4 ≤ k) (h : ℂ[X]) :
+    (h ^ 3 - h) * C (k.factorial : ℂ) ≠ (6 : ℂ[X]) * fallingPoly ℂ k := by
+  sorry
+
+/-- Proposition 20 (Geometric Irreducibility of `X_{k,3}`): `Y ^ 3 - Y - (6 / k!) * P_k(X)`
+is irreducible in `ℂ[X][Y]` for every `k ≥ 4`. -/
+theorem X_k_3_irreducible_over_polyC {k : ℕ} (hk : 4 ≤ k) :
+    Irreducible (X ^ 3 - X - C (C (6 / (k.factorial : ℂ)) * fallingPoly ℂ k) : ℂ[X][X]) := by
+  sorry
+
 /-- Doubly-exponential growth lower bound `2 ^ pellK j < C(pellM j + pellK j, pellK j)`. -/
 theorem two_pow_lt_pell_binom {j : ℕ} (hj : 1 ≤ j) :
     2 ^ pellK j < Nat.choose (pellM j + pellK j) (pellK j) := by
   sorry
 
-/-- Doubly-exponential growth barrier: any exponentially bounded sequence (`x j ≤ C * A ^ j`) hits `m_j` in column `r` finitely often. -/
+/-- Doubly-exponential growth barrier: any exponentially bounded sequence (`x j ≤ C * A ^ j`) hits the Fibonacci–Pell binomial value `C(pellM j + pellK j, pellK j)` in column `r` finitely often. -/
 theorem no_exp_bounded_col_hit_pell (r : ℕ) {x : ℕ → ℕ} {C A : ℕ}
     (hbd : ∀ j : ℕ, x j ≤ C * A ^ j) :
     { j : ℕ | 1 ≤ j ∧ Nat.choose (x j) r = Nat.choose (pellM j + pellK j) (pellK j) }.Finite := by
   sorry
 
-/-- Unconditional carry-first Lucas exclusions of columns `2 ≤ r ≤ 6` for `2 ≤ i ≤ 10`. -/
-theorem pell_binom_not_col2_to_col6_le_10 {i r : ℕ} (hi2 : 2 ≤ i) (hi10 : i ≤ 10)
+/-- General finite-field Frobenius/Bézout root-exclusion soundness over `𝔽_p`:
+`u * f + v * (X ^ p - X) = 1` in `(ZMod p)[X]` implies `f` has no root in `ZMod p`. -/
+theorem no_root_mod_prime_of_frobenius_bezout {p : ℕ} [Fact p.Prime]
+    {f u v : Polynomial (ZMod p)}
+    (hbez : u * f + v * (X ^ p - X) = 1) (x : ZMod p) :
+    eval x f ≠ 0 := by
+  sorry
+
+/-- Unconditional carry-first Lucas exclusions of columns `2 ≤ r ≤ 6` for `2 ≤ i ≤ 14` (`65` contiguous pairs). -/
+theorem pell_binom_not_col2_to_col6_le_14 {i r : ℕ} (hi2 : 2 ≤ i) (hi14 : i ≤ 14)
     (hr2 : 2 ≤ r) (hr6 : r ≤ 6) (x : ℕ) :
+    Nat.choose (pellM i + pellK i) (pellK i) ≠ Nat.choose x r := by
+  sorry
+
+/-- Extended carry-first Lucas exclusions for all `27` pairs in `15 ≤ i ≤ 75`, `2 ≤ r ≤ 6`
+with witness prime `p ≤ 500` (`92` pure-kernel pairs total together with `2 ≤ i ≤ 14`). -/
+theorem pell_binom_not_col2_to_col6_ext_le_500 {i r : ℕ}
+    (hmem : (i, r) ∈ [ (16, 2), (16, 4), (16, 5), (17, 3), (17, 4), (17, 5), (17, 6),
+      (19, 3), (19, 6), (20, 2), (20, 3), (20, 4), (20, 6),
+      (21, 2), (21, 3), (21, 4), (21, 6), (22, 2), (22, 4), (22, 5),
+      (23, 3), (23, 4), (23, 5), (23, 6), (27, 2), (27, 4), (27, 6) ])
+    (x : ℕ) :
     Nat.choose (pellM i + pellK i) (pellK i) ≠ Nat.choose x r := by
   sorry
 
@@ -386,10 +436,6 @@ theorem col3_iff_falling {n t : ℕ} (hn : 3 ≤ n) :
 theorem col4_iff_double_sq {n t : ℕ} (hn : 4 ≤ n) :
     Nat.choose n 4 = t ↔
       ∃ u : ℕ, u ^ 2 = 24 * t + 1 ∧ (2 * n - 3) ^ 2 = 4 * u + 5 := by
-  sorry
-
-/-- Central binomial lower bound `10 ^ 30 < C(104, 52)`. -/
-theorem centralBinom_52_gt_10_pow_30 : 10 ^ 30 < Nat.choose 104 52 := by
   sorry
 
 /-- Left-half column bound `k ≤ 51` whenever `C(n, k) ≤ 10 ^ 30`. -/

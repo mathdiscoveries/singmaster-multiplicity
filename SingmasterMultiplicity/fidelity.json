@@ -2,8 +2,8 @@
   "schema_version": 2,
   "target": "SingmasterMultiplicity",
   "spec_module": "Challenge",
-  "sources_sha256": "cf99187eeb42014ed521b013f94f5b5a91355073cd47ce26e68ea5dbf7e22e7c",
-  "scope": "55 compared Challenge.lean theorems, with 323 public theorems and lemmas explicitly listed in Verify.lean across the 10-file Lean package (Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean holds the 55 intentional Palomar Comparator sorry placeholders). The 53 unconditional pure-kernel theorems include Corollary 10(1), shift_curve_no_polynomial_parametrization. The two 10^30 results binomMult_le_six_to_10_pow_30 and unique_mult_ge_seven_to_10_pow_30 assume only the atomic external_compute_scale predicate HighColCensus10Pow30 in addition to their ordinary mathematical inputs. B1–B4 cover Siegel and Laurent morphisms, normalized genera, the extended Lucas table, and the external census. The general Singmaster conjecture N(t) = O(1) remains open. All 55 ledger comparisons are exact. C11 and C17 retain d ≥ 0, e ≥ 1. B1 requires distinct positive integers d, e ≥ 1. Frozen source comments are advisory. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "sources_sha256": "338aa481997b59d6f3e3a5b3a3246d8db17ee9031c96eb5b74ae512a5ace2855",
+  "scope": "60 compared Challenge.lean theorems. Of these, 58 are unconditional and two (C57 and C58) assume HighColCensus10Pow30. Verify.lean explicitly lists 343 #print axioms checks. Challenge.lean contains 60 specification placeholders. Solution.lean and the library contain zero sorry and zero native_decide. The comparator permits propext, Classical.choice, and Quot.sound. Sanity.lean has 83 theorems: 55 non-vacuity witnesses, 14 affirmative checks, and 14 negative checks. The witnesses for C57 and C58 instantiate the internal numeric premises. B1–B4 are outside the Lean count. B2 covers projective normalization and Riemann–Hurwitz for the genera after the affine and irreducibility results. B3 covers the remaining 278 large-prime Lucas certificates after 65 contiguous and 27 extension pairs. B4 is the external high-column census for the conditional cap. The general Singmaster conjecture remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof. This is pre-seal statement fidelity. Step B provides the current kernel receipt.",
   "external_hypotheses": [
     {
       "name": "SingmasterMultiplicity.HighColCensus10Pow30",
@@ -392,6 +392,46 @@
     {
       "claim_id": "C38",
       "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.squarefree_eight_mul_fallingPoly_add_factorial",
+      "lean_statement_sha256": "dc1073bf95bdf9d19b766a7673219d6850baca81c18f441751f969ceffb10a8d",
+      "informal_statement": "Proposition 20 (squarefreeness): for every `k : ℕ` with `3 ≤ k`, the polynomial `8 * fallingPoly ℂ k + C (k.factorial : ℂ) ∈ ℂ[X]` is unconditionally squarefree.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.squarefree_eight_mul_fallingPoly_add_factorial_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C39",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.X_k_2_irreducible_over_polyC",
+      "lean_statement_sha256": "c440c1d4ce896783171e118e09ae83527c3b9c2a2c45c94e9f3b440dc866b310",
+      "informal_statement": "Proposition 20 (geometric irreducibility of `X_{k,2}`): for every `k : ℕ` with `3 ≤ k`, the bivariate polynomial `X^2 - C (C (8 / (k.factorial : ℂ)) * fallingPoly ℂ k + 1) ∈ ℂ[X][Y]` is unconditionally irreducible.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.X_k_2_irreducible_over_polyC_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C40",
+      "is_main": false,
+      "lean_theorem": "SingmasterMultiplicity.no_poly_cubic_eq_fallingPoly",
+      "lean_statement_sha256": "256cf255f49d9b0362b338b1c387fd763e1bb5f914d51fe4f47ae59456e388f0",
+      "informal_statement": "Proposition 20 (no cubic polynomial section of `X_{k,3}`): for every `k : ℕ` with `4 ≤ k` and every `h : ℂ[X]`, `(h^3 - h) * C (k.factorial : ℂ) ≠ 6 * fallingPoly ℂ k`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.no_poly_cubic_eq_fallingPoly_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C41",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.X_k_3_irreducible_over_polyC",
+      "lean_statement_sha256": "d8c63773839dc5af5e86b5ae2017ab441088c5f2c9c55b717b693b3f3b0c7d35",
+      "informal_statement": "Proposition 20 (geometric irreducibility of `X_{k,3}`): for every `k : ℕ` with `4 ≤ k`, the bivariate polynomial `X^3 - X - C (C (6 / (k.factorial : ℂ)) * fallingPoly ℂ k) ∈ ℂ[X][Y]` is unconditionally irreducible.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.X_k_3_irreducible_over_polyC_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C42",
+      "is_main": false,
       "lean_theorem": "SingmasterMultiplicity.two_pow_lt_pell_binom",
       "lean_statement_sha256": "70dd7db4c19623eaa2c6ef78e6c06bffd1aa49a0f68b294353ac8330370b8f02",
       "informal_statement": "For every `j : ℕ` with `1 ≤ j`, `2^(pellK j) < (pellM j + pellK j).choose (pellK j)`.",
@@ -400,7 +440,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C39",
+      "claim_id": "C43",
       "is_main": true,
       "lean_theorem": "SingmasterMultiplicity.no_exp_bounded_col_hit_pell",
       "lean_statement_sha256": "9fa2c95faf328415c6d0c395b9594e57b72dc6d4be700ea873adc2824c90ee13",
@@ -410,17 +450,37 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C40",
+      "claim_id": "C44",
       "is_main": true,
-      "lean_theorem": "SingmasterMultiplicity.pell_binom_not_col2_to_col6_le_10",
-      "lean_statement_sha256": "421dcd603c45c6f9773969e6ed53bb7649c4447912eb0d274410e7095862bdc8",
-      "informal_statement": "Carry-first Lucas in-kernel prefix (`45` pairs): for all `i, r : ℕ` with `2 ≤ i ≤ 10`, `2 ≤ r ≤ 6`, and every `x : ℕ`, `(pellM i + pellK i).choose (pellK i) ≠ x.choose r`.",
-      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.pell_binom_not_col2_to_col6_le_10_nonvacuous",
+      "lean_theorem": "SingmasterMultiplicity.no_root_mod_prime_of_frobenius_bezout",
+      "lean_statement_sha256": "215da22caead38bc613a7c2e8297ca29fc6fdc9296cfcc4fa0f70b8b65190362",
+      "informal_statement": "General finite-field Frobenius/Bézout root-exclusion soundness: for every prime `p` (`[Fact p.Prime]`) and polynomials `f, u, v : Polynomial (ZMod p)` satisfying `u * f + v * (X^p - X) = 1`, `eval x f ≠ 0` for every `x : ZMod p`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.no_root_mod_prime_of_frobenius_bezout_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true
     },
     {
-      "claim_id": "C41",
+      "claim_id": "C45",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.pell_binom_not_col2_to_col6_le_14",
+      "lean_statement_sha256": "3e6de214f02f7a6bd16e665efc58ef7a31f66ec2f69a1b5e19900a33c5bbf1f8",
+      "informal_statement": "Carry-first Lucas contiguous in-kernel table (`65` pairs): for all `i, r : ℕ` with `2 ≤ i ≤ 14`, `2 ≤ r ≤ 6`, and every `x : ℕ`, `(pellM i + pellK i).choose (pellK i) ≠ x.choose r`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.pell_binom_not_col2_to_col6_le_14_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C46",
+      "is_main": true,
+      "lean_theorem": "SingmasterMultiplicity.pell_binom_not_col2_to_col6_ext_le_500",
+      "lean_statement_sha256": "368697d5683c14759bbc3f9da641ec6ae4512d6f0625b0f0563a08a83a2bb643",
+      "informal_statement": "Carry-first Lucas extension table (`27` pairs in `15 ≤ i ≤ 75` with `p ≤ 500`, completing all `92` witnesses with `p ≤ 500`): for every `(i, r)` in the `27`-element list `[(16, 2), (16, 4), (16, 5), (17, 3), (17, 4), (17, 5), (17, 6), (19, 3), (19, 6), (20, 2), (20, 3), (20, 4), (20, 6), (21, 2), (21, 3), (21, 4), (21, 6), (22, 2), (22, 4), (22, 5), (23, 3), (23, 4), (23, 5), (23, 6), (27, 2), (27, 4), (27, 6)]` and every `x : ℕ`, `(pellM i + pellK i).choose (pellK i) ≠ x.choose r`.",
+      "nonvacuous_witness": "SingmasterMultiplicity.Sanity.pell_binom_not_col2_to_col6_ext_le_500_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C47",
       "is_main": false,
       "lean_theorem": "SingmasterMultiplicity.col2_iff_sq",
       "lean_statement_sha256": "c44e3e763afa6a7a1a352b3152961840e8dd29b56e1b45855db0a281b5dec143",
@@ -430,7 +490,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C42",
+      "claim_id": "C48",
       "is_main": false,
       "lean_theorem": "SingmasterMultiplicity.col3_iff_falling",
       "lean_statement_sha256": "151a5eb3f2fdffac1756d6106ae5c8601651ca4f2e9f89e267cf53640aa4fc0b",
@@ -440,7 +500,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C43",
+      "claim_id": "C49",
       "is_main": false,
       "lean_theorem": "SingmasterMultiplicity.col4_iff_double_sq",
       "lean_statement_sha256": "b4033e0880c15a7acbaf65aee82ecaaa2ad12fbfaa3f545b66dfb849b38a6fdc",
@@ -450,17 +510,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C44",
-      "is_main": false,
-      "lean_theorem": "SingmasterMultiplicity.centralBinom_52_gt_10_pow_30",
-      "lean_statement_sha256": "e1bb614da39182d18dc4167b32128e372b68f6ee51dc54d5d6ca7cb41d4f09e7",
-      "informal_statement": "Central binomial lower bound `10^30 < Nat.choose 104 52`.",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C45",
+      "claim_id": "C50",
       "is_main": false,
       "lean_theorem": "SingmasterMultiplicity.col_le_51_of_choose_le_10_pow_30",
       "lean_statement_sha256": "65c2022d714fd86e5d30bcf79e595a14a2f7e7464edfbcaf2ee7df3481c8942a",
@@ -470,7 +520,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C46",
+      "claim_id": "C51",
       "is_main": false,
       "lean_theorem": "SingmasterMultiplicity.three_left_cols_of_binomMult_ge_seven",
       "lean_statement_sha256": "d749e9f05822f53acb4e0dad1d81484a2dee4868f7636de5e9af3a0c2fc3aa65",
@@ -480,7 +530,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C47",
+      "claim_id": "C52",
       "is_main": false,
       "lean_theorem": "SingmasterMultiplicity.pell24_complete",
       "lean_statement_sha256": "4a4d93999d7e95a131cb18a4e47fc25820ff22f5952e01a680782f375a211995",
@@ -490,7 +540,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C48",
+      "claim_id": "C53",
       "is_main": true,
       "lean_theorem": "SingmasterMultiplicity.col2_eq_col4_unique_le_10_pow_100",
       "lean_statement_sha256": "c9412c46fa9e761494cbcd9d173b7469cacf3f66cd6812ac6ee894058a2b6edf",
@@ -500,7 +550,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C49",
+      "claim_id": "C54",
       "is_main": true,
       "lean_theorem": "SingmasterMultiplicity.no_col234_triple_up_to_10_pow_100",
       "lean_statement_sha256": "45b374daeadba0d38212e5fc97f3683612fdf68dfaece539e16c7017da6884a2",
@@ -510,7 +560,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C50",
+      "claim_id": "C55",
       "is_main": true,
       "lean_theorem": "SingmasterMultiplicity.binomMult_le_six_of_le_million",
       "lean_statement_sha256": "10e7cf769bc47bf4fc26891ce359b3152645fb120421af4986aedd0571c645fb",
@@ -520,7 +570,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C51",
+      "claim_id": "C56",
       "is_main": true,
       "lean_theorem": "SingmasterMultiplicity.unique_mult_ge_seven_le_million",
       "lean_statement_sha256": "a0814b31f5c127f1079c0ee34edbe3ae156c5e006ab6b483db642cd15e55ac90",
@@ -530,7 +580,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C52",
+      "claim_id": "C57",
       "is_main": true,
       "lean_theorem": "SingmasterMultiplicity.binomMult_le_six_to_10_pow_30",
       "lean_statement_sha256": "1e601e58bb15b1ff0e91bc3afaf61040c4380c9b1d04b3ee0b390c6750ee4d4f",
@@ -540,7 +590,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C53",
+      "claim_id": "C58",
       "is_main": true,
       "lean_theorem": "SingmasterMultiplicity.unique_mult_ge_seven_to_10_pow_30",
       "lean_statement_sha256": "57e386a55550162e57607086c5665d76393890459da2350def3a3457f12801c6",
@@ -550,7 +600,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C54",
+      "claim_id": "C59",
       "is_main": true,
       "lean_theorem": "SingmasterMultiplicity.prong3_archimedean_shift_sandwich",
       "lean_statement_sha256": "0215f2a5f53bda252eea68ee28c1e905fe21826241c86dc7e36dfa491a3dbbbc",
@@ -560,7 +610,7 @@
       "counts_as_lean": true
     },
     {
-      "claim_id": "C55",
+      "claim_id": "C60",
       "is_main": true,
       "lean_theorem": "SingmasterMultiplicity.prong3_superlinear_row_blowup",
       "lean_statement_sha256": "fc2a1f9893d50f5e9a12fc5cc9434b86afbcbade10345229226e30885917d285",
@@ -572,32 +622,32 @@
     {
       "claim_id": "B1",
       "is_main": false,
-      "informal_statement": "Corollary 10(2) non-parametric integral finiteness `|C_{d,e}(ℤ_{>0})| < ∞` for distinct positive integers `d, e ≥ 1` (`d ≠ e`) (and the associated general `ℚ̄[u, u⁻¹]` curve-morphism barrier), which invoke Siegel's 1929 theorem on integral points on affine curves with `≥ 3` places at infinity plus projective curve normalization and Zariski-closure geometric irreducibility over `ℚ̄` (not in Mathlib `v4.35.0`). The polynomial-parametrization corollary (Corollary 10(1)) is now formalized unconditionally in Lean (`C19`).",
+      "informal_statement": "Corollary 10(2) non-parametric integral finiteness `|C_{d,e}(ℤ_{>0})| < ∞` for distinct positive integers `d, e ≥ 1` (`d ≠ e`) (and the associated general `ℚ̄[u, u⁻¹]` curve-morphism barrier), which invoke Siegel's 1929 theorem on integral points on affine curves with `≥ 3` places at infinity plus projective curve normalization and Zariski-closure geometric irreducibility over `ℚ̄` (not in Mathlib `v4.35.0`). The polynomial-parametrization corollary (Corollary 10(1)) is formalized unconditionally in Lean (`C19`).",
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_literature_not_in_mathlib",
-      "outside_lean_barrier": "Corollary 10(2) invokes Siegel (1929) for integral points on affine curves with at least three places at infinity, with projective normalization, geometric irreducibility of the Zariski closure over ℚ̄, and associated Laurent curve morphisms. C19 proves Corollary 10(1) unconditionally."
+      "outside_lean_barrier": "Companion Corollary 10(2) invokes Siegel and the projective geometry of the positive off-diagonal curves. C19 covers the polynomial parametrization statement."
     },
     {
       "claim_id": "B2",
       "is_main": false,
-      "informal_statement": "Exact geometric genus formulas `g(X̃_{k,2}) = ⌊(k - 1)/2⌋` (`k ≥ 3`) and `g(X̃_{k,3}) = k - 1 - 1_{3 ∣ k}` (`k ≥ 4`), which invoke smooth projective normalization of singular plane curves at infinity and the Riemann–Hurwitz ramification formula (not in Mathlib `v4.35.0`).",
+      "informal_statement": "Exact geometric genus formulas `g(X̃_{k,2}) = ⌊(k - 1)/2⌋` (`k ≥ 3`) and `g(X̃_{k,3}) = k - 1 - 1_{3 ∣ k}` (`k ≥ 4`), narrowed strictly to smooth projective normalization at infinity and the Riemann–Hurwitz ramification formula (not in Mathlib `v4.35.0`); affine smoothness (`C36`–`C37`), squarefreeness (`C38`), cubic section nonexistence (`C40`), and geometric irreducibility over `ℂ[X][Y]` (`C39`, `C41`) are all proved unconditionally in Lean.",
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_literature_not_in_mathlib",
-      "outside_lean_barrier": "The geometric genera require smooth projective normalization and the Riemann–Hurwitz ramification formula for the degree-two and degree-three covers. C36 and C37 control the affine gradients."
+      "outside_lean_barrier": "Smooth projective normalization and Riemann–Hurwitz remain external. C36–C41 cover the affine and polynomial results."
     },
     {
       "claim_id": "B3",
       "is_main": false,
-      "informal_statement": "Remaining `325` carry-first Lucas + `𝔽_p[x]`-GCD witness certificates (`median p = 8,747`, `max p = 344,251`, cumulative `∑ p = 8,575,899`, `~1,909×` the in-kernel `2 ≤ i ≤ 10` residue-scan work `∑ p = 4,491`, on `64`-digit `n_{75}` and `~3.18 × 10^{62}`-digit binomials), reported in companion materials as external zero-float Python checks (`~13 s` reported for all `370` witnesses together with the full `k ≥ 5` box census; external scripts and outputs are not included in and cannot be confirmed from this standalone package; see `BARRIERS.md` B3), beyond practical pure-kernel `decide` scale without `native_decide`.",
+      "informal_statement": "Remaining `278` carry-first Lucas + `𝔽_p[x]`-GCD witness certificates, every one with `p > 500` (`min p = 503`, `median p = 14,479`, `max p = 344,251`, cumulative `∑ p = 8,565,134`, `~561×` the `15,256` prime sum of the `92` in-kernel pairs; digit-sum `∑ K_d = 30,029,464` vs. `23,875` — i.e., `60,058,928` vs. `47,750` source-level `fallMod` recursive multiplication steps across the two calls — and symmetric table statistic `∑ min(K_d, N_d - K_d) = 14,575,131` vs. `12,319`, a `~1,183×` ratio of the same table-size statistic, across up to `15` base-`p` digits on `64`-digit `n_{75}` and `~3.18 × 10^{62}`-digit binomials), reported in companion materials as external zero-float Python checks (`~13 s` reported for all `370` witnesses together with the full `k ≥ 5` box census; external scripts and outputs are not included in and cannot be confirmed from this standalone package; see `BARRIERS.md` B3). Arbitrary-digit Lucas verifier soundness (`verifyLucasColKillD`), general Frobenius/Bézout soundness (`C44`), and all `92` witnesses with `p ≤ 500` (`C45`–`C46`) are proved unconditionally in Lean.",
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "BARRIERS.md B3 documents 325 further Lucas and finite-field polynomial GCD witnesses, median p = 8,747, maximum p = 344,251, and ∑p = 8,575,899 versus 4,491 in the kernel prefix (about 1,909×). The 64-digit row n₇₅ indexes a coefficient of about 3.18×10^62 digits. Bulk checking the remaining certificates exceeds the practical scale of the reported kernel residue scan."
+      "outside_lean_barrier": "The 278 remaining Lucas pairs require large-prime certificates beyond the 92 pairs in C45 and C46. The general arbitrary-digit verifier and C44 are available in Lean."
     },
     {
       "claim_id": "B4",
@@ -607,64 +657,29 @@
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "BARRIERS.md B4 attributes the finite high-column census to an external scan of 3,014,786 pairs with 5 ≤ k ≤ 51, 2k ≤ n and C(n,k) ≤ 10^30. Testing their other representations discharges HighColCensus10Pow30."
+      "outside_lean_barrier": "Testing the 3,014,786 high-column candidates and their other representations discharges the external census premise of C57 and C58."
     }
   ],
   "footgun_signoffs": [
-    {
-      "kind": "division_operator",
-      "declaration": "SingmasterMultiplicity.fallingEvalR_abs_lt_of_mem_Ioo",
-      "justification": "The natural factorial is cast to ℝ and divided by the nonzero real numeral 4."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SingmasterMultiplicity.shiftRatio_strictMono",
-      "justification": "For i<d, m≥d+e−1 and e≥1 give m+k−i>0 at both evaluation points. For d=0 both denominator products equal one."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SingmasterMultiplicity.slope_root_diag_eq_goldenRatio",
-      "justification": "The quotient is in ℝ and its literal divisor 2 is nonzero."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SingmasterMultiplicity.wLo",
-      "justification": "Int.ediv with divisor +12 takes the floor even on negative inputs. At g=2, −51=12(−5)+9."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "SingmasterMultiplicity.binomMult",
-      "justification": "C01 proves binomSolutions t finite for every natural t. Its ncard therefore always has its finite-cardinality meaning."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "SingmasterMultiplicity.shift_curve_no_polynomial_parametrization",
-      "justification": "The zero polynomial equals C 0 and has natDegree zero. A nonzero polynomial of natDegree zero has only a constant coefficient, and conversely every C c has natDegree zero. The disjunction identifies precisely pairs with a nonconstant coordinate."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "SingmasterMultiplicity.slope_root_diag_eq_goldenRatio",
-      "justification": "Real.sqrt is evaluated at 5>0, in its ordinary positive-root domain."
-    },
     {
       "kind": "nat_truncating_sub",
       "declaration": "SingmasterMultiplicity.IsShiftSolution",
       "justification": "The second row uses natural m+k−d. The same predicate requires d≤d+e≤m, hence prevents underflow and gives room for k+e."
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "SingmasterMultiplicity.W",
-      "justification": "Both inputs m,k are integers and g is cast before 5g−1. The quadratic and all outer differences are signed."
+      "kind": "division_operator",
+      "declaration": "SingmasterMultiplicity.X_k_2_irreducible_over_polyC",
+      "justification": "The scalar 8/k! lies in ℂ. The natural factorial is positive and its cast into the characteristic-zero field is nonzero. The two constant-polynomial embeddings follow this division."
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "SingmasterMultiplicity.X_k_2_affine_smooth",
-      "justification": "The coordinate x is complex, so 2x−1 is complex subtraction in the equation and its first partial."
+      "kind": "division_operator",
+      "declaration": "SingmasterMultiplicity.X_k_3_irreducible_over_polyC",
+      "justification": "The scalar 6/k! lies in ℂ. The natural factorial is positive and its cast into the characteristic-zero field is nonzero. The two constant-polynomial embeddings follow this division."
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "SingmasterMultiplicity.X_k_3_affine_smooth",
-      "justification": "The differences x−1, (x−1)³−(x−1), and 3(x−1)²−1 are complex, with no natural subtraction."
+      "kind": "junk_value_api",
+      "declaration": "SingmasterMultiplicity.binomMult",
+      "justification": "C01 proves binomSolutions t finite for every natural t. Its ncard therefore always has its finite-cardinality meaning."
     },
     {
       "kind": "nat_truncating_sub",
@@ -692,9 +707,9 @@
       "justification": "2^k≥1 implies (k+1)2^k≥k+1, so subtracting k is exact even at the threshold."
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "SingmasterMultiplicity.fallingEvalR",
-      "justification": "The range index r is cast to ℝ before taking x−r."
+      "kind": "division_operator",
+      "declaration": "SingmasterMultiplicity.fallingEvalR_abs_lt_of_mem_Ioo",
+      "justification": "The natural factorial is cast to ℝ and divided by the nonzero real numeral 4."
     },
     {
       "kind": "nat_truncating_sub",
@@ -703,54 +718,118 @@
     },
     {
       "kind": "nat_truncating_sub",
-      "declaration": "SingmasterMultiplicity.fallingPoly",
-      "justification": "X−C(r) is subtraction in Polynomial R over the given commutative ring."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "SingmasterMultiplicity.numLg",
-      "justification": "The cast of g to ℤ precedes g−1, giving −1 inside the factor at g=0."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "SingmasterMultiplicity.pell24_complete",
-      "justification": "Both natural coordinates are cast to ℤ before u²−3s², whose value can be −2."
-    },
-    {
-      "kind": "nat_truncating_sub",
       "declaration": "SingmasterMultiplicity.prong3_archimedean_shift_sandwich",
       "justification": "2k₂≤n₂ and k₁<k₂ protect n₂−k₂ and k₂−k₁. The first asserted conjunct n₂<n₁ then protects n₁−n₂ and n₁−k₁ simultaneously."
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "SingmasterMultiplicity.prong3_superlinear_row_blowup",
-      "justification": "The cleared base 2n₁−(k₁−1) uses ℤ after both casts. The exponents are products in ℕ."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "SingmasterMultiplicity.shiftPolyC",
-      "justification": "All three product ranges have natural lengths. Differences of factors and the final product difference take place in ℂ."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "SingmasterMultiplicity.shiftPolyZ",
-      "justification": "All factor differences and the final subtraction of products lie in ℤ. Natural range lengths have no subtraction."
-    },
-    {
-      "kind": "nat_truncating_sub",
+      "kind": "division_operator",
       "declaration": "SingmasterMultiplicity.shiftRatio_strictMono",
-      "justification": "The endpoint (d+e)−1 is formed after the real cast. The product factors also subtract real casts of the indices."
+      "justification": "For i<d, m≥d+e−1 and e≥1 give m+k−i>0 at both evaluation points. For d=0 both denominator products equal one."
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "SingmasterMultiplicity.shift_1_1_iff_pell",
-      "justification": "The casts of m and k place 2m−k−2 and the outer difference of squared terms in ℤ."
+      "kind": "junk_value_api",
+      "declaration": "SingmasterMultiplicity.shift_curve_no_polynomial_parametrization",
+      "justification": "The zero polynomial equals C 0 and has natDegree zero. A nonzero polynomial of natDegree zero has only a constant coefficient, and conversely every C c has natDegree zero. The disjunction identifies precisely pairs with a nonconstant coordinate."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "SingmasterMultiplicity.slope_complex_roots_simple",
       "justification": "d≥1 protects d−1 and d+e≥2 protects d+e−1 in the natural exponents."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SingmasterMultiplicity.slope_root_diag_eq_goldenRatio",
+      "justification": "The quotient is in ℝ and its literal divisor 2 is nonzero."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SingmasterMultiplicity.slope_root_diag_eq_goldenRatio",
+      "justification": "Real.sqrt is evaluated at 5>0, in its ordinary positive-root domain."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SingmasterMultiplicity.wLo",
+      "justification": "Int.ediv with divisor +12 takes the floor even on negative inputs. At g=2, −51=12(−5)+9."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.W",
+      "justification": "The coordinates m and k are integers, and g is cast to ℤ before forming 5g − 1. All differences in the quadratic invariant are integer differences, including at g = 0."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.X_k_2_affine_smooth",
+      "justification": "The coordinate x is complex, so both occurrences of 2x − 1 are in ℂ. The coefficient −8 in the other derivative is complex negation. The natural factorial is cast to ℂ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.X_k_2_irreducible_over_polyC",
+      "justification": "The outer C embeds the polynomial (8/k!)P_k + 1 into ℂ[X][X]. Subtraction from the square of the outer variable takes place in that outer polynomial ring."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.X_k_3_affine_smooth",
+      "justification": "For x in ℂ, x − 1, (x − 1)³ − (x − 1), and 3(x − 1)² − 1 are complex differences. The coefficient −6 is complex negation. The exponents are natural numerals."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.X_k_3_irreducible_over_polyC",
+      "justification": "In ℂ[X][X], the cube and the linear term use the outer variable, and the outer C embeds (6/k!)P_k as a coefficient. Both subtractions are in the outer polynomial ring."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.fallingEvalR",
+      "justification": "Each range index r is cast to ℝ before forming x − r. Negative real factors retain their sign. At k = 0 the product is empty."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.fallingPoly",
+      "justification": "For each natural index r, C (r : R) is a constant polynomial. X − C (r : R) is subtraction in R[X] over a commutative ring. Finset.range k also gives the empty product at k = 0."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.no_poly_cubic_eq_fallingPoly",
+      "justification": "The binder gives h : ℂ[X], so h³ − h subtracts two complex polynomials. C embeds the scalar k! separately as a constant polynomial."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.no_root_mod_prime_of_frobenius_bezout",
+      "justification": "The Bézout identity uses f, u, v in (ZMod p)[X], so X^p − X is a polynomial difference over ZMod p. The exponent p is natural and is used unchanged."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.numLg",
+      "justification": "The cast (g : ℤ) precedes subtraction of 1, and the outer minus is integer negation. At g = 0 the inner difference is −1 and the resulting numerator is 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.pell24_complete",
+      "justification": "Both coordinates are cast to ℤ before squaring. The difference u² − 3s² and the literal −2 are integers, so the Pell equation retains its negative value."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.prong3_superlinear_row_blowup",
+      "justification": "In the right-hand power base, k₁ is cast to ℤ before subtracting 1, and n₁ is cast to ℤ before doubling and subtracting that inner difference. The natural exponents 2k₁ and 2k₂ use multiplication only."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.shiftPolyC",
+      "justification": "The coordinates are complex and i and r are cast to ℂ in the factors m + k − i and m − r. The difference of the product terms is also in ℂ. The natural range sizes use only d, e and d + e."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.shiftPolyZ",
+      "justification": "The coordinates are integers and i and r are cast to ℤ in the factors m + k − i and m − r. The final product difference is in ℤ, so negative factors and values are preserved."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.shiftRatio_strictMono",
+      "justification": "The bound casts the natural sum d + e to ℝ before subtracting 1. At both real evaluation points the factors subtract r or i after casting the range index to ℝ."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SingmasterMultiplicity.shift_1_1_iff_pell",
+      "justification": "The Pell base 2m − k − 2 and the difference of the two weighted square terms are in ℤ, with m and k coerced before subtraction. In IsShiftSolution 1 1 m k, the conjunct 2 ≤ m ensures the natural row index m + k − 1 is exact on the stated domain."
     }
-  ],
-  "shipped_source_files": 8
+  ]
 }

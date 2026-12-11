@@ -3,36 +3,52 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
-      "path": "README.md",
-      "source_sha256": "d9a13afb7e09ef3f126aa06d62063bd16e8c39391be328512dd0d272faa33f56",
-      "source_lines": 45,
-      "reader_sha256": "4323b7188b53d386fa0104516dbf0ba9675a07106b503f19517b7ecd93b2aa6a",
-      "reader_lines": 47,
-      "summary": "reader checksum note added"
-    },
-    {
-      "path": "SingmasterMultiplicity/fidelity-packet.json",
-      "source_sha256": "1e28fcbb696b06a216412e4b4c674c33d3e4c8b0d1b4ddd74377cea9b9949fbe",
-      "source_lines": 574,
-      "reader_sha256": "6a4c239cd8f0a4cbcc453743433c2039e32521b46214331f1ee025ece1931061",
-      "reader_lines": 574,
+      "path": ".zenodo.json",
+      "source_sha256": "ae1978e8c9bcf6e4aa7f3509337b026e05a4558428ffd53ee730f506ac63c02b",
+      "source_lines": 30,
+      "reader_sha256": "6a265c3f88a686e625b85c0baa0c5d6eee7dd5149926df8f9b2d90858ede4ccc",
+      "reader_lines": 60,
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "CITATION.cff",
+      "source_sha256": "367c187dde4dad56bcb18d75decb9afce9b5f5106dcb2d7c0252a99fd0a8decc",
+      "source_lines": 11,
+      "reader_sha256": "27fe2dd77d46b905aaa822b8b4054ac8e6650e87ad08a6845b61831cda9406b5",
+      "reader_lines": 10,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "77c8ca5ccf6c675df507b9ad0cb3d79b25bf3b25e015f1e264ddf58eaaf48122",
+      "source_lines": 55,
+      "reader_sha256": "3eeeda86605825d08ce712891c337c2fe68ee76870b11d46058b69aa2f9f3500",
+      "reader_lines": 57,
+      "summary": "reader checksum note added"
+    },
+    {
       "path": "SingmasterMultiplicity/fidelity.json",
-      "source_sha256": "bff99c083af85aa7862d9d066712ed22fc57e25a37fa11557fa2dda98ec1f82e",
-      "source_lines": 840,
-      "reader_sha256": "76518630fa43f8b397b45741633746b2fa80edc9bcede139a37d9e40d7abb656",
-      "reader_lines": 756,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
+      "source_sha256": "893820344a55452e8756d78f0776e5588fbf9ce6fdc89943ddcb09e951207e63",
+      "source_lines": 923,
+      "reader_sha256": "163281a4f9064e203ebad98ade3dd20d510c28cdff43d9fe6e7af33933d2fc71",
+      "reader_lines": 835,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "SingmasterMultiplicity/receipt.json",
-      "source_sha256": "358f91a7de2f7fd599c8de2187e8620c765a54984d85153bcf7cdcea301bfb3e",
-      "source_lines": 3973,
-      "reader_sha256": "c9e483c9252b212b8c6940118951f93608aa4e4f3637047292e111116004f644",
-      "reader_lines": 3846,
+      "source_sha256": "ce886c3b371a8f5bfb2a294b02409473f431e544fea67b278d9afdd94bbdfcc6",
+      "source_lines": 4733,
+      "reader_sha256": "cc3acb3ada42ca846ae6f8b24199dcff2219866f6e139d04fb8858e90da1500c",
+      "reader_lines": 4189,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "79ddc4b69de1897947154f146a44b9d115bc743bb6eadd22d12636fcada3bc9e",
+      "source_lines": 408,
+      "reader_sha256": "b5272911fae694bd3c4509785d695d38de1dcfacba212fc2d8d98c0af8265d8d",
+      "reader_lines": 408,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "lake-manifest.json",

@@ -15,6 +15,8 @@ public import Mathlib.Data.Nat.Prime.Factorial
 public import SingmasterMultiplicity.Defs
 public import SingmasterMultiplicity.DiagonalRunge
 
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Tactic
 
 /-!
@@ -47,9 +49,11 @@ Formalizes affine smoothness of `X_{k,2}` and `X_{k,3}`, carry-first Lucas exclu
      `2 ≤ k₁ < k₂ < k₃` whenever `7 ≤ binomMult t`;
    - Exact algebraic characterizations of columns `k = 2`, `k = 3`, `k = 4`, and
      `10 ^ 30 < Nat.choose 104 52` (`5 ≤ k ≤ 51` for `t ≤ 10 ^ 30`);
-   - Complete integer Pell descent proving `(u_m, s_m)` exhausts `u^2 - 3*s^2 = -2`, certifying
-     **unconditionally in the kernel** that `t = 210` (`C(21, 2) = C(10, 4)`) is the **unique**
-     `C(x, 2) = C(z, 4)` (`x ≥ 4, z ≥ 8`) collision across all `t ≤ 10 ^ 100`.
+   - Complete integer Pell descent proving `(u_m, s_m)` exhausts the positive-integer solutions of
+     `u^2 - 3*s^2 = -2`, combined with monotonicity reducing `t ≤ 10 ^ 100` to Pell indices
+     `0 ≤ j ≤ 88` and the kernel `decide` square check `checkPell24Le88_true` over indices `0–88`,
+     certifying **unconditionally in the kernel** that `t = 210` (`C(21, 2) = C(10, 4)`) is the
+     **unique** `C(x, 2) = C(z, 4)` (`x ≥ 4, z ≥ 8`) collision across all `t ≤ 10 ^ 100`.
 5. **Prong 2 — Zero-Float Multiplicity Cap Soundness (`zero_float_mult_cap_sound` to `10^{30}`) &
    Unconditional In-Kernel `N(t) ≤ 6` for `t ≤ 1,000,000` (`t ≠ 3003`):**
    - Transparent finite high-column sieve soundness theorem `zero_float_mult_cap_sound` +
@@ -454,6 +458,312 @@ theorem X_k_3_affine_smooth {k : ℕ} (hk : 4 ≤ k) (x n : ℂ)
     linarith only [hsq_lt]
   linarith only [hprod_ge, hreal_sq', hsq_lt', hf2_pos]
 
+/-! ### Proposition 20 Elementary Polynomial Algebra & Geometric Irreducibility over `ℂ[X][Y]` -/
+
+/-- Every root `z ∈ ℂ` of `8 * P_k(X) + k!` (`k ≥ 3`) is simple (derivative nonzero at `z`). -/
+lemma eval_deriv_eight_fallingPoly_add_fac_ne_zero {k : ℕ} (hk : 3 ≤ k) {z : ℂ}
+    (hz : eval z ((8 : ℂ[X]) * fallingPoly ℂ k + C (k.factorial : ℂ)) = 0) :
+    eval z (derivative ((8 : ℂ[X]) * fallingPoly ℂ k + C (k.factorial : ℂ))) ≠ 0 := by
+  have hcurve : (2 * ((1 : ℂ) / 2) - 1) ^ 2 * (k.factorial : ℂ) =
+      8 * eval z (fallingPoly ℂ k) + (k.factorial : ℂ) := by
+    have hz' : 8 * eval z (fallingPoly ℂ k) + (k.factorial : ℂ) = 0 := by
+      simpa [eval_add, eval_mul, eval_C] using hz
+    rw [hz']
+    ring
+  have hsm := X_k_2_affine_smooth hk ((1 : ℂ) / 2) z hcurve
+  have h1 : 4 * (2 * ((1 : ℂ) / 2) - 1) * (k.factorial : ℂ) = 0 := by ring
+  have h2 : -8 * eval z (derivative (fallingPoly ℂ k)) ≠ 0 := by
+    rcases hsm with hne | hne
+    · exact absurd h1 hne
+    · exact hne
+  have h8eq : (8 : ℂ[X]) = C (8 : ℂ) := (map_ofNat C 8).symm
+  have hderiv :
+      derivative ((8 : ℂ[X]) * fallingPoly ℂ k + C (k.factorial : ℂ)) =
+        C (8 : ℂ) * derivative (fallingPoly ℂ k) := by
+    rw [h8eq, derivative_add, derivative_C_mul, derivative_C, add_zero]
+  rw [hderiv, eval_mul, eval_C]
+  intro h0
+  apply h2
+  linear_combination -h0
+
+/-- **Proposition 20 (Squarefreeness of `8 * P_k(X) + k!`):**
+For every integer `k ≥ 3`, the polynomial `8 * P_k(X) + k! ∈ ℂ[X]` is unconditionally squarefree. -/
+theorem squarefree_eight_mul_fallingPoly_add_factorial {k : ℕ} (hk : 3 ≤ k) :
+    Squarefree ((8 : ℂ[X]) * fallingPoly ℂ k + C (k.factorial : ℂ)) := by
+  set Q : ℂ[X] := (8 : ℂ[X]) * fallingPoly ℂ k + C (k.factorial : ℂ)
+  have h8eq : (8 : ℂ[X]) = C (8 : ℂ) := (map_ofNat C 8).symm
+  have hdeg8 : ((8 : ℂ[X]) * fallingPoly ℂ k).natDegree = k := by
+    rw [h8eq, natDegree_C_mul (by norm_num : (8 : ℂ) ≠ 0), fallingPoly_natDegree]
+  have hdegQ : Q.natDegree = k := by
+    dsimp [Q]
+    rw [natDegree_add_eq_left_of_natDegree_lt]
+    · exact hdeg8
+    · rw [natDegree_C, hdeg8]; omega
+  have hQ0 : Q ≠ 0 := by
+    intro h0; rw [h0, natDegree_zero] at hdegQ; omega
+  intro r hr
+  by_contra hnu
+  have hr0 : r ≠ 0 := by
+    rintro rfl
+    rcases hr with ⟨s, hs⟩
+    simp only [zero_mul] at hs
+    exact hQ0 hs
+  have hr_nd : r.natDegree ≠ 0 := by
+    intro hnd
+    have hrC : r = C (r.coeff 0) := eq_C_of_natDegree_eq_zero hnd
+    have hc0 : r.coeff 0 ≠ 0 := by
+      intro h0; apply hr0; rw [hrC, h0, map_zero]
+    apply hnu
+    rw [hrC]
+    exact isUnit_C.mpr (isUnit_iff_ne_zero.mpr hc0)
+  have hr_deg_ne : r.degree ≠ 0 := by
+    have hpos : (0 : WithBot ℕ) < r.degree := by
+      rw [degree_eq_natDegree hr0]
+      exact_mod_cast Nat.pos_of_ne_zero hr_nd
+    exact ne_of_gt hpos
+  obtain ⟨z, hz⟩ := IsAlgClosed.exists_root r hr_deg_ne
+  obtain ⟨u, hu⟩ := dvd_iff_isRoot.mpr hz
+  rcases hr with ⟨s, hs⟩
+  have hQfac : Q = (X - C z) ^ 2 * (u * u * s) := by
+    rw [hs, hu]; ring
+  have hQz : eval z Q = 0 := by
+    rw [hQfac, eval_mul, eval_pow, eval_sub, eval_X, eval_C, sub_self, zero_pow (by norm_num),
+      zero_mul]
+  have hQ'z : eval z (derivative Q) = 0 := by
+    rw [hQfac, derivative_mul, derivative_pow, derivative_sub, derivative_X, derivative_C]
+    simp [eval_add, eval_mul, eval_pow, eval_sub, eval_X, eval_C]
+  exact eval_deriv_eight_fallingPoly_add_fac_ne_zero hk hQz hQ'z
+
+/-- No complex polynomial `h ∈ ℂ[X]` satisfies `h ^ 2 * k! = 8 * P_k(X) + k!` (`k ≥ 3`). -/
+theorem no_poly_sq_eq_eight_fallingPoly_add_factorial {k : ℕ} (hk : 3 ≤ k) (h : ℂ[X]) :
+    h ^ 2 * C (k.factorial : ℂ) ≠ (8 : ℂ[X]) * fallingPoly ℂ k + C (k.factorial : ℂ) := by
+  intro heq
+  have hsf := squarefree_eight_mul_fallingPoly_add_factorial hk
+  have hdvd : h * h ∣ (8 : ℂ[X]) * fallingPoly ℂ k + C (k.factorial : ℂ) :=
+    ⟨C (k.factorial : ℂ), by rw [← heq, sq]⟩
+  have hu : IsUnit h := hsf h hdvd
+  have hnd_h : h.natDegree = 0 := natDegree_eq_zero_of_isUnit hu
+  have hnd_lhs : (h ^ 2 * C (k.factorial : ℂ)).natDegree = 0 := by
+    have hC : h = C (h.coeff 0) := eq_C_of_natDegree_eq_zero hnd_h
+    rw [hC, ← map_pow, ← map_mul, natDegree_C]
+  have h8eq : (8 : ℂ[X]) = C (8 : ℂ) := (map_ofNat C 8).symm
+  have hdeg8 : ((8 : ℂ[X]) * fallingPoly ℂ k).natDegree = k := by
+    rw [h8eq, natDegree_C_mul (by norm_num : (8 : ℂ) ≠ 0), fallingPoly_natDegree]
+  have hnd_rhs : ((8 : ℂ[X]) * fallingPoly ℂ k + C (k.factorial : ℂ)).natDegree = k := by
+    rw [natDegree_add_eq_left_of_natDegree_lt]
+    · exact hdeg8
+    · rw [natDegree_C, hdeg8]; omega
+  rw [heq] at hnd_lhs
+  omega
+
+/-- **Proposition 20 (No Cubic Polynomial Section of `X_{k,3}`):**
+For every integer `k ≥ 4`, there is no polynomial `h ∈ ℂ[X]` solving
+`(h ^ 3 - h) * k! = 6 * P_k(X)` (equivalently `h ^ 3 - h = (6 / k!) * P_k(X)`). -/
+theorem no_poly_cubic_eq_fallingPoly {k : ℕ} (hk : 4 ≤ k) (h : ℂ[X]) :
+    (h ^ 3 - h) * C (k.factorial : ℂ) ≠ (6 : ℂ[X]) * fallingPoly ℂ k := by
+  intro heq
+  have h6eq : (6 : ℂ[X]) = C (6 : ℂ) := (map_ofNat C 6).symm
+  have hdeg_rhs : ((6 : ℂ[X]) * fallingPoly ℂ k).natDegree = k := by
+    rw [h6eq, natDegree_C_mul (by norm_num : (6 : ℂ) ≠ 0), fallingPoly_natDegree]
+  have hh_nd : h.natDegree ≠ 0 := by
+    intro h0
+    have hC : h = C (h.coeff 0) := eq_C_of_natDegree_eq_zero h0
+    have hdeg_lhs : ((h ^ 3 - h) * C (k.factorial : ℂ)).natDegree = 0 := by
+      rw [hC, ← map_pow, ← map_sub, ← map_mul, natDegree_C]
+    rw [heq, hdeg_rhs] at hdeg_lhs
+    omega
+  set αR : ℝ := (Real.sqrt 3)⁻¹
+  set α : ℂ := (αR : ℂ)
+  have h3αR : 3 * αR ^ 2 - 1 = 0 := by
+    dsimp [αR]
+    have hs3 : (Real.sqrt 3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    have hne : Real.sqrt 3 ≠ 0 := by positivity
+    field_simp [hne]
+    linarith [hs3]
+  have h3α : 3 * α ^ 2 - 1 = 0 := by
+    have h := congrArg (fun r : ℝ => (r : ℂ)) h3αR
+    simpa [α] using h
+  set g : ℂ[X] := h - C α
+  have hg_nd : g.natDegree = h.natDegree := by
+    dsimp [g]
+    rw [natDegree_sub_eq_left_of_natDegree_lt]
+    rw [natDegree_C]
+    exact Nat.pos_of_ne_zero hh_nd
+  have hg0 : g ≠ 0 := by
+    intro h0; rw [h0, natDegree_zero] at hg_nd; exact hh_nd hg_nd.symm
+  have hg_deg_ne : g.degree ≠ 0 := by
+    have hpos : (0 : WithBot ℕ) < g.degree := by
+      rw [degree_eq_natDegree hg0, hg_nd]
+      exact_mod_cast Nat.pos_of_ne_zero hh_nd
+    exact ne_of_gt hpos
+  obtain ⟨z, hz⟩ := IsAlgClosed.exists_root g hg_deg_ne
+  have hhz : eval z h = α := by
+    have : eval z h - α = 0 := by simpa [g, IsRoot.def, eval_sub, eval_C] using hz
+    exact sub_eq_zero.mp this
+  have hcurve : ((α + 1 - 1) ^ 3 - (α + 1 - 1)) * (k.factorial : ℂ) =
+      6 * eval z (fallingPoly ℂ k) := by
+    have hev := congrArg (eval z) heq
+    simp only [eval_mul, eval_sub, eval_pow, eval_C, eval_ofNat, hhz] at hev
+    simpa [add_sub_cancel_right] using hev
+  have hderiv_eq := congrArg derivative heq
+  have hderiv_lhs :
+      derivative ((h ^ 3 - h) * C (k.factorial : ℂ)) =
+        (3 * h ^ 2 - 1) * derivative h * C (k.factorial : ℂ) := by
+    simp only [derivative_mul, derivative_sub, derivative_pow, derivative_C, mul_zero, add_zero,
+      Nat.add_one_sub_one]
+    have h3c : C ((3 : ℕ) : ℂ) = (3 : ℂ[X]) := by
+      rw [Nat.cast_ofNat]
+      exact map_ofNat C 3
+    rw [h3c]
+    ring
+  have hderiv_rhs :
+      derivative ((6 : ℂ[X]) * fallingPoly ℂ k) = C (6 : ℂ) * derivative (fallingPoly ℂ k) := by
+    rw [h6eq, derivative_C_mul]
+  rw [hderiv_lhs, hderiv_rhs] at hderiv_eq
+  have hderiv_z := congrArg (eval z) hderiv_eq
+  simp only [eval_mul, eval_sub, eval_pow, eval_C, eval_one, eval_ofNat, hhz, h3α,
+    zero_mul] at hderiv_z
+  have hsm := X_k_3_affine_smooth hk (α + 1) z hcurve
+  rcases hsm with hne1 | hne2
+  · apply hne1
+    rw [add_sub_cancel_right, h3α, zero_mul]
+  · apply hne2
+    linear_combination hderiv_z
+
+/-- Elementary irreducibility criterion over an integral domain `R`: any monic polynomial
+`F ∈ R[X]` of degree `2` or `3` with no root in `R` is irreducible in `R[X]`. -/
+lemma irreducible_of_monic_deg_le_three_no_root {R : Type*} [CommRing R] [IsDomain R]
+    {F : R[X]} (hmon : F.Monic) (hdeg2 : 2 ≤ F.natDegree) (hdeg3 : F.natDegree ≤ 3)
+    (hnoroot : ∀ h : R, eval h F ≠ 0) :
+    Irreducible F := by
+  have hF0 : F ≠ 0 := hmon.ne_zero
+  refine ⟨?_, ?_⟩
+  · intro hU
+    have hnd := natDegree_eq_zero_of_isUnit hU
+    omega
+  · intro A B hAB
+    have hA0 : A ≠ 0 := by rintro rfl; simp only [zero_mul] at hAB; exact hF0 hAB
+    have hB0 : B ≠ 0 := by rintro rfl; simp only [mul_zero] at hAB; exact hF0 hAB
+    have hdeg_sum : A.natDegree + B.natDegree = F.natDegree := by
+      rw [hAB, natDegree_mul hA0 hB0]
+    have hlc : A.leadingCoeff * B.leadingCoeff = 1 := by
+      have := congrArg leadingCoeff hAB
+      rw [hmon.leadingCoeff, leadingCoeff_mul] at this
+      exact this.symm
+    have hAu : IsUnit A.leadingCoeff := isUnit_iff_exists_inv.mpr ⟨B.leadingCoeff, hlc⟩
+    have hBu : IsUnit B.leadingCoeff :=
+      isUnit_iff_exists_inv.mpr ⟨A.leadingCoeff, by rw [mul_comm]; exact hlc⟩
+    by_cases hA_deg0 : A.natDegree = 0
+    · left
+      have hAC : A = C A.leadingCoeff := by
+        rw [leadingCoeff, hA_deg0]
+        exact eq_C_of_natDegree_eq_zero hA_deg0
+      rw [hAC]
+      exact isUnit_C.mpr hAu
+    · by_cases hB_deg0 : B.natDegree = 0
+      · right
+        have hBC : B = C B.leadingCoeff := by
+          rw [leadingCoeff, hB_deg0]
+          exact eq_C_of_natDegree_eq_zero hB_deg0
+        rw [hBC]
+        exact isUnit_C.mpr hBu
+      · exfalso
+        have hlin : ∀ P Q : R[X], F = P * Q → P.natDegree = 1 → IsUnit P.leadingCoeff → False := by
+          intro P Q hPQ hP1 hPu
+          have hPsum : P = C (P.coeff 0) + C (P.coeff 1) * X := by
+            have := P.as_sum_range_C_mul_X_pow
+            rw [hP1, Finset.sum_range_succ, Finset.sum_range_one] at this
+            simpa using this
+          have hP1u : IsUnit (P.coeff 1) := by simpa [leadingCoeff, hP1] using hPu
+          obtain ⟨u, hu⟩ := hP1u.exists_left_inv
+          set root : R := -(u * P.coeff 0)
+          have hProot : eval root P = 0 := by
+            rw [hPsum]
+            simp only [eval_add, eval_mul, eval_C, eval_X, root]
+            linear_combination -(P.coeff 0) * hu
+          have hFroot : eval root F = 0 := by
+            rw [hPQ, eval_mul, hProot, zero_mul]
+          exact hnoroot root hFroot
+        by_cases hA1 : A.natDegree = 1
+        · exact hlin A B hAB hA1 hAu
+        · have hB1 : B.natDegree = 1 := by omega
+          exact hlin B A (by rw [hAB, mul_comm]) hB1 hBu
+
+/-- **Proposition 20 (Geometric Irreducibility of `X_{k,2}` in `ℂ[X][Y]`):**
+For every integer `k ≥ 3`, `Y ^ 2 - ((8 / k!) * P_k(X) + 1)` is unconditionally irreducible
+in `ℂ[X][Y]`. -/
+theorem X_k_2_irreducible_over_polyC {k : ℕ} (hk : 3 ≤ k) :
+    Irreducible (X ^ 2 - C (C (8 / (k.factorial : ℂ)) * fallingPoly ℂ k + 1) : ℂ[X][X]) := by
+  set g : ℂ[X] := C (8 / (k.factorial : ℂ)) * fallingPoly ℂ k + 1
+  have hdegC : (C g : ℂ[X][X]).degree < (2 : ℕ) :=
+    lt_of_le_of_lt degree_C_le (by decide)
+  have hmon : (X ^ 2 - C g : ℂ[X][X]).Monic := monic_X_pow_sub hdegC
+  have hnd : (X ^ 2 - C g : ℂ[X][X]).natDegree = 2 := by
+    rw [natDegree_sub_eq_left_of_natDegree_lt]
+    · exact natDegree_X_pow 2
+    · rw [natDegree_C, natDegree_X_pow]; omega
+  refine irreducible_of_monic_deg_le_three_no_root hmon (by omega) (by omega) ?_
+  intro h hev
+  simp only [eval_sub, eval_pow, eval_X, eval_C] at hev
+  have hh2 : h ^ 2 = g := sub_eq_zero.mp hev
+  have hkfac_ne : (k.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)
+  have hmul : h ^ 2 * C (k.factorial : ℂ) = (8 : ℂ[X]) * fallingPoly ℂ k + C (k.factorial : ℂ) := by
+    rw [hh2]
+    dsimp [g]
+    have h8c : C (8 / (k.factorial : ℂ)) * C (k.factorial : ℂ) = (8 : ℂ[X]) := by
+      rw [← map_mul, div_mul_cancel₀ _ hkfac_ne]
+      exact map_ofNat C 8
+    calc
+      (C (8 / (k.factorial : ℂ)) * fallingPoly ℂ k + 1) * C (k.factorial : ℂ)
+        = (C (8 / (k.factorial : ℂ)) * C (k.factorial : ℂ)) * fallingPoly ℂ k +
+            C (k.factorial : ℂ) := by ring
+      _ = (8 : ℂ[X]) * fallingPoly ℂ k + C (k.factorial : ℂ) := by rw [h8c]
+  exact no_poly_sq_eq_eight_fallingPoly_add_factorial hk h hmul
+
+/-- **Proposition 20 (Geometric Irreducibility of `X_{k,3}` in `ℂ[X][Y]`):**
+For every integer `k ≥ 4`, `Y ^ 3 - Y - (6 / k!) * P_k(X)` is unconditionally irreducible
+in `ℂ[X][Y]`. -/
+theorem X_k_3_irreducible_over_polyC {k : ℕ} (hk : 4 ≤ k) :
+    Irreducible (X ^ 3 - X - C (C (6 / (k.factorial : ℂ)) * fallingPoly ℂ k) : ℂ[X][X]) := by
+  set g : ℂ[X] := C (6 / (k.factorial : ℂ)) * fallingPoly ℂ k
+  have hrewrite : (X ^ 3 - X - C g : ℂ[X][X]) = X ^ 3 - (X + C g) := by ring
+  have hdegXC : (X + C g : ℂ[X][X]).degree < (3 : ℕ) := by
+    calc
+      (X + C g : ℂ[X][X]).degree ≤ max (X : ℂ[X][X]).degree (C g : ℂ[X][X]).degree :=
+        degree_add_le _ _
+      _ ≤ max 1 0 := max_le_max degree_X_le degree_C_le
+      _ < (3 : ℕ) := by decide
+  have hmon : (X ^ 3 - X - C g : ℂ[X][X]).Monic := by
+    rw [hrewrite]
+    exact monic_X_pow_sub hdegXC
+  have hnd : (X ^ 3 - X - C g : ℂ[X][X]).natDegree = 3 := by
+    rw [hrewrite, natDegree_sub_eq_left_of_natDegree_lt]
+    · exact natDegree_X_pow 3
+    · have hle : (X + C g : ℂ[X][X]).natDegree ≤ 1 := by
+        calc
+          (X + C g : ℂ[X][X]).natDegree
+            ≤ max (X : ℂ[X][X]).natDegree (C g : ℂ[X][X]).natDegree := natDegree_add_le _ _
+          _ ≤ max 1 0 := max_le_max natDegree_X_le (by rw [natDegree_C])
+          _ = 1 := by decide
+      rw [natDegree_X_pow]
+      omega
+  refine irreducible_of_monic_deg_le_three_no_root hmon (by omega) (by omega) ?_
+  intro h hev
+  simp only [eval_sub, eval_pow, eval_X, eval_C] at hev
+  have hh3 : h ^ 3 - h = g := sub_eq_zero.mp hev
+  have hkfac_ne : (k.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)
+  have hmul : (h ^ 3 - h) * C (k.factorial : ℂ) = (6 : ℂ[X]) * fallingPoly ℂ k := by
+    rw [hh3]
+    dsimp [g]
+    have h6c : C (6 / (k.factorial : ℂ)) * C (k.factorial : ℂ) = (6 : ℂ[X]) := by
+      rw [← map_mul, div_mul_cancel₀ _ hkfac_ne]
+      exact map_ofNat C 6
+    calc
+      C (6 / (k.factorial : ℂ)) * fallingPoly ℂ k * C (k.factorial : ℂ)
+        = (C (6 / (k.factorial : ℂ)) * C (k.factorial : ℂ)) * fallingPoly ℂ k := by ring
+      _ = (6 : ℂ[X]) * fallingPoly ℂ k := by rw [h6c]
+  exact no_poly_cubic_eq_fallingPoly hk h hmul
+
 /-! ## 2. Prong 1B: Doubly-Exponential Growth & Carry-First Lucas Column Exclusions -/
 
 /-- `2 ^ k ≤ Nat.choose (2 * k) k` for every `k : ℕ`. -/
@@ -484,7 +794,23 @@ theorem two_pow_lt_pell_binom {j : ℕ} (hj : 1 ≤ j) :
     choose_strictMono_col (by omega) (by omega) (by omega)
   exact lt_of_le_of_lt h1 h2
 
-/-! ### Carry-First Lucas Congruence Verifier & Unconditional `2 ≤ i ≤ 10` Exclusions -/
+/-! ### General Finite-Field Frobenius/Bézout Root Exclusion & Carry-First Lucas Verifier -/
+
+/-- **General Finite-Field Frobenius/Bézout Root-Exclusion Soundness:**
+Over `𝔽_p` (`p` prime), any polynomial `f ∈ 𝔽_p[X]` admitting a Bézout cofactor identity
+`u * f + v * (X ^ p - X) = 1` has no root in `𝔽_p`. This separates the mathematical soundness
+of the finite-field `gcd(X^p - X, f) = 1` root-absence test from large-prime pure-kernel
+replay scale. -/
+theorem no_root_mod_prime_of_frobenius_bezout {p : ℕ} [Fact p.Prime]
+    {f u v : Polynomial (ZMod p)}
+    (hbez : u * f + v * (X ^ p - X) = 1) (x : ZMod p) :
+    eval x f ≠ 0 := by
+  intro hx
+  have hflt : x ^ p = x := ZMod.pow_card x
+  have hev := congrArg (eval x) hbez
+  simp only [eval_add, eval_mul, eval_sub, eval_pow, eval_X, eval_one, hx, mul_zero,
+    hflt, sub_self, add_zero] at hev
+  exact zero_ne_one hev
 
 /-- Falling product `(∏_{j < b} (a - j)) % p` computed iteratively modulo `p`. -/
 def fallMod (p a : ℕ) : ℕ → ℕ
@@ -500,26 +826,30 @@ lemma fallMod_modEq (p a b : ℕ) :
     exact Nat.ModEq.trans (Nat.mod_modEq _ p)
       (ih.mul (Nat.mod_modEq (a - m) p))
 
-/-- Computable boolean certificate verifying via Lucas's theorem (9 base-`p` digits) that
+/-- Computable boolean certificate verifying via Lucas's theorem (`d` base-`p` digits) that
 `Nat.choose N K ≡ rem (mod p)` (`0 < rem < p`, `p` prime, `p > r`) and that
 `x * (x - 1) * ... * (x - r + 1) ≡ r! * rem (mod p)` has **no** root `x ∈ {0, ..., p - 1}`. -/
-def verifyLucasColKill (p N K r rem : ℕ) : Bool :=
+def verifyLucasColKillD (d p N K r rem : ℕ) : Bool :=
   Nat.Prime p &&
   decide (r < p) &&
   decide (0 < rem) &&
   decide (rem < p) &&
-  decide (N < p ^ 9) &&
-  decide (K < p ^ 9) &&
-  (List.range 9).all (fun d => decide (K / p ^ d % p ≤ N / p ^ d % p)) &&
+  decide (N < p ^ d) &&
+  decide (K < p ^ d) &&
+  (List.range d).all (fun j => decide (K / p ^ j % p ≤ N / p ^ j % p)) &&
   decide (
-    (rem * ((List.range 9).foldl
-        (fun acc d => (acc * fallMod p (K / p ^ d % p) (K / p ^ d % p)) % p) 1)) % p =
-    (List.range 9).foldl
-      (fun acc d => (acc * fallMod p (N / p ^ d % p) (K / p ^ d % p)) % p) 1) &&
+    (rem * ((List.range d).foldl
+        (fun acc j => (acc * fallMod p (K / p ^ j % p) (K / p ^ j % p)) % p) 1)) % p =
+    (List.range d).foldl
+      (fun acc j => (acc * fallMod p (N / p ^ j % p) (K / p ^ j % p)) % p) 1) &&
   (List.range p).all (fun z =>
     decide (
       (List.range r).foldl (fun acc j => (acc * (z + p - j)) % p) 1 ≠
         (r.factorial * rem) % p))
+
+/-- Fixed `9`-digit specialization of `verifyLucasColKillD` retained for backwards compatibility. -/
+def verifyLucasColKill (p N K r rem : ℕ) : Bool :=
+  verifyLucasColKillD 9 p N K r rem
 
 lemma foldl_mod_mul_modEq (p : ℕ) (f : ℕ → ℕ) (n : ℕ) :
     (List.range n).foldl (fun acc d => (acc * f d) % p) 1 ≡
@@ -563,73 +893,73 @@ lemma prod_range_modEq {p n : ℕ} {f g : ℕ → ℕ}
       (by have := Finset.mem_range.mp hi; omega)))).mul
       (h m (Finset.mem_range.mpr (by omega)))
 
-/-- Soundness of `verifyLucasColKill`: any valid Lucas witness prime `(p, rem)` unconditionally
-rules out `Nat.choose N K = Nat.choose x r` across **all** `x : ℕ`. -/
-theorem lucas_witness_excludes_column {p N K r rem : ℕ}
-    (hcert : verifyLucasColKill p N K r rem = true) :
+/-- Soundness of `verifyLucasColKillD`: for arbitrary base-`p` digit count `d`, any valid Lucas
+witness prime `(p, rem)` unconditionally rules out `Nat.choose N K = Nat.choose x r` across
+**all** `x : ℕ`. -/
+theorem lucas_witness_excludes_column_D {d p N K r rem : ℕ}
+    (hcert : verifyLucasColKillD d p N K r rem = true) :
     ∀ x : ℕ, Nat.choose N K ≠ Nat.choose x r := by
-  unfold verifyLucasColKill at hcert
+  unfold verifyLucasColKillD at hcert
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hcert
   rcases hcert with ⟨⟨⟨⟨⟨⟨⟨⟨hp, hrp⟩, hrem_pos⟩, hrem_lt⟩, hN_lt⟩, hK_lt⟩, hdig_le⟩,
     hluc_eq⟩, hno_root⟩
   have : Fact p.Prime := ⟨hp⟩
-  -- 1. Prove Nat.choose N K % p = rem via Lucas's theorem + coprime cancellation!
   have hluc_cong : Nat.choose N K ≡
-      ∏ d ∈ Finset.range 9, Nat.choose (N / p ^ d % p) (K / p ^ d % p) [MOD p] :=
+      ∏ j ∈ Finset.range d, Nat.choose (N / p ^ j % p) (K / p ^ j % p) [MOD p] :=
     Choose.choose_modEq_prod_range_choose_nat hN_lt hK_lt
-  set D_fac := ∏ d ∈ Finset.range 9, (K / p ^ d % p).factorial
+  set D_fac := ∏ j ∈ Finset.range d, (K / p ^ j % p).factorial
   have hmul_lhs : Nat.choose N K * D_fac ≡
-      ∏ d ∈ Finset.range 9, (Nat.choose (N / p ^ d % p) (K / p ^ d % p) *
-        (K / p ^ d % p).factorial) [MOD p] := by
+      ∏ j ∈ Finset.range d, (Nat.choose (N / p ^ j % p) (K / p ^ j % p) *
+        (K / p ^ j % p).factorial) [MOD p] := by
     rw [Finset.prod_mul_distrib]
     exact hluc_cong.mul rfl
   have hprod_eq :
-      (∏ d ∈ Finset.range 9, (Nat.choose (N / p ^ d % p) (K / p ^ d % p) *
-        (K / p ^ d % p).factorial)) =
-      ∏ d ∈ Finset.range 9, (∏ j ∈ Finset.range (K / p ^ d % p), (N / p ^ d % p - j)) := by
-    refine Finset.prod_congr rfl (fun d hd => ?_)
-    have hd_mem : d ∈ List.range 9 := List.mem_range.mpr (Finset.mem_range.mp hd)
-    have hle := of_decide_eq_true (List.all_eq_true.mp hdig_le d hd_mem)
+      (∏ j ∈ Finset.range d, (Nat.choose (N / p ^ j % p) (K / p ^ j % p) *
+        (K / p ^ j % p).factorial)) =
+      ∏ j ∈ Finset.range d, (∏ m ∈ Finset.range (K / p ^ j % p), (N / p ^ j % p - m)) := by
+    refine Finset.prod_congr rfl (fun j hj => ?_)
+    have hj_mem : j ∈ List.range d := List.mem_range.mpr (Finset.mem_range.mp hj)
+    have hle := of_decide_eq_true (List.all_eq_true.mp hdig_le j hj_mem)
     exact choose_mul_fac_eq_prod_sub hle
   rw [hprod_eq] at hmul_lhs
   have hfold_fac :
-      (List.range 9).foldl
-        (fun acc d => (acc * fallMod p (K / p ^ d % p) (K / p ^ d % p)) % p) 1 ≡
+      (List.range d).foldl
+        (fun acc j => (acc * fallMod p (K / p ^ j % p) (K / p ^ j % p)) % p) 1 ≡
       D_fac [MOD p] := by
-    refine (foldl_mod_mul_modEq p _ 9).trans ?_
+    refine (foldl_mod_mul_modEq p _ d).trans ?_
     dsimp [D_fac]
-    refine prod_range_modEq (fun d _ => ?_)
+    refine prod_range_modEq (fun j _ => ?_)
     rw [← fall_self_eq_fac]
     exact fallMod_modEq p _ _
   have hfold_num :
-      (List.range 9).foldl
-        (fun acc d => (acc * fallMod p (N / p ^ d % p) (K / p ^ d % p)) % p) 1 ≡
-      (∏ d ∈ Finset.range 9, (∏ j ∈ Finset.range (K / p ^ d % p), (N / p ^ d % p - j))) [MOD p] := by
-    refine (foldl_mod_mul_modEq p _ 9).trans ?_
-    exact prod_range_modEq (fun d _ => fallMod_modEq p _ _)
+      (List.range d).foldl
+        (fun acc j => (acc * fallMod p (N / p ^ j % p) (K / p ^ j % p)) % p) 1 ≡
+      (∏ j ∈ Finset.range d, (∏ m ∈ Finset.range (K / p ^ j % p), (N / p ^ j % p - m))) [MOD p] := by
+    refine (foldl_mod_mul_modEq p _ d).trans ?_
+    exact prod_range_modEq (fun j _ => fallMod_modEq p _ _)
   have hrem_mul : rem * D_fac ≡ Nat.choose N K * D_fac [MOD p] := by
-    have h1 : rem * ((List.range 9).foldl
-        (fun acc d => (acc * fallMod p (K / p ^ d % p) (K / p ^ d % p)) % p) 1) ≡
-        (List.range 9).foldl
-          (fun acc d => (acc * fallMod p (N / p ^ d % p) (K / p ^ d % p)) % p) 1 [MOD p] := by
+    have h1 : rem * ((List.range d).foldl
+        (fun acc j => (acc * fallMod p (K / p ^ j % p) (K / p ^ j % p)) % p) 1) ≡
+        (List.range d).foldl
+          (fun acc j => (acc * fallMod p (N / p ^ j % p) (K / p ^ j % p)) % p) 1 [MOD p] := by
       rw [Nat.ModEq, hluc_eq, Nat.mod_eq_of_lt]
       have hp2 : 1 < p := hp.one_lt
       have hbd : ∀ (L : List ℕ) (init : ℕ), init < p →
-          L.foldl (fun acc d => (acc * fallMod p (N / p ^ d % p) (K / p ^ d % p)) % p) init < p := by
+          L.foldl (fun acc j => (acc * fallMod p (N / p ^ j % p) (K / p ^ j % p)) % p) init < p := by
         intro L
         induction L with
         | nil => intro init hi; exact hi
         | cons a as ih =>
           intro init _
           exact ih _ (Nat.mod_lt _ (by omega))
-      exact hbd (List.range 9) 1 hp2
+      exact hbd (List.range d) 1 hp2
     exact (hfold_fac.mul_left rem).symm.trans (h1.trans (hfold_num.trans hmul_lhs.symm))
   have hcop : Nat.Coprime p D_fac := by
-    refine Nat.coprime_prod_right_iff.mpr (fun d _ => ?_)
+    refine Nat.coprime_prod_right_iff.mpr (fun j _ => ?_)
     refine (hp.coprime_iff_not_dvd).mpr ?_
     intro hdvd
-    have hle_p : p ≤ K / p ^ d % p := hp.dvd_factorial.mp hdvd
-    have hlt_p : K / p ^ d % p < p := Nat.mod_lt _ hp.pos
+    have hle_p : p ≤ K / p ^ j % p := hp.dvd_factorial.mp hdvd
+    have hlt_p : K / p ^ j % p < p := Nat.mod_lt _ hp.pos
     omega
   have hchoose_rem : Nat.choose N K ≡ rem [MOD p] :=
     Nat.ModEq.cancel_right_of_coprime hcop hrem_mul.symm
@@ -677,6 +1007,12 @@ theorem lucas_witness_excludes_column {p N K r rem : ℕ}
     rw [Nat.mod_eq_of_lt hfold_lt] at heq_mod
     exact hz_ne heq_mod
 
+/-- Soundness of the `9`-digit specialization `verifyLucasColKill`. -/
+theorem lucas_witness_excludes_column {p N K r rem : ℕ}
+    (hcert : verifyLucasColKill p N K r rem = true) :
+    ∀ x : ℕ, Nat.choose N K ≠ Nat.choose x r :=
+  lucas_witness_excludes_column_D hcert
+
 /-- Witness table `(i, r, p, rem)` for all `2 ≤ i ≤ 10` and `2 ≤ r ≤ 6` (`45` pairs). -/
 def pellColKillTable : List (ℕ × ℕ × ℕ × ℕ) :=
   [ (2, 2, 13, 4), (2, 3, 19, 14), (2, 4, 13, 4), (2, 5, 29, 25), (2, 6, 13, 4),
@@ -697,10 +1033,8 @@ set_option maxRecDepth 200000 in
 theorem checkAllPellKillsLe10_true : checkAllPellKillsLe10 = true := by
   decide
 
-/-- **Theorem 2(3) (`pell_binom_not_col2_to_col6_le_10`):**
-For every `2 ≤ i ≤ 10` (up to `C(507544127, 193864605)`, `> 1.3 × 10^8` decimal digits!),
-every `r ∈ {2, 3, 4, 5, 6}`, and every `x : ℕ`,
-`Nat.choose (pellM i + pellK i) (pellK i) ≠ Nat.choose x r` (proved unconditionally in the kernel). -/
+/-- Contiguous `2 ≤ i ≤ 10`, `2 ≤ r ≤ 6` exclusion (`45` pairs; retained as a library corollary
+of `pell_binom_not_col2_to_col6_le_14`). -/
 theorem pell_binom_not_col2_to_col6_le_10 {i r : ℕ} (hi2 : 2 ≤ i) (hi10 : i ≤ 10)
     (hr2 : 2 ≤ r) (hr6 : r ≤ 6) (x : ℕ) :
     Nat.choose (pellM i + pellK i) (pellK i) ≠ Nat.choose x r := by
@@ -754,6 +1088,135 @@ theorem pell_binom_not_col2_to_col6_le_10 {i r : ℕ} (hi2 : 2 ≤ i) (hi10 : i 
     · exact ⟨83, 77, by decide⟩
   obtain ⟨p, rem, hmem⟩ := hex
   exact lucas_witness_excludes_column (hall (i, r, p, rem) hmem) x
+
+/-- Witness table `(i, r, p, rem)` for `11 ≤ i ≤ 14` and `2 ≤ r ≤ 6` (`20` pairs, `max p = 359`,
+`d = 7` base-`p` digits). -/
+def pellColKillTable11To14 : List (ℕ × ℕ × ℕ × ℕ) :=
+  [ (11, 2, 173, 84), (11, 3, 157, 57), (11, 4, 173, 84), (11, 5, 157, 57), (11, 6, 311, 173),
+    (12, 2, 197, 186), (12, 3, 107, 86), (12, 4, 107, 86), (12, 5, 197, 186), (12, 6, 197, 186),
+    (13, 2, 359, 357), (13, 3, 277, 91), (13, 4, 277, 91), (13, 5, 277, 91), (13, 6, 359, 357),
+    (14, 2, 71, 58), (14, 3, 197, 85), (14, 4, 71, 58), (14, 5, 71, 58), (14, 6, 71, 58) ]
+
+def checkPellKills11To14 : Bool :=
+  pellColKillTable11To14.all (fun ⟨idx, r, p, rem⟩ =>
+    verifyLucasColKillD 7 p (pellM idx + pellK idx) (pellK idx) r rem)
+
+set_option maxRecDepth 200000 in
+theorem checkPellKills11To14_true : checkPellKills11To14 = true := by
+  decide
+
+/-- **Theorem 2(3) (`pell_binom_not_col2_to_col6_le_14`):**
+For every `2 ≤ i ≤ 14` (`65` contiguous pairs covering `2 ≤ r ≤ 6`, up to `13`-digit row index
+`N_{14} = 1,120,149,658,760` and `323,514,696,980` decimal digits for `C(N_{14}, K_{14})`), and every `x : ℕ`,
+`Nat.choose (pellM i + pellK i) (pellK i) ≠ Nat.choose x r` (proved unconditionally in pure-kernel Lean 4). -/
+theorem pell_binom_not_col2_to_col6_le_14 {i r : ℕ} (hi2 : 2 ≤ i) (hi14 : i ≤ 14)
+    (hr2 : 2 ≤ r) (hr6 : r ≤ 6) (x : ℕ) :
+    Nat.choose (pellM i + pellK i) (pellK i) ≠ Nat.choose x r := by
+  by_cases hi10 : i ≤ 10
+  · exact pell_binom_not_col2_to_col6_le_10 hi2 hi10 hr2 hr6 x
+  · have hi11 : 11 ≤ i := by omega
+    have hall := List.all_eq_true.mp checkPellKills11To14_true
+    have hex : ∃ p rem : ℕ, (i, r, p, rem) ∈ pellColKillTable11To14 := by
+      interval_cases i <;> interval_cases r
+      · exact ⟨173, 84, by decide⟩
+      · exact ⟨157, 57, by decide⟩
+      · exact ⟨173, 84, by decide⟩
+      · exact ⟨157, 57, by decide⟩
+      · exact ⟨311, 173, by decide⟩
+      · exact ⟨197, 186, by decide⟩
+      · exact ⟨107, 86, by decide⟩
+      · exact ⟨107, 86, by decide⟩
+      · exact ⟨197, 186, by decide⟩
+      · exact ⟨197, 186, by decide⟩
+      · exact ⟨359, 357, by decide⟩
+      · exact ⟨277, 91, by decide⟩
+      · exact ⟨277, 91, by decide⟩
+      · exact ⟨277, 91, by decide⟩
+      · exact ⟨359, 357, by decide⟩
+      · exact ⟨71, 58, by decide⟩
+      · exact ⟨197, 85, by decide⟩
+      · exact ⟨71, 58, by decide⟩
+      · exact ⟨71, 58, by decide⟩
+      · exact ⟨71, 58, by decide⟩
+    obtain ⟨p, rem, hmem⟩ := hex
+    exact lucas_witness_excludes_column_D (hall (i, r, p, rem) hmem) x
+
+/-- First shard of the `15 ≤ i ≤ 75` extension witnesses with prime `p ≤ 500` (`14` pairs, `d = 12`). -/
+def pellColKillTableExtLe500A : List (ℕ × ℕ × ℕ × ℕ) :=
+  [ (16, 2, 211, 143), (16, 4, 211, 143), (16, 5, 211, 143),
+    (17, 3, 317, 304), (17, 4, 409, 321), (17, 5, 409, 321), (17, 6, 317, 304),
+    (19, 3, 107, 55), (19, 6, 107, 55),
+    (20, 2, 79, 27), (20, 3, 79, 27), (20, 4, 79, 27), (20, 6, 79, 27),
+    (21, 2, 191, 144) ]
+
+/-- Second shard of the `15 ≤ i ≤ 75` extension witnesses with prime `p ≤ 500` (`13` pairs, `d = 12`). -/
+def pellColKillTableExtLe500B : List (ℕ × ℕ × ℕ × ℕ) :=
+  [ (21, 3, 191, 144), (21, 4, 191, 144), (21, 6, 211, 162),
+    (22, 2, 443, 50), (22, 4, 443, 50), (22, 5, 443, 50),
+    (23, 3, 491, 445), (23, 4, 491, 445), (23, 5, 491, 445), (23, 6, 491, 445),
+    (27, 2, 89, 88), (27, 4, 89, 88), (27, 6, 89, 88) ]
+
+def checkPellKillsExtLe500A : Bool :=
+  pellColKillTableExtLe500A.all (fun ⟨idx, r, p, rem⟩ =>
+    verifyLucasColKillD 12 p (pellM idx + pellK idx) (pellK idx) r rem)
+
+def checkPellKillsExtLe500B : Bool :=
+  pellColKillTableExtLe500B.all (fun ⟨idx, r, p, rem⟩ =>
+    verifyLucasColKillD 12 p (pellM idx + pellK idx) (pellK idx) r rem)
+
+set_option maxRecDepth 200000 in
+theorem checkPellKillsExtLe500A_true : checkPellKillsExtLe500A = true := by
+  decide
+
+set_option maxRecDepth 200000 in
+theorem checkPellKillsExtLe500B_true : checkPellKillsExtLe500B = true := by
+  decide
+
+/-- **Extended Carry-First Lucas Exclusions (`15 ≤ i ≤ 75`, all `27` pairs with witness prime `p ≤ 500`):**
+Together with `pell_binom_not_col2_to_col6_le_14` (`65` pairs), certifies `92` pairs in
+pure-kernel Lean 4 (`0 sorry`, `0 native_decide`), reaching `23`-digit row index `N_{27}`. -/
+theorem pell_binom_not_col2_to_col6_ext_le_500 {i r : ℕ}
+    (hmem : (i, r) ∈ [ (16, 2), (16, 4), (16, 5), (17, 3), (17, 4), (17, 5), (17, 6),
+      (19, 3), (19, 6), (20, 2), (20, 3), (20, 4), (20, 6),
+      (21, 2), (21, 3), (21, 4), (21, 6), (22, 2), (22, 4), (22, 5),
+      (23, 3), (23, 4), (23, 5), (23, 6), (27, 2), (27, 4), (27, 6) ])
+    (x : ℕ) :
+    Nat.choose (pellM i + pellK i) (pellK i) ≠ Nat.choose x r := by
+  have hallA := List.all_eq_true.mp checkPellKillsExtLe500A_true
+  have hallB := List.all_eq_true.mp checkPellKillsExtLe500B_true
+  simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at hmem
+  rcases hmem with
+    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  · exact lucas_witness_excludes_column_D (hallA (16, 2, 211, 143) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallA (16, 4, 211, 143) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallA (16, 5, 211, 143) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallA (17, 3, 317, 304) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallA (17, 4, 409, 321) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallA (17, 5, 409, 321) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallA (17, 6, 317, 304) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallA (19, 3, 107, 55) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallA (19, 6, 107, 55) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallA (20, 2, 79, 27) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallA (20, 3, 79, 27) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallA (20, 4, 79, 27) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallA (20, 6, 79, 27) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallA (21, 2, 191, 144) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallB (21, 3, 191, 144) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallB (21, 4, 191, 144) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallB (21, 6, 211, 162) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallB (22, 2, 443, 50) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallB (22, 4, 443, 50) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallB (22, 5, 443, 50) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallB (23, 3, 491, 445) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallB (23, 4, 491, 445) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallB (23, 5, 491, 445) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallB (23, 6, 491, 445) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallB (27, 2, 89, 88) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallB (27, 4, 89, 88) (by decide)) x
+  · exact lucas_witness_excludes_column_D (hallB (27, 6, 89, 88) (by decide)) x
 
 /-! ## 3. Prong 3: Explicit All-`t` Archimedean Row-Drop & Polynomial Shift Sandwich -/
 

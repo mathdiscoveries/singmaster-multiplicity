@@ -134,6 +134,22 @@
       "kind": "nat_truncating_sub"
     },
     {
+      "declaration": "SingmasterMultiplicity.X_k_2_irreducible_over_polyC",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SingmasterMultiplicity.X_k_3_irreducible_over_polyC",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
       "declaration": "SingmasterMultiplicity.binomMult",
       "details": [
         "Set.ncard"
@@ -269,10 +285,28 @@
       "cast_targets": [
         "Nat.cast : ℕ → ℂ"
       ],
+      "name": "SingmasterMultiplicity.X_k_2_irreducible_over_polyC",
+      "statement": "∀ {k : ℕ}, 3 ≤ k → Irreducible (Polynomial.X ^ 2 - Polynomial.C (Polynomial.C (8 / ↑k.factorial) * SingmasterMultiplicity.fallingPoly ℂ k + 1))",
+      "statement_sha256": "c440c1d4ce896783171e118e09ae83527c3b9c2a2c45c94e9f3b440dc866b310",
+      "statement_typed": "∀ {k : ℕ}, 3 ≤ k → Irreducible (Polynomial.X ^ 2 - (Polynomial.C : Polynomial ℂ → Polynomial (Polynomial ℂ)) ((Polynomial.C : ℂ → Polynomial ℂ) (8 / (↑k.factorial : ℂ)) * SingmasterMultiplicity.fallingPoly ℂ k + 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
       "name": "SingmasterMultiplicity.X_k_3_affine_smooth",
       "statement": "∀ {k : ℕ}, 4 ≤ k → ∀ (x n : ℂ), ((x - 1) ^ 3 - (x - 1)) * ↑k.factorial = 6 * Polynomial.eval n (SingmasterMultiplicity.fallingPoly ℂ k) → (3 * (x - 1) ^ 2 - 1) * ↑k.factorial ≠ 0 ∨ -6 * Polynomial.eval n (Polynomial.derivative (SingmasterMultiplicity.fallingPoly ℂ k)) ≠ 0",
       "statement_sha256": "90a340b7fff54c3f22f6e7892e4705b413afabf7232265bef2060b98f8b49304",
       "statement_typed": "∀ {k : ℕ}, 4 ≤ k → ∀ (x n : ℂ), ((x - 1) ^ 3 - (x - 1)) * (↑k.factorial : ℂ) = 6 * Polynomial.eval n (SingmasterMultiplicity.fallingPoly ℂ k) → (3 * (x - 1) ^ 2 - 1) * (↑k.factorial : ℂ) ≠ 0 ∨ -6 * Polynomial.eval n ((Polynomial.derivative : Polynomial ℂ → Polynomial ℂ) (SingmasterMultiplicity.fallingPoly ℂ k)) ≠ 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "name": "SingmasterMultiplicity.X_k_3_irreducible_over_polyC",
+      "statement": "∀ {k : ℕ}, 4 ≤ k → Irreducible (Polynomial.X ^ 3 - Polynomial.X - Polynomial.C (Polynomial.C (6 / ↑k.factorial) * SingmasterMultiplicity.fallingPoly ℂ k))",
+      "statement_sha256": "d8c63773839dc5af5e86b5ae2017ab441088c5f2c9c55b717b693b3f3b0c7d35",
+      "statement_typed": "∀ {k : ℕ}, 4 ≤ k → Irreducible (Polynomial.X ^ 3 - Polynomial.X - (Polynomial.C : Polynomial ℂ → Polynomial (Polynomial ℂ)) ((Polynomial.C : ℂ → Polynomial ℂ) (6 / (↑k.factorial : ℂ)) * SingmasterMultiplicity.fallingPoly ℂ k))"
     },
     {
       "name": "SingmasterMultiplicity.binomMult_120",
@@ -303,11 +337,6 @@
       "name": "SingmasterMultiplicity.binomSolutions_finite",
       "statement": "∀ (t : ℕ), (SingmasterMultiplicity.binomSolutions t).Finite",
       "statement_sha256": "d38300232ab9cebf4fc2ad6befb402520e717f966afaeca4b7bdfe4d3b2ac5a1"
-    },
-    {
-      "name": "SingmasterMultiplicity.centralBinom_52_gt_10_pow_30",
-      "statement": "10 ^ 30 < Nat.choose 104 52",
-      "statement_sha256": "e1bb614da39182d18dc4167b32128e372b68f6ee51dc54d5d6ca7cb41d4f09e7"
     },
     {
       "name": "SingmasterMultiplicity.col2_eq_col4_unique_le_10_pow_100",
@@ -423,6 +452,20 @@
     },
     {
       "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "name": "SingmasterMultiplicity.no_poly_cubic_eq_fallingPoly",
+      "statement": "∀ {k : ℕ}, 4 ≤ k → ∀ (h : Polynomial ℂ), (h ^ 3 - h) * Polynomial.C ↑k.factorial ≠ 6 * SingmasterMultiplicity.fallingPoly ℂ k",
+      "statement_sha256": "256cf255f49d9b0362b338b1c387fd763e1bb5f914d51fe4f47ae59456e388f0",
+      "statement_typed": "∀ {k : ℕ}, 4 ≤ k → ∀ (h : Polynomial ℂ), (h ^ 3 - h) * (Polynomial.C : ℂ → Polynomial ℂ) (↑k.factorial : ℂ) ≠ 6 * SingmasterMultiplicity.fallingPoly ℂ k"
+    },
+    {
+      "name": "SingmasterMultiplicity.no_root_mod_prime_of_frobenius_bezout",
+      "statement": "∀ {p : ℕ} [Fact (Nat.Prime p)] {f u v : Polynomial (ZMod p)}, u * f + v * (Polynomial.X ^ p - Polynomial.X) = 1 → ∀ (x : ZMod p), Polynomial.eval x f ≠ 0",
+      "statement_sha256": "215da22caead38bc613a7c2e8297ca29fc6fdc9296cfcc4fa0f70b8b65190362"
+    },
+    {
+      "cast_targets": [
         "Nat.cast : ℕ → ℤ"
       ],
       "name": "SingmasterMultiplicity.pell24_complete",
@@ -431,9 +474,14 @@
       "statement_typed": "∀ {u s : ℕ}, 1 ≤ u → 1 ≤ s → (↑u : ℤ) ^ 2 - 3 * (↑s : ℤ) ^ 2 = -2 → ∃ (m : ℕ), SingmasterMultiplicity.pell24Pair m = (u, s)"
     },
     {
-      "name": "SingmasterMultiplicity.pell_binom_not_col2_to_col6_le_10",
-      "statement": "∀ {i r : ℕ}, 2 ≤ i → i ≤ 10 → 2 ≤ r → r ≤ 6 → ∀ (x : ℕ), (SingmasterMultiplicity.pellM i + SingmasterMultiplicity.pellK i).choose (SingmasterMultiplicity.pellK i) ≠ x.choose r",
-      "statement_sha256": "421dcd603c45c6f9773969e6ed53bb7649c4447912eb0d274410e7095862bdc8"
+      "name": "SingmasterMultiplicity.pell_binom_not_col2_to_col6_ext_le_500",
+      "statement": "∀ {i r : ℕ}, (i, r) ∈ [(16, 2), (16, 4), (16, 5), (17, 3), (17, 4), (17, 5), (17, 6), (19, 3), (19, 6), (20, 2), (20, 3), (20, 4), (20, 6), (21, 2), (21, 3), (21, 4), (21, 6), (22, 2), (22, 4), (22, 5), (23, 3), (23, 4), (23, 5), (23, 6), (27, 2), (27, 4), (27, 6)] → ∀ (x : ℕ), (SingmasterMultiplicity.pellM i + SingmasterMultiplicity.pellK i).choose (SingmasterMultiplicity.pellK i) ≠ x.choose r",
+      "statement_sha256": "368697d5683c14759bbc3f9da641ec6ae4512d6f0625b0f0563a08a83a2bb643"
+    },
+    {
+      "name": "SingmasterMultiplicity.pell_binom_not_col2_to_col6_le_14",
+      "statement": "∀ {i r : ℕ}, 2 ≤ i → i ≤ 14 → 2 ≤ r → r ≤ 6 → ∀ (x : ℕ), (SingmasterMultiplicity.pellM i + SingmasterMultiplicity.pellK i).choose (SingmasterMultiplicity.pellK i) ≠ x.choose r",
+      "statement_sha256": "3e6de214f02f7a6bd16e665efc58ef7a31f66ec2f69a1b5e19900a33c5bbf1f8"
     },
     {
       "name": "SingmasterMultiplicity.pell_isShiftSolution_1_1",
@@ -539,6 +587,15 @@
       "name": "SingmasterMultiplicity.slope_root_three_le_finrank_of_ne",
       "statement": "∀ {d e : ℕ}, 1 ≤ d → 1 ≤ e → d ≠ e → ∀ {θ : ℝ}, 0 < θ → θ ^ (d + e) = (θ + 1) ^ d → 3 ≤ Module.finrank ℚ ↥ℚ⟮θ⟯",
       "statement_sha256": "fa727e2feb2791856ed4c78cd49c87bd5913fe786d7292980c9e8c40f530656e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "name": "SingmasterMultiplicity.squarefree_eight_mul_fallingPoly_add_factorial",
+      "statement": "∀ {k : ℕ}, 3 ≤ k → Squarefree (8 * SingmasterMultiplicity.fallingPoly ℂ k + Polynomial.C ↑k.factorial)",
+      "statement_sha256": "dc1073bf95bdf9d19b766a7673219d6850baca81c18f441751f969ceffb10a8d",
+      "statement_typed": "∀ {k : ℕ}, 3 ≤ k → Squarefree (8 * SingmasterMultiplicity.fallingPoly ℂ k + (Polynomial.C : ℂ → Polynomial ℂ) (↑k.factorial : ℂ))"
     },
     {
       "name": "SingmasterMultiplicity.three_left_cols_of_binomMult_ge_seven",

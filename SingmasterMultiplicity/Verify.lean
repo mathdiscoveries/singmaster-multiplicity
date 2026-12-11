@@ -7,11 +7,13 @@ module
 
 public import SingmasterMultiplicity
 
-/-! # Complete Kernel Axiom Audit for `SingmasterMultiplicity`
+/-! # Kernel Axiom Audit for `SingmasterMultiplicity`
 
-Runs `#print axioms` on 100% of public `theorem` and `lemma` declarations across all
-modules in `SingmasterMultiplicity` (`FibonacciAndSlope`, `DiagonalRunge`, `ExclusionsAndCap`,
-`Hardening`, and `Sanity`), including all 55 compared theorems in `Challenge.lean`.
+Runs `#print axioms` on the 343 explicitly listed public `theorem` and `lemma` declarations
+across `SingmasterMultiplicity` (`FibonacciAndSlope`, `DiagonalRunge`, `ExclusionsAndCap`,
+`Hardening`, and `Sanity`), including the 60 proved library implementations corresponding to
+the specification statements in `Challenge.lean` (whose specification declarations intentionally
+hold `sorry` placeholders).
 Generated and checked by AI systems. -/
 
 -- FibonacciAndSlope.lean (65 declarations)
@@ -171,7 +173,7 @@ Generated and checked by AI systems. -/
 #print axioms SingmasterMultiplicity.diagonal_col1_empty_all_g
 #print axioms SingmasterMultiplicity.diagonal_col2_empty_all_g
 
--- ExclusionsAndCap.lean (58 declarations)
+-- ExclusionsAndCap.lean (72 declarations)
 #print axioms SingmasterMultiplicity.aeval_fallingPoly_real
 #print axioms SingmasterMultiplicity.map_fallingPoly
 #print axioms SingmasterMultiplicity.fallingPoly_monic
@@ -186,16 +188,30 @@ Generated and checked by AI systems. -/
 #print axioms SingmasterMultiplicity.fallingEvalR_abs_lt_of_mem_Ioo
 #print axioms SingmasterMultiplicity.X_k_2_affine_smooth
 #print axioms SingmasterMultiplicity.X_k_3_affine_smooth
+#print axioms SingmasterMultiplicity.eval_deriv_eight_fallingPoly_add_fac_ne_zero
+#print axioms SingmasterMultiplicity.squarefree_eight_mul_fallingPoly_add_factorial
+#print axioms SingmasterMultiplicity.no_poly_sq_eq_eight_fallingPoly_add_factorial
+#print axioms SingmasterMultiplicity.no_poly_cubic_eq_fallingPoly
+#print axioms SingmasterMultiplicity.irreducible_of_monic_deg_le_three_no_root
+#print axioms SingmasterMultiplicity.X_k_2_irreducible_over_polyC
+#print axioms SingmasterMultiplicity.X_k_3_irreducible_over_polyC
 #print axioms SingmasterMultiplicity.two_pow_le_centralBinom
 #print axioms SingmasterMultiplicity.two_pow_lt_pell_binom
+#print axioms SingmasterMultiplicity.no_root_mod_prime_of_frobenius_bezout
 #print axioms SingmasterMultiplicity.fallMod_modEq
 #print axioms SingmasterMultiplicity.foldl_mod_mul_modEq
 #print axioms SingmasterMultiplicity.choose_mul_fac_eq_prod_sub
 #print axioms SingmasterMultiplicity.fall_self_eq_fac
 #print axioms SingmasterMultiplicity.prod_range_modEq
+#print axioms SingmasterMultiplicity.lucas_witness_excludes_column_D
 #print axioms SingmasterMultiplicity.lucas_witness_excludes_column
 #print axioms SingmasterMultiplicity.checkAllPellKillsLe10_true
 #print axioms SingmasterMultiplicity.pell_binom_not_col2_to_col6_le_10
+#print axioms SingmasterMultiplicity.checkPellKills11To14_true
+#print axioms SingmasterMultiplicity.pell_binom_not_col2_to_col6_le_14
+#print axioms SingmasterMultiplicity.checkPellKillsExtLe500A_true
+#print axioms SingmasterMultiplicity.checkPellKillsExtLe500B_true
+#print axioms SingmasterMultiplicity.pell_binom_not_col2_to_col6_ext_le_500
 #print axioms SingmasterMultiplicity.int_prod_le_prod_of_nonneg
 #print axioms SingmasterMultiplicity.prong3_archimedean_shift_sandwich
 #print axioms SingmasterMultiplicity.col2_iff_sq
@@ -269,7 +285,7 @@ Generated and checked by AI systems. -/
 #print axioms SingmasterMultiplicity.choose_mul_fac_cast_real
 #print axioms SingmasterMultiplicity.prong3_superlinear_row_blowup
 
--- Sanity.lean (77 declarations)
+-- Sanity.lean (83 declarations)
 #print axioms SingmasterMultiplicity.Sanity.binomSolutions_affirmative
 #print axioms SingmasterMultiplicity.Sanity.binomSolutions_negative
 #print axioms SingmasterMultiplicity.Sanity.binomMult_affirmative
@@ -330,9 +346,15 @@ Generated and checked by AI systems. -/
 #print axioms SingmasterMultiplicity.Sanity.fallingEvalR_abs_lt_of_mem_Ioo_nonvacuous
 #print axioms SingmasterMultiplicity.Sanity.X_k_2_affine_smooth_nonvacuous
 #print axioms SingmasterMultiplicity.Sanity.X_k_3_affine_smooth_nonvacuous
+#print axioms SingmasterMultiplicity.Sanity.squarefree_eight_mul_fallingPoly_add_factorial_nonvacuous
+#print axioms SingmasterMultiplicity.Sanity.X_k_2_irreducible_over_polyC_nonvacuous
+#print axioms SingmasterMultiplicity.Sanity.no_poly_cubic_eq_fallingPoly_nonvacuous
+#print axioms SingmasterMultiplicity.Sanity.X_k_3_irreducible_over_polyC_nonvacuous
 #print axioms SingmasterMultiplicity.Sanity.two_pow_lt_pell_binom_nonvacuous
 #print axioms SingmasterMultiplicity.Sanity.no_exp_bounded_col_hit_pell_nonvacuous
-#print axioms SingmasterMultiplicity.Sanity.pell_binom_not_col2_to_col6_le_10_nonvacuous
+#print axioms SingmasterMultiplicity.Sanity.no_root_mod_prime_of_frobenius_bezout_nonvacuous
+#print axioms SingmasterMultiplicity.Sanity.pell_binom_not_col2_to_col6_le_14_nonvacuous
+#print axioms SingmasterMultiplicity.Sanity.pell_binom_not_col2_to_col6_ext_le_500_nonvacuous
 #print axioms SingmasterMultiplicity.Sanity.col2_iff_sq_nonvacuous
 #print axioms SingmasterMultiplicity.Sanity.col3_iff_falling_nonvacuous
 #print axioms SingmasterMultiplicity.Sanity.col4_iff_double_sq_nonvacuous
