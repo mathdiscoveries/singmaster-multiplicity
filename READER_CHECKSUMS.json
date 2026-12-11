@@ -20,11 +20,21 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "77c8ca5ccf6c675df507b9ad0cb3d79b25bf3b25e015f1e264ddf58eaaf48122",
+      "source_sha256": "8b53b591edddd5d9a0e439ff0433e0705cc559a59d4b32664fb2e4fa561d5a89",
       "source_lines": 55,
-      "reader_sha256": "3eeeda86605825d08ce712891c337c2fe68ee76870b11d46058b69aa2f9f3500",
+      "reader_sha256": "9548312f5771e3d979a705deeb1ffa104c709e5be8f67bc2d6c200ea0e560381",
       "reader_lines": 57,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "SingmasterMultiplicity/DiagonalRunge.lean",
+      "source_sha256": "b5961f36dd8fac7b303ba8ee9a0af5a75ab18b5b35f2e05a14af040ae9931ac4",
+      "source_lines": 2554,
+      "reader_sha256": "b5961f36dd8fac7b303ba8ee9a0af5a75ab18b5b35f2e05a14af040ae9931ac4",
+      "reader_lines": 2554,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "99b5f1da86e8e92ce24c58cc1753ef46d65dd5c3b279ccccf6a0f8af1dda2e79",
+      "dossier_code_sha256": "a4061373c5f41583458d06967aeca28af884b92f0f82a8eb07b1d73fa5a0f9fd"
     },
     {
       "path": "SingmasterMultiplicity/fidelity.json",
@@ -44,10 +54,10 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "79ddc4b69de1897947154f146a44b9d115bc743bb6eadd22d12636fcada3bc9e",
-      "source_lines": 408,
-      "reader_sha256": "b5272911fae694bd3c4509785d695d38de1dcfacba212fc2d8d98c0af8265d8d",
-      "reader_lines": 408,
+      "source_sha256": "cd85d4276d6e9bfd1f4857fb3515ec795d42534576fd4b12e41582b5f94a55fd",
+      "source_lines": 409,
+      "reader_sha256": "fca17117bdfba39168f16665ea88b330b9e86d2c002dafde62796281101755c5",
+      "reader_lines": 407,
       "summary": "standalone reader metadata export"
     },
     {

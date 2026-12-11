@@ -24,7 +24,7 @@ Lean 4 (`v4.35.0`) + Mathlib (`v4.35.0`) formalization for `singmaster-multiplic
 - `Challenge.lean` / `Solution.lean` / `comparator.json` — Palomar Comparator specification (`15` primary definitions, `60` compared theorems) and solution re-export.
 - `SingmasterMultiplicity.lean` — Root library importing `Defs`, `FibonacciAndSlope`, `DiagonalRunge`, `ExclusionsAndCap`, `Hardening`, and `Sanity`.
 - `SingmasterMultiplicity/Defs.lean` — Unified specification definitions extracted verbatim from `Challenge.lean` (`15` primary definitions).
-- `SingmasterMultiplicity/Sanity.lean` — Affirmative and negative tests for all 14 non-`Prop` public definitions plus `55` canonical non-vacuity witnesses (`83` `Sanity.*` theorems total; the `2` witnesses for the conditional `10^{30}` cap theorems verify that the ordinary numeric inputs satisfy their bounds while explicitly leaving `HighColCensus10Pow30` open).
+- `SingmasterMultiplicity/Sanity.lean` — Affirmative and negative tests for all 14 non-`Prop` public definitions plus `55` canonical hypothesis-satisfiability witnesses (`83` `Sanity.*` theorems total; the `2` witnesses for the conditional `10^{30}` cap theorems verify that the ordinary numeric inputs satisfy their bounds while explicitly leaving `HighColCensus10Pow30` open).
 - `SingmasterMultiplicity/Verify.lean` — `#print axioms` audit across the `343` public theorems and lemmas explicitly listed in `Verify.lean`.
 - `BARRIERS.md` & `https://mathdiscoveries.org/results/singmaster-multiplicity` — Irreducible barrier disclosures and companion claim ledger.
 
