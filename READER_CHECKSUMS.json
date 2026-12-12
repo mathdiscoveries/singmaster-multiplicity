@@ -34,7 +34,21 @@
       "reader_lines": 2554,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "99b5f1da86e8e92ce24c58cc1753ef46d65dd5c3b279ccccf6a0f8af1dda2e79",
-      "dossier_code_sha256": "a4061373c5f41583458d06967aeca28af884b92f0f82a8eb07b1d73fa5a0f9fd"
+      "dossier_code_sha256": "a4061373c5f41583458d06967aeca28af884b92f0f82a8eb07b1d73fa5a0f9fd",
+      "dossier_sha256s": [
+        "99b5f1da86e8e92ce24c58cc1753ef46d65dd5c3b279ccccf6a0f8af1dda2e79",
+        "877efbbb5e55519a8c39d74b85d9d5a2ebdd3ddc1134b321f1460ca976bd31f5"
+      ]
+    },
+    {
+      "path": "SingmasterMultiplicity/FibonacciAndSlope.lean",
+      "source_sha256": "95aa43875120e171bc60c2ba51a6c3f71ca1b544de1383747c717b1930c7b77c",
+      "source_lines": 1325,
+      "reader_sha256": "95aa43875120e171bc60c2ba51a6c3f71ca1b544de1383747c717b1930c7b77c",
+      "reader_lines": 1325,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ce4a1cd3d64382dd708d46a62c989aac6551cbf987c99633fedc84fbbf5e7767",
+      "dossier_code_sha256": "5e2fa8e1dc1d506c6da8c45873a15f29bb6f8cebc2fd4a2bba53aa25e05ec73f"
     },
     {
       "path": "SingmasterMultiplicity/fidelity.json",
@@ -56,7 +70,7 @@
       "path": "formalization.yaml",
       "source_sha256": "cd85d4276d6e9bfd1f4857fb3515ec795d42534576fd4b12e41582b5f94a55fd",
       "source_lines": 409,
-      "reader_sha256": "fca17117bdfba39168f16665ea88b330b9e86d2c002dafde62796281101755c5",
+      "reader_sha256": "880af07024dd534046d70fbc238807f49b6652fb314db8488aefa6258c87ca26",
       "reader_lines": 407,
       "summary": "standalone reader metadata export"
     },
