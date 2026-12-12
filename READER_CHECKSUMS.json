@@ -11,18 +11,10 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "CITATION.cff",
-      "source_sha256": "367c187dde4dad56bcb18d75decb9afce9b5f5106dcb2d7c0252a99fd0a8decc",
-      "source_lines": 11,
-      "reader_sha256": "367c187dde4dad56bcb18d75decb9afce9b5f5106dcb2d7c0252a99fd0a8decc",
-      "reader_lines": 11,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "README.md",
-      "source_sha256": "8b53b591edddd5d9a0e439ff0433e0705cc559a59d4b32664fb2e4fa561d5a89",
+      "source_sha256": "7f8a11d91b591ae102ef5ac68075bb6a8f4a8ae200504c3c7c45adab5c394575",
       "source_lines": 55,
-      "reader_sha256": "9548312f5771e3d979a705deeb1ffa104c709e5be8f67bc2d6c200ea0e560381",
+      "reader_sha256": "562f6bb62c37267a0f65dfb660192c3af5938d2283ebeafebcb48c30d05155b5",
       "reader_lines": 57,
       "summary": "reader checksum note added"
     },
