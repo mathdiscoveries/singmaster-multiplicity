@@ -37,7 +37,7 @@ Formalizes affine smoothness of `X_{k,2}` and `X_{k,3}`, carry-first Lucas exclu
 2. **Prong 1B — Doubly-Exponential Growth & Carry-First Lucas Column Exclusions (`2 ≤ i ≤ 10`):**
    - `2 ^ pellK j < Nat.choose (pellM j + pellK j) (pellK j)` for all `j ≥ 1`;
    - Verified Lucas-congruence witness checker (`lucas_witness_excludes_column`), discharging all
-     45 pairs `2 ≤ i ≤ 10`, `r ∈ {2, 3, 4, 5, 6}` unconditionally in the kernel (`m_{10}` exceeds
+     45 pairs `2 ≤ i ≤ 10`, `r ∈ {2, 3, 4, 5, 6}` unconditionally in the kernel (`C(n_{10}, k_{10}) = C(507,544,127, 193,864,605)` exceeds
      `1.3 × 10^8` decimal digits; zero `native_decide`).
 3. **Prong 3 — Explicit All-`t` Archimedean Row-Drop & Polynomial Shift Sandwich (`Theorem 3.3(1)`):**
    - For any two left-half representations `2 ≤ k₁ < k₂ ≤ n₂ / 2` of `t`, `n₂ < n₁` and both

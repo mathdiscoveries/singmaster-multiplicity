@@ -218,7 +218,7 @@ sources:
     location: "GitHub repositories bigjokker/singmaster-n6 and bigjokker/singmaster-intersect (2026-09-01)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Earlier member-specific modular kill computations proving N(m_i) = 6 individually for Fibonacci-Pell members i = 2..9 and columns k <= 20 at i = 10, overlapping the historical 45-pair library declaration pell_binom_not_col2_to_col6_le_10 (retained in Verify.lean and superseded in comparator.json by pell_binom_not_col2_to_col6_le_14 and pell_binom_not_col2_to_col6_ext_le_500); distinguished from this package's general arbitrary-digit pure-kernel Lucas verifier (lucas_witness_excludes_column_D), Frobenius/Bezout soundness, 92 kernel-certified pairs through i = 27, and the companion paper's separate extended carry-first table through i = 75."
+    note: "Earlier member-specific modular kill computations proving N(C(n_i, k_i)) = 6 individually for Fibonacci-Pell binomial values (n_i = m_i + k_i = F_{2i+2} F_{2i+3}, k_i = F_{2i} F_{2i+3}) at i = 2..9 and columns k <= 20 at i = 10, overlapping the historical 45-pair library declaration pell_binom_not_col2_to_col6_le_10 (retained in Verify.lean and superseded in comparator.json by pell_binom_not_col2_to_col6_le_14 and pell_binom_not_col2_to_col6_ext_le_500); distinguished from this package's general arbitrary-digit pure-kernel Lucas verifier (lucas_witness_excludes_column_D), Frobenius/Bezout soundness, 92 kernel-certified pairs through i = 27, and the companion paper's separate extended carry-first table through i = 75."
   - title: "Binomial collisions and near collisions"
     authors:
       - "A. Blokhuis"

@@ -11,12 +11,12 @@ public import SingmasterMultiplicity.Hardening
 import Mathlib.Tactic
 
 /-!
-# Sanity, Definition-Mutation, & Non-Vacuity Tests (`Sanity`) for `Challenge`
+# Sanity, Definition-Mutation, & Hypothesis-Satisfiability Tests (`Sanity`) for `Challenge`
 
 Concrete pure-kernel affirmative and negative tests exercising every non-`Prop` public definition
 in `Challenge.lean` (all 14 definitions: `binomSolutions`, `binomMult`, `IsShiftSolution`,
 `shiftPolyZ`, `shiftPolyC`, `pellM`, `pellK`, `W`, `numLg`, `wLo`, `wHi`, `fallingPoly`,
-`fallingEvalR`, `pell24Pair`), plus canonical kernel-bound non-vacuity witnesses (`∃ ..., True`)
+`fallingEvalR`, `pell24Pair`), plus canonical kernel-bound hypothesis-satisfiability witnesses (`∃ ..., True`)
 for every binder-bearing compared theorem in `Challenge.lean` (omitting the cited external
 compute-scale predicate `HighColCensus10Pow30` for the two `10 ^ 30` theorems).
 
@@ -141,7 +141,7 @@ theorem pell24Pair_affirmative : pell24Pair 3 = (71, 41) := by
 theorem pell24Pair_negative : pell24Pair 3 ≠ (1, 1) := by
   decide
 
-/-! ## 2. Non-Vacuity Witnesses for All 55 Binder-Bearing Compared Theorems -/
+/-! ## 2. Hypothesis-Satisfiability Witnesses for All 55 Binder-Bearing Compared Theorems -/
 
 theorem binomSolutions_finite_nonvacuous :
     ∃ (t : ℕ), True :=
@@ -396,13 +396,13 @@ theorem unique_mult_ge_seven_le_million_nonvacuous :
     ∃ (t : ℕ), ∃ (_ : 2 ≤ t), ∃ (_ : t ≤ 10 ^ 6), True :=
   ⟨3003, by decide, by decide, trivial⟩
 
-/-- Non-vacuity witness for `binomMult_le_six_to_10_pow_30` (omitting cited external
+/-- Hypothesis-satisfiability witness for `binomMult_le_six_to_10_pow_30` (omitting cited external
 compute-scale hypothesis `HighColCensus10Pow30`). -/
 theorem binomMult_le_six_to_10_pow_30_nonvacuous :
     ∃ (t : ℕ), ∃ (_ : 2 ≤ t), ∃ (_ : t ≠ 3003), ∃ (_ : t ≤ 10 ^ 30), True :=
   ⟨120, by decide, by decide, by norm_num, trivial⟩
 
-/-- Non-vacuity witness for `unique_mult_ge_seven_to_10_pow_30` (omitting cited external
+/-- Hypothesis-satisfiability witness for `unique_mult_ge_seven_to_10_pow_30` (omitting cited external
 compute-scale hypothesis `HighColCensus10Pow30`). -/
 theorem unique_mult_ge_seven_to_10_pow_30_nonvacuous :
     ∃ (t : ℕ), ∃ (_ : 2 ≤ t), ∃ (_ : t ≤ 10 ^ 30), True :=

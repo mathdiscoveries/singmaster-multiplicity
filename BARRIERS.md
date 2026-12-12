@@ -22,7 +22,7 @@ Four genuine irreducible barriers remain outside the pure Lean 4 kernel and are 
 
 ## B3. Remaining Large-Prime (`p > 500`) Carry-First Lucas Witness Certificates for `15 ≤ i ≤ 75` (`external_compute_scale`)
 
-- **Source claim:** Full `370`-witness carry-first Lucas exclusion of `m_i = C(x, r)` across `2 ≤ i ≤ 75` and `2 ≤ r ≤ 6`, reaching `64`-digit row index `n_{75}` and `~3.18 × 10^{62}` decimal digits for `C(n_{75}, k_{75})`, with witness primes up to `p = 344,251`.
+- **Source claim:** Full `370`-witness carry-first Lucas exclusion of `C(n_i, k_i) = C(x, r)` (where `n_i = m_i + k_i = F_{2i+2} F_{2i+3}` and `k_i = F_{2i} F_{2i+3}`) across `2 ≤ i ≤ 75` and `2 ≤ r ≤ 6`, reaching `64`-digit row index `n_{75}` and `~3.18 × 10^{62}` decimal digits for `C(n_{75}, k_{75})`, with witness primes up to `p = 344,251`.
 - **What IS proved in Lean:**
   1. Complete arbitrary-digit (`d`-digit) pure-kernel Lucas congruence verifier soundness (`verifyLucasColKillD`, `lucas_witness_excludes_column_D`, eliminating the former `9`-digit restriction) and general finite-field Frobenius/Bézout root-exclusion soundness over `𝔽_p[X]` (`no_root_mod_prime_of_frobenius_bezout`: `u * f + v * (X^p - X) = 1 → ∀ x : ZMod p, eval x f ≠ 0`).
   2. Unconditional pure-kernel `decide` certification (`0 native_decide`) of **all `92` pairs with `p ≤ 500`** across the `370`-pair grid (`min p = 11`, `median p = 107`, `max p = 491`, `∑ p = 15,256`, up to `12` base-`p` digits and `23`-digit `N_{27}`):

@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "SingmasterMultiplicity",
   "spec_module": "Challenge",
-  "sources_sha256": "338aa481997b59d6f3e3a5b3a3246d8db17ee9031c96eb5b74ae512a5ace2855",
+  "sources_sha256": "bd3c4d9889513a018c4c96d22fb8351be461cee9c20b195d11dd70a4c9070d63",
   "scope": "60 compared Challenge.lean theorems. Of these, 58 are unconditional and two (C57 and C58) assume HighColCensus10Pow30. Verify.lean explicitly lists 343 #print axioms checks. Challenge.lean contains 60 specification placeholders. Solution.lean and the library contain zero sorry and zero native_decide. The comparator permits propext, Classical.choice, and Quot.sound. Sanity.lean has 83 theorems: 55 non-vacuity witnesses, 14 affirmative checks, and 14 negative checks. The witnesses for C57 and C58 instantiate the internal numeric premises. B1–B4 are outside the Lean count. B2 covers projective normalization and Riemann–Hurwitz for the genera after the affine and irreducibility results. B3 covers the remaining 278 large-prime Lucas certificates after 65 contiguous and 27 extension pairs. B4 is the external high-column census for the conditional cap. The general Singmaster conjecture remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof. This is pre-seal statement fidelity. Step B provides the current kernel receipt.",
   "external_hypotheses": [
     {
@@ -831,5 +831,6 @@
       "declaration": "SingmasterMultiplicity.shift_1_1_iff_pell",
       "justification": "The Pell base 2m − k − 2 and the difference of the two weighted square terms are in ℤ, with m and k coerced before subtraction. In IsShiftSolution 1 1 m k, the conjunct 2 ≤ m ensures the natural row index m + k − 1 is exact on the stated domain."
     }
-  ]
+  ],
+  "shipped_source_files": 8
 }

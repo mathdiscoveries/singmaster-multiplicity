@@ -33,6 +33,16 @@
       ]
     },
     {
+      "path": "SingmasterMultiplicity/ExclusionsAndCap.lean",
+      "source_sha256": "4f2df42b905de2d0993686a1c2f40c7356da2d1c4a03ffcc7421db249781bd65",
+      "source_lines": 2184,
+      "reader_sha256": "4f2df42b905de2d0993686a1c2f40c7356da2d1c4a03ffcc7421db249781bd65",
+      "reader_lines": 2184,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "0302e0cde1e603d0dc04b08ee631e6e6dcbe8c91229b63369493f064e6ef4a40",
+      "dossier_code_sha256": "962d261ff0bf50f148dfb2b3b7f6e4083276f7efe91d729f154556fcf0f07269"
+    },
+    {
       "path": "SingmasterMultiplicity/FibonacciAndSlope.lean",
       "source_sha256": "95aa43875120e171bc60c2ba51a6c3f71ca1b544de1383747c717b1930c7b77c",
       "source_lines": 1325,
@@ -43,26 +53,36 @@
       "dossier_code_sha256": "5e2fa8e1dc1d506c6da8c45873a15f29bb6f8cebc2fd4a2bba53aa25e05ec73f"
     },
     {
+      "path": "SingmasterMultiplicity/Sanity.lean",
+      "source_sha256": "a7d77587af1e86480f72b12ec5051b1475fb7ce1ab14bc15e9c53b3b07b6bb5e",
+      "source_lines": 421,
+      "reader_sha256": "a7d77587af1e86480f72b12ec5051b1475fb7ce1ab14bc15e9c53b3b07b6bb5e",
+      "reader_lines": 421,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "28ef26366d701564fe4a146308c91a214f41fdc023006407b03ad13d4c80e855",
+      "dossier_code_sha256": "578e37f424e2b4079567e5026919ad555de65a4641ddd1bd31de0dd62b63b5f8"
+    },
+    {
       "path": "SingmasterMultiplicity/fidelity.json",
       "source_sha256": "893820344a55452e8756d78f0776e5588fbf9ce6fdc89943ddcb09e951207e63",
       "source_lines": 923,
-      "reader_sha256": "163281a4f9064e203ebad98ade3dd20d510c28cdff43d9fe6e7af33933d2fc71",
-      "reader_lines": 835,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "b319255e28d58479fc286422b38946a86d2be71baaabb728b6bd38a9bbb1750d",
+      "reader_lines": 836,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "SingmasterMultiplicity/receipt.json",
-      "source_sha256": "ce886c3b371a8f5bfb2a294b02409473f431e544fea67b278d9afdd94bbdfcc6",
-      "source_lines": 4733,
-      "reader_sha256": "cc3acb3ada42ca846ae6f8b24199dcff2219866f6e139d04fb8858e90da1500c",
-      "reader_lines": 4189,
+      "source_sha256": "7240b6ba23bda8f7064afd27fb2ba5a9893ad1fc8ed3313ef5363ff05a345b0f",
+      "source_lines": 4747,
+      "reader_sha256": "30c6c8e7c3da6f58a4c3f93933c7f854084c56b4072b8116088a87befac25397",
+      "reader_lines": 4190,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "cd85d4276d6e9bfd1f4857fb3515ec795d42534576fd4b12e41582b5f94a55fd",
+      "source_sha256": "e04d70a2e2fd1355e335abba656d496852fa0f87e1d4f0d0f5c8794a5950718f",
       "source_lines": 409,
-      "reader_sha256": "d507a78e44e2df482bbade1382aaf7df6ca71dd97a1038f6be6291e3614303e5",
+      "reader_sha256": "5b51c3fa5f8e7c638d365827dc8318afd2bac7f5837013b9f3b9c5ec9b5d9416",
       "reader_lines": 407,
       "summary": "standalone reader metadata export"
     },
