@@ -32,12 +32,12 @@ sources:
   - title: "Fixed-Shift Uniqueness, Diagonal Runge Barriers, Curve Smoothness, and Multiplicity Bounds for Singmaster's Conjecture"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/singmaster-multiplicity"
+    id: "https://doi.org/10.5281/zenodo.25110627"
     type: paper
-    location: "https://mathdiscoveries.org/results/singmaster-multiplicity"
+    location: "https://doi.org/10.5281/zenodo.25110627"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion write-up and claim ledger formalized by this Lean 4 + Mathlib package. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion write-up and claim ledger formalized by this Lean 4 + Mathlib package. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/singmaster-multiplicity."
   - title: "The quadratic field Q(sqrt(5)) and a certain Diophantine equation"
     authors:
       - "D. A. Lind"
