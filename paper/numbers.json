@@ -1,0 +1,1352 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "lean_receipt_pass",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_axioms_sha_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_decls_count",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_exact_eq_compared",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_uncond_plus_cond",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_barriers_four",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "runge_poly_terms",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "runge_poly_mins",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "diag_zero_survivors",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "diag_pairs_total_check",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "degree_jump_small",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lucas_counts",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lucas_prime_bounds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lucas_scale_sums",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lucas_digits_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n14_tovey",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n75_tovey",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "m75_k75_digits",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell24_unique_210",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell24_step_max",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell24_step3_vals",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_ge5_pairs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_ge5_million",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_small_pairs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_max_col_30",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_unique_3003",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_small_a003015",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "central_binom_52_gt_10_30",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "central_binom_51_le_10_30",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pell2_m2_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rolle_k3_square_gap",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "census_ge5_collisions": {
+      "auxiliary": false,
+      "key": "census_ge5_collisions",
+      "note": "Distinct left-half collision values <= 10^30 involving k>=5",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "census_ge5_pairs": {
+      "auxiliary": false,
+      "key": "census_ge5_pairs",
+      "note": "Exhaustive k>=5 left-half pairs <= 10^30",
+      "ratio": null,
+      "raw": "3014786",
+      "tex": "3{,}014{,}786",
+      "word": null
+    },
+    "census_max_col": {
+      "auxiliary": false,
+      "key": "census_max_col",
+      "note": "Maximum left-half column k <= 51 for t <= 10^30",
+      "ratio": null,
+      "raw": "51",
+      "tex": "51",
+      "word": "fifty-one"
+    },
+    "census_million_pairs": {
+      "auxiliary": false,
+      "key": "census_million_pairs",
+      "note": "In-kernel k>=5 left-half pairs <= 10^6",
+      "ratio": null,
+      "raw": "88",
+      "tex": "88",
+      "word": "eighty-eight"
+    },
+    "census_rowcap_k5": {
+      "auxiliary": false,
+      "key": "census_rowcap_k5",
+      "note": "Maximum row n in column k=5 for C(n,5) <= 10^30",
+      "ratio": null,
+      "raw": "2605173",
+      "tex": "2{,}605{,}173",
+      "word": null
+    },
+    "census_small_pairs": {
+      "auxiliary": false,
+      "key": "census_small_pairs",
+      "note": "Exhaustive k>=3 left-half pairs <= 10^16",
+      "ratio": null,
+      "raw": "421168",
+      "tex": "421{,}168",
+      "word": "four hundred twenty-one thousand one hundred sixty-eight"
+    },
+    "diag_deghi_g10": {
+      "auxiliary": false,
+      "key": "diag_deghi_g10",
+      "note": "deg N_{w_hi} for g=10",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "diag_deghi_g2": {
+      "auxiliary": false,
+      "key": "diag_deghi_g2",
+      "note": "deg N_{w_hi} for g=2",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "diag_deghi_g3": {
+      "auxiliary": false,
+      "key": "diag_deghi_g3",
+      "note": "deg N_{w_hi} for g=3",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "diag_deghi_g4": {
+      "auxiliary": false,
+      "key": "diag_deghi_g4",
+      "note": "deg N_{w_hi} for g=4",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "diag_deghi_g5": {
+      "auxiliary": false,
+      "key": "diag_deghi_g5",
+      "note": "deg N_{w_hi} for g=5",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "diag_deghi_g6": {
+      "auxiliary": false,
+      "key": "diag_deghi_g6",
+      "note": "deg N_{w_hi} for g=6",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "diag_deghi_g7": {
+      "auxiliary": false,
+      "key": "diag_deghi_g7",
+      "note": "deg N_{w_hi} for g=7",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "diag_deghi_g8": {
+      "auxiliary": false,
+      "key": "diag_deghi_g8",
+      "note": "deg N_{w_hi} for g=8",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "diag_deghi_g9": {
+      "auxiliary": false,
+      "key": "diag_deghi_g9",
+      "note": "deg N_{w_hi} for g=9",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "diag_deglo_g10": {
+      "auxiliary": false,
+      "key": "diag_deglo_g10",
+      "note": "deg N_{w_lo} for g=10",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "diag_deglo_g2": {
+      "auxiliary": false,
+      "key": "diag_deglo_g2",
+      "note": "deg N_{w_lo} for g=2",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "diag_deglo_g3": {
+      "auxiliary": false,
+      "key": "diag_deglo_g3",
+      "note": "deg N_{w_lo} for g=3",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "diag_deglo_g4": {
+      "auxiliary": false,
+      "key": "diag_deglo_g4",
+      "note": "deg N_{w_lo} for g=4",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "diag_deglo_g5": {
+      "auxiliary": false,
+      "key": "diag_deglo_g5",
+      "note": "deg N_{w_lo} for g=5",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "diag_deglo_g6": {
+      "auxiliary": false,
+      "key": "diag_deglo_g6",
+      "note": "deg N_{w_lo} for g=6",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "diag_deglo_g7": {
+      "auxiliary": false,
+      "key": "diag_deglo_g7",
+      "note": "deg N_{w_lo} for g=7",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "diag_deglo_g8": {
+      "auxiliary": false,
+      "key": "diag_deglo_g8",
+      "note": "deg N_{w_lo} for g=8",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "diag_deglo_g9": {
+      "auxiliary": false,
+      "key": "diag_deglo_g9",
+      "note": "deg N_{w_lo} for g=9",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "diag_k0_g10": {
+      "auxiliary": false,
+      "key": "diag_k0_g10",
+      "note": "Exact Taylor cutoff K_0(10)",
+      "ratio": null,
+      "raw": "41",
+      "tex": "41",
+      "word": "forty-one"
+    },
+    "diag_k0_g2": {
+      "auxiliary": false,
+      "key": "diag_k0_g2",
+      "note": "Exact Taylor cutoff K_0(2)",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "diag_k0_g3": {
+      "auxiliary": false,
+      "key": "diag_k0_g3",
+      "note": "Exact Taylor cutoff K_0(3)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "diag_k0_g4": {
+      "auxiliary": false,
+      "key": "diag_k0_g4",
+      "note": "Exact Taylor cutoff K_0(4)",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "diag_k0_g5": {
+      "auxiliary": false,
+      "key": "diag_k0_g5",
+      "note": "Exact Taylor cutoff K_0(5)",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "diag_k0_g6": {
+      "auxiliary": false,
+      "key": "diag_k0_g6",
+      "note": "Exact Taylor cutoff K_0(6)",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "diag_k0_g7": {
+      "auxiliary": false,
+      "key": "diag_k0_g7",
+      "note": "Exact Taylor cutoff K_0(7)",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "diag_k0_g8": {
+      "auxiliary": false,
+      "key": "diag_k0_g8",
+      "note": "Exact Taylor cutoff K_0(8)",
+      "ratio": null,
+      "raw": "26",
+      "tex": "26",
+      "word": "twenty-six"
+    },
+    "diag_k0_g9": {
+      "auxiliary": false,
+      "key": "diag_k0_g9",
+      "note": "Exact Taylor cutoff K_0(9)",
+      "ratio": null,
+      "raw": "23",
+      "tex": "23",
+      "word": "twenty-three"
+    },
+    "diag_lim_g10": {
+      "auxiliary": false,
+      "key": "diag_lim_g10",
+      "note": "Exact limit L_10",
+      "ratio": null,
+      "raw": "-753/4",
+      "tex": "-753/4",
+      "word": null
+    },
+    "diag_lim_g2": {
+      "auxiliary": false,
+      "key": "diag_lim_g2",
+      "note": "Exact limit L_2",
+      "ratio": null,
+      "raw": "-17/4",
+      "tex": "-17/4",
+      "word": null
+    },
+    "diag_lim_g3": {
+      "auxiliary": false,
+      "key": "diag_lim_g3",
+      "note": "Exact limit L_3",
+      "ratio": null,
+      "raw": "-38/3",
+      "tex": "-38/3",
+      "word": null
+    },
+    "diag_lim_g4": {
+      "auxiliary": false,
+      "key": "diag_lim_g4",
+      "note": "Exact limit L_4",
+      "ratio": null,
+      "raw": "-101/4",
+      "tex": "-101/4",
+      "word": null
+    },
+    "diag_lim_g5": {
+      "auxiliary": false,
+      "key": "diag_lim_g5",
+      "note": "Exact limit L_5",
+      "ratio": null,
+      "raw": "-42",
+      "tex": "-42",
+      "word": null
+    },
+    "diag_lim_g6": {
+      "auxiliary": false,
+      "key": "diag_lim_g6",
+      "note": "Exact limit L_6",
+      "ratio": null,
+      "raw": "-755/12",
+      "tex": "-755/12",
+      "word": null
+    },
+    "diag_lim_g7": {
+      "auxiliary": false,
+      "key": "diag_lim_g7",
+      "note": "Exact limit L_7",
+      "ratio": null,
+      "raw": "-88",
+      "tex": "-88",
+      "word": null
+    },
+    "diag_lim_g8": {
+      "auxiliary": false,
+      "key": "diag_lim_g8",
+      "note": "Exact limit L_8",
+      "ratio": null,
+      "raw": "-469/4",
+      "tex": "-469/4",
+      "word": null
+    },
+    "diag_lim_g9": {
+      "auxiliary": false,
+      "key": "diag_lim_g9",
+      "note": "Exact limit L_9",
+      "ratio": null,
+      "raw": "-452/3",
+      "tex": "-452/3",
+      "word": null
+    },
+    "diag_max_g": {
+      "auxiliary": false,
+      "key": "diag_max_g",
+      "note": "Maximum diagonal shift certified empty",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "diag_pairs_g10": {
+      "auxiliary": false,
+      "key": "diag_pairs_g10",
+      "note": "Small-k pairs checked for g=10",
+      "ratio": null,
+      "raw": "1333",
+      "tex": "1333",
+      "word": "one thousand three hundred thirty-three"
+    },
+    "diag_pairs_g2": {
+      "auxiliary": false,
+      "key": "diag_pairs_g2",
+      "note": "Small-k pairs checked for g=2",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "diag_pairs_g3": {
+      "auxiliary": false,
+      "key": "diag_pairs_g3",
+      "note": "Small-k pairs checked for g=3",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "diag_pairs_g4": {
+      "auxiliary": false,
+      "key": "diag_pairs_g4",
+      "note": "Small-k pairs checked for g=4",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "diag_pairs_g5": {
+      "auxiliary": false,
+      "key": "diag_pairs_g5",
+      "note": "Small-k pairs checked for g=5",
+      "ratio": null,
+      "raw": "292",
+      "tex": "292",
+      "word": "two hundred ninety-two"
+    },
+    "diag_pairs_g6": {
+      "auxiliary": false,
+      "key": "diag_pairs_g6",
+      "note": "Small-k pairs checked for g=6",
+      "ratio": null,
+      "raw": "52",
+      "tex": "52",
+      "word": "fifty-two"
+    },
+    "diag_pairs_g7": {
+      "auxiliary": false,
+      "key": "diag_pairs_g7",
+      "note": "Small-k pairs checked for g=7",
+      "ratio": null,
+      "raw": "1157",
+      "tex": "1157",
+      "word": "one thousand one hundred fifty-seven"
+    },
+    "diag_pairs_g8": {
+      "auxiliary": false,
+      "key": "diag_pairs_g8",
+      "note": "Small-k pairs checked for g=8",
+      "ratio": null,
+      "raw": "537",
+      "tex": "537",
+      "word": "five hundred thirty-seven"
+    },
+    "diag_pairs_g9": {
+      "auxiliary": false,
+      "key": "diag_pairs_g9",
+      "note": "Small-k pairs checked for g=9",
+      "ratio": null,
+      "raw": "420",
+      "tex": "420",
+      "word": "four hundred twenty"
+    },
+    "diag_pairs_total": {
+      "auxiliary": false,
+      "key": "diag_pairs_total",
+      "note": "Total small-k diagonal pairs checked",
+      "ratio": null,
+      "raw": "3831",
+      "tex": "3831",
+      "word": "three thousand eight hundred thirty-one"
+    },
+    "diag_surv_g10": {
+      "auxiliary": false,
+      "key": "diag_surv_g10",
+      "note": "Diagonal solutions found for g=10",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "diag_surv_g2": {
+      "auxiliary": false,
+      "key": "diag_surv_g2",
+      "note": "Diagonal solutions found for g=2",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "diag_surv_g3": {
+      "auxiliary": false,
+      "key": "diag_surv_g3",
+      "note": "Diagonal solutions found for g=3",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "diag_surv_g4": {
+      "auxiliary": false,
+      "key": "diag_surv_g4",
+      "note": "Diagonal solutions found for g=4",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "diag_surv_g5": {
+      "auxiliary": false,
+      "key": "diag_surv_g5",
+      "note": "Diagonal solutions found for g=5",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "diag_surv_g6": {
+      "auxiliary": false,
+      "key": "diag_surv_g6",
+      "note": "Diagonal solutions found for g=6",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "diag_surv_g7": {
+      "auxiliary": false,
+      "key": "diag_surv_g7",
+      "note": "Diagonal solutions found for g=7",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "diag_surv_g8": {
+      "auxiliary": false,
+      "key": "diag_surv_g8",
+      "note": "Diagonal solutions found for g=8",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "diag_surv_g9": {
+      "auxiliary": false,
+      "key": "diag_surv_g9",
+      "note": "Diagonal solutions found for g=9",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "diag_survivors": {
+      "auxiliary": false,
+      "key": "diag_survivors",
+      "note": "Total diagonal solutions in 2 <= g <= 10",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "diag_whi_g10": {
+      "auxiliary": false,
+      "key": "diag_whi_g10",
+      "note": "Ceiling w_hi for g=10",
+      "ratio": null,
+      "raw": "-188",
+      "tex": "-188",
+      "word": "minus one hundred eighty-eight"
+    },
+    "diag_whi_g2": {
+      "auxiliary": false,
+      "key": "diag_whi_g2",
+      "note": "Ceiling w_hi for g=2",
+      "ratio": null,
+      "raw": "-4",
+      "tex": "-4",
+      "word": "minus four"
+    },
+    "diag_whi_g3": {
+      "auxiliary": false,
+      "key": "diag_whi_g3",
+      "note": "Ceiling w_hi for g=3",
+      "ratio": null,
+      "raw": "-12",
+      "tex": "-12",
+      "word": "minus twelve"
+    },
+    "diag_whi_g4": {
+      "auxiliary": false,
+      "key": "diag_whi_g4",
+      "note": "Ceiling w_hi for g=4",
+      "ratio": null,
+      "raw": "-25",
+      "tex": "-25",
+      "word": "minus twenty-five"
+    },
+    "diag_whi_g5": {
+      "auxiliary": false,
+      "key": "diag_whi_g5",
+      "note": "Ceiling w_hi for g=5",
+      "ratio": null,
+      "raw": "-41",
+      "tex": "-41",
+      "word": "minus forty-one"
+    },
+    "diag_whi_g6": {
+      "auxiliary": false,
+      "key": "diag_whi_g6",
+      "note": "Ceiling w_hi for g=6",
+      "ratio": null,
+      "raw": "-62",
+      "tex": "-62",
+      "word": "minus sixty-two"
+    },
+    "diag_whi_g7": {
+      "auxiliary": false,
+      "key": "diag_whi_g7",
+      "note": "Ceiling w_hi for g=7",
+      "ratio": null,
+      "raw": "-87",
+      "tex": "-87",
+      "word": "minus eighty-seven"
+    },
+    "diag_whi_g8": {
+      "auxiliary": false,
+      "key": "diag_whi_g8",
+      "note": "Ceiling w_hi for g=8",
+      "ratio": null,
+      "raw": "-117",
+      "tex": "-117",
+      "word": "minus one hundred seventeen"
+    },
+    "diag_whi_g9": {
+      "auxiliary": false,
+      "key": "diag_whi_g9",
+      "note": "Ceiling w_hi for g=9",
+      "ratio": null,
+      "raw": "-150",
+      "tex": "-150",
+      "word": "minus one hundred fifty"
+    },
+    "diag_wlo_g10": {
+      "auxiliary": false,
+      "key": "diag_wlo_g10",
+      "note": "Floor w_lo for g=10",
+      "ratio": null,
+      "raw": "-189",
+      "tex": "-189",
+      "word": "minus one hundred eighty-nine"
+    },
+    "diag_wlo_g2": {
+      "auxiliary": false,
+      "key": "diag_wlo_g2",
+      "note": "Floor w_lo for g=2",
+      "ratio": null,
+      "raw": "-5",
+      "tex": "-5",
+      "word": "minus five"
+    },
+    "diag_wlo_g3": {
+      "auxiliary": false,
+      "key": "diag_wlo_g3",
+      "note": "Floor w_lo for g=3",
+      "ratio": null,
+      "raw": "-13",
+      "tex": "-13",
+      "word": "minus thirteen"
+    },
+    "diag_wlo_g4": {
+      "auxiliary": false,
+      "key": "diag_wlo_g4",
+      "note": "Floor w_lo for g=4",
+      "ratio": null,
+      "raw": "-26",
+      "tex": "-26",
+      "word": "minus twenty-six"
+    },
+    "diag_wlo_g5": {
+      "auxiliary": false,
+      "key": "diag_wlo_g5",
+      "note": "Floor w_lo for g=5",
+      "ratio": null,
+      "raw": "-42",
+      "tex": "-42",
+      "word": "minus forty-two"
+    },
+    "diag_wlo_g6": {
+      "auxiliary": false,
+      "key": "diag_wlo_g6",
+      "note": "Floor w_lo for g=6",
+      "ratio": null,
+      "raw": "-63",
+      "tex": "-63",
+      "word": "minus sixty-three"
+    },
+    "diag_wlo_g7": {
+      "auxiliary": false,
+      "key": "diag_wlo_g7",
+      "note": "Floor w_lo for g=7",
+      "ratio": null,
+      "raw": "-88",
+      "tex": "-88",
+      "word": "minus eighty-eight"
+    },
+    "diag_wlo_g8": {
+      "auxiliary": false,
+      "key": "diag_wlo_g8",
+      "note": "Floor w_lo for g=8",
+      "ratio": null,
+      "raw": "-118",
+      "tex": "-118",
+      "word": "minus one hundred eighteen"
+    },
+    "diag_wlo_g9": {
+      "auxiliary": false,
+      "key": "diag_wlo_g9",
+      "note": "Floor w_lo for g=9",
+      "ratio": null,
+      "raw": "-151",
+      "tex": "-151",
+      "word": "minus one hundred fifty-one"
+    },
+    "dj_k1": {
+      "auxiliary": false,
+      "key": "dj_k1",
+      "note": "Degree-jump g cutoff at k=1",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "dj_k2": {
+      "auxiliary": false,
+      "key": "dj_k2",
+      "note": "Degree-jump g cutoff at k=2",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "dj_k3": {
+      "auxiliary": false,
+      "key": "dj_k3",
+      "note": "Degree-jump g cutoff at k=3",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "k14_val": {
+      "auxiliary": false,
+      "key": "k14_val",
+      "note": "Column index K_14 = F_28 * F_31",
+      "ratio": null,
+      "raw": "427859097159",
+      "tex": "427{,}859{,}097{,}159",
+      "word": null
+    },
+    "lean_barriers": {
+      "auxiliary": false,
+      "key": "lean_barriers",
+      "note": "Documented outside-Lean barriers B1-B4",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "lean_compared": {
+      "auxiliary": false,
+      "key": "lean_compared",
+      "note": "Palomar compared theorems",
+      "ratio": null,
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
+    },
+    "lean_cond": {
+      "auxiliary": false,
+      "key": "lean_cond",
+      "note": "Compared theorems parameterized on HighColCensus10Pow30",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "lean_decls": {
+      "auxiliary": false,
+      "key": "lean_decls",
+      "note": "Audited declarations in Verify.lean",
+      "ratio": null,
+      "raw": "343",
+      "tex": "343",
+      "word": "three hundred forty-three"
+    },
+    "lean_total_ledger": {
+      "auxiliary": false,
+      "key": "lean_total_ledger",
+      "note": "Total ledger claims (60 + 4)",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "lean_uncond": {
+      "auxiliary": false,
+      "key": "lean_uncond",
+      "note": "Unconditional pure-kernel compared theorems",
+      "ratio": null,
+      "raw": "58",
+      "tex": "58",
+      "word": "fifty-eight"
+    },
+    "lucas_ext": {
+      "auxiliary": false,
+      "key": "lucas_ext",
+      "note": "Remaining external zero-float Lucas certificates (15 <= i <= 75, p > 500)",
+      "ratio": null,
+      "raw": "278",
+      "tex": "278",
+      "word": "two hundred seventy-eight"
+    },
+    "lucas_i_ext_max": {
+      "auxiliary": false,
+      "key": "lucas_i_ext_max",
+      "note": "Maximum extension Fibonacci-Pell index certified in Lean kernel (p <= 500)",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "lucas_i_lean": {
+      "auxiliary": false,
+      "key": "lucas_i_lean",
+      "note": "Maximum contiguous Fibonacci-Pell index certified in Lean kernel",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "lucas_i_max": {
+      "auxiliary": false,
+      "key": "lucas_i_max",
+      "note": "Maximum Fibonacci-Pell index certified",
+      "ratio": null,
+      "raw": "75",
+      "tex": "75",
+      "word": "seventy-five"
+    },
+    "lucas_lean": {
+      "auxiliary": false,
+      "key": "lucas_lean",
+      "note": "Total pure-kernel Lean 4 Lucas certificates (all p <= 500)",
+      "ratio": null,
+      "raw": "92",
+      "tex": "92",
+      "word": "ninety-two"
+    },
+    "lucas_lean_contig": {
+      "auxiliary": false,
+      "key": "lucas_lean_contig",
+      "note": "Contiguous pure-kernel Lean 4 Lucas certificates (2 <= i <= 14)",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    },
+    "lucas_lean_ext": {
+      "auxiliary": false,
+      "key": "lucas_lean_ext",
+      "note": "Extension pure-kernel Lean 4 Lucas certificates (15 <= i <= 75, p <= 500)",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "lucas_max_p": {
+      "auxiliary": false,
+      "key": "lucas_max_p",
+      "note": "Largest witness prime across all 370 Lucas certificates",
+      "ratio": null,
+      "raw": "344251",
+      "tex": "344{,}251",
+      "word": "three hundred forty-four thousand two hundred fifty-one"
+    },
+    "lucas_max_p_contig": {
+      "auxiliary": false,
+      "key": "lucas_max_p_contig",
+      "note": "Largest witness prime in contiguous 2 <= i <= 14 Lean prefix",
+      "ratio": null,
+      "raw": "359",
+      "tex": "359",
+      "word": "three hundred fifty-nine"
+    },
+    "lucas_max_p_lean": {
+      "auxiliary": false,
+      "key": "lucas_max_p_lean",
+      "note": "Largest witness prime across all 92 pure-kernel Lean Lucas certificates",
+      "ratio": null,
+      "raw": "491",
+      "tex": "491",
+      "word": "four hundred ninety-one"
+    },
+    "lucas_median_p_rem": {
+      "auxiliary": false,
+      "key": "lucas_median_p_rem",
+      "note": "Median witness prime among 278 remaining external Lucas certificates",
+      "ratio": null,
+      "raw": "14479",
+      "tex": "14{,}479",
+      "word": "fourteen thousand four hundred seventy-nine"
+    },
+    "lucas_min_p_rem": {
+      "auxiliary": false,
+      "key": "lucas_min_p_rem",
+      "note": "Smallest witness prime among 278 remaining external Lucas certificates",
+      "ratio": null,
+      "raw": "503",
+      "tex": "503",
+      "word": "five hundred three"
+    },
+    "lucas_n14_digits": {
+      "auxiliary": false,
+      "key": "lucas_n14_digits",
+      "note": "Decimal digits of row index N_14",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "lucas_n27_digits": {
+      "auxiliary": false,
+      "key": "lucas_n27_digits",
+      "note": "Decimal digits of row index N_27",
+      "ratio": null,
+      "raw": "23",
+      "tex": "23",
+      "word": "twenty-three"
+    },
+    "lucas_n75_digits": {
+      "auxiliary": false,
+      "key": "lucas_n75_digits",
+      "note": "Decimal digits of row index N_75",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "lucas_sum_p_lean": {
+      "auxiliary": false,
+      "key": "lucas_sum_p_lean",
+      "note": "Cumulative prime sum across 92 in-kernel Lucas certificates",
+      "ratio": null,
+      "raw": "15256",
+      "tex": "15{,}256",
+      "word": "fifteen thousand two hundred fifty-six"
+    },
+    "lucas_sum_p_rem": {
+      "auxiliary": false,
+      "key": "lucas_sum_p_rem",
+      "note": "Cumulative prime sum across 278 external Lucas certificates",
+      "ratio": null,
+      "raw": "8565134",
+      "tex": "8{,}565{,}134",
+      "word": null
+    },
+    "lucas_total": {
+      "auxiliary": false,
+      "key": "lucas_total",
+      "note": "Total Lucas witness certificates (2 <= i <= 75, 2 <= r <= 6)",
+      "ratio": null,
+      "raw": "370",
+      "tex": "370",
+      "word": "three hundred seventy"
+    },
+    "m2_digits": {
+      "auxiliary": false,
+      "key": "m2_digits",
+      "note": "Decimal digits of m_2 = C(104, 39)",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "mult_3003": {
+      "auxiliary": false,
+      "key": "mult_3003",
+      "note": "Exact multiplicity N(3003)",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "n14_val": {
+      "auxiliary": false,
+      "key": "n14_val",
+      "note": "Row index N_14 = F_30 * F_31",
+      "ratio": null,
+      "raw": "1120149658760",
+      "tex": "1{,}120{,}149{,}658{,}760",
+      "word": null
+    },
+    "pell24_max_m": {
+      "auxiliary": false,
+      "key": "pell24_max_m",
+      "note": "Maximum Pell step m with t_m <= 10^100",
+      "ratio": null,
+      "raw": "88",
+      "tex": "88",
+      "word": "eighty-eight"
+    },
+    "pell24_s3": {
+      "auxiliary": false,
+      "key": "pell24_s3",
+      "note": "Pell coordinate s_3",
+      "ratio": null,
+      "raw": "41",
+      "tex": "41",
+      "word": "forty-one"
+    },
+    "pell24_u3": {
+      "auxiliary": false,
+      "key": "pell24_u3",
+      "note": "Pell coordinate u_3",
+      "ratio": null,
+      "raw": "71",
+      "tex": "71",
+      "word": "seventy-one"
+    },
+    "pell24_x": {
+      "auxiliary": false,
+      "key": "pell24_x",
+      "note": "Column-2 row x=21 for t=210",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "pell24_z": {
+      "auxiliary": false,
+      "key": "pell24_z",
+      "note": "Column-4 row z=10 for t=210",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "rolle_den": {
+      "auxiliary": false,
+      "key": "rolle_den",
+      "note": "Common denominator 64 * 27 = 1728",
+      "ratio": null,
+      "raw": "1728",
+      "tex": "1728",
+      "word": "one thousand seven hundred twenty-eight"
+    },
+    "rolle_num_lhs": {
+      "auxiliary": false,
+      "key": "rolle_num_lhs",
+      "note": "9/64 = 243/1728",
+      "ratio": null,
+      "raw": "243",
+      "tex": "243",
+      "word": "two hundred forty-three"
+    },
+    "rolle_num_rhs": {
+      "auxiliary": false,
+      "key": "rolle_num_rhs",
+      "note": "4/27 = 256/1728",
+      "ratio": null,
+      "raw": "256",
+      "tex": "256",
+      "word": "two hundred fifty-six"
+    },
+    "runge_lb_c0_min": {
+      "auxiliary": false,
+      "key": "runge_lb_c0_min",
+      "note": "Minimum shifted coefficient in lower-bound constant term",
+      "ratio": null,
+      "raw": "41472",
+      "tex": "41{,}472",
+      "word": "forty-one thousand four hundred seventy-two"
+    },
+    "runge_lb_c0_terms": {
+      "auxiliary": false,
+      "key": "runge_lb_c0_terms",
+      "note": "Nonzero shifted monomials in lower-bound constant term",
+      "ratio": null,
+      "raw": "63",
+      "tex": "63",
+      "word": "sixty-three"
+    },
+    "runge_lb_c1_min": {
+      "auxiliary": false,
+      "key": "runge_lb_c1_min",
+      "note": "Minimum shifted coefficient in lower-bound m-coefficient",
+      "ratio": null,
+      "raw": "69120",
+      "tex": "69{,}120",
+      "word": "sixty-nine thousand one hundred twenty"
+    },
+    "runge_lb_c1_terms": {
+      "auxiliary": false,
+      "key": "runge_lb_c1_terms",
+      "note": "Nonzero shifted monomials in lower-bound m-coefficient",
+      "ratio": null,
+      "raw": "45",
+      "tex": "45",
+      "word": "forty-five"
+    },
+    "runge_ub_c0_min": {
+      "auxiliary": false,
+      "key": "runge_ub_c0_min",
+      "note": "Minimum shifted coefficient in upper-bound constant term",
+      "ratio": null,
+      "raw": "207360",
+      "tex": "207{,}360",
+      "word": "two hundred seven thousand three hundred sixty"
+    },
+    "runge_ub_c0_terms": {
+      "auxiliary": false,
+      "key": "runge_ub_c0_terms",
+      "note": "Nonzero shifted monomials in upper-bound constant term",
+      "ratio": null,
+      "raw": "70",
+      "tex": "70",
+      "word": "seventy"
+    },
+    "runge_ub_c1_min": {
+      "auxiliary": false,
+      "key": "runge_ub_c1_min",
+      "note": "Minimum shifted coefficient in upper-bound m-coefficient",
+      "ratio": null,
+      "raw": "331776",
+      "tex": "331{,}776",
+      "word": "three hundred thirty-one thousand seven hundred seventy-six"
+    },
+    "runge_ub_c1_terms": {
+      "auxiliary": false,
+      "key": "runge_ub_c1_terms",
+      "note": "Nonzero shifted monomials in upper-bound m-coefficient",
+      "ratio": null,
+      "raw": "51",
+      "tex": "51",
+      "word": "fifty-one"
+    },
+    "small_a003015_count": {
+      "auxiliary": false,
+      "key": "small_a003015_count",
+      "note": "Count of values <= 10^16 with N(t) >= 5",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "val_120": {
+      "auxiliary": false,
+      "key": "val_120",
+      "note": "Smallest integer with N(t) = 6",
+      "ratio": null,
+      "raw": "120",
+      "tex": "120",
+      "word": "one hundred twenty"
+    },
+    "val_210": {
+      "auxiliary": false,
+      "key": "val_210",
+      "note": "Unique (2,4) left-half collision <= 10^100",
+      "ratio": null,
+      "raw": "210",
+      "tex": "210",
+      "word": "two hundred ten"
+    },
+    "val_3003": {
+      "auxiliary": false,
+      "key": "val_3003",
+      "note": "Unique integer <= 10^30 with N(t) >= 7",
+      "ratio": null,
+      "raw": "3003",
+      "tex": "3003",
+      "word": "three thousand three"
+    }
+  }
+}
