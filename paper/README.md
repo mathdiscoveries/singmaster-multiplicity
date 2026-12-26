@@ -5,7 +5,6 @@ These are the programs of the paper, with the files they read and write. The Lea
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
 | `paper/compute.py` | Hermetic zero-float exact computation script for singmaster-multiplicity. | Sections 3, 4, 5, 8 | 70 s |
-| `paper/figures/make_rolle_and_lucas.py` | Hermetic figure generator for Figure 1 (rolle_and_lucas.png). | not named in the text | 23 s |
 
 ## What rests on a program
 
@@ -16,8 +15,8 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
-They need Python 3 and matplotlib, numpy.
+Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+They need Python 3 and no other package.
 
 These files belong to the edition 2026-12-11-v5 of the paper.
 
