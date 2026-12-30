@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "35c5e169b9b9778c3fe90ed9890e80678c6d14efc311ba50e871c6fd46cb96fd",
+      "source_lines": 75,
+      "reader_sha256": "72c2fcd93a05d0f91a3c7e2fd3a38a8af96b01bd194411007e0e1fb6143c0cc6",
+      "reader_lines": 105,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "Challenge.lean",
       "source_sha256": "b29a8f1839edbd6ab86cba4d6ca3548a5db1587514f7f9b4d4d6a84382f84c91",
       "source_lines": 512,
@@ -781,7 +789,7 @@
       "reader_sha256": "04f4113300de21b9f8b75f0b4325777730959cac7ed82228786ad3ee5722e1aa",
       "reader_lines": 2184,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "4f2df42b905de2d0993686a1c2f40c7356da2d1c4a03ffcc7421db249781bd65",
+      "dossier_sha256": "bc6b5ad011812968a8d5b11d2d675840f163911afebaf00058c43c87f4a7640e",
       "dossier_code_sha256": "022584886b514242897e18bb7611e51c4a7adecbca58f8429a3b2ab251eef238",
       "dossier_doc_slots": [
         [
@@ -1106,6 +1114,7 @@
         ]
       ],
       "dossier_sha256s": [
+        "bc6b5ad011812968a8d5b11d2d675840f163911afebaf00058c43c87f4a7640e",
         "4f2df42b905de2d0993686a1c2f40c7356da2d1c4a03ffcc7421db249781bd65",
         "0302e0cde1e603d0dc04b08ee631e6e6dcbe8c91229b63369493f064e6ef4a40"
       ]

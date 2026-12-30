@@ -74,6 +74,31 @@
       "identifier": "https://doi.org/10.5281/zenodo.25030391",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1411.4111",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2611.00106v1",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.34736",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/bigjokker/singmaster-n6",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1707.06893",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
