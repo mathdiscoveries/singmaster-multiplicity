@@ -214,6 +214,15 @@
       "tex": "421{,}168",
       "word": "four hundred twenty-one thousand one hundred sixty-eight"
     },
+    "diag_brackets": {
+      "auxiliary": false,
+      "key": "diag_brackets",
+      "note": "One bracket per small column and step",
+      "ratio": null,
+      "raw": "157",
+      "tex": "157",
+      "word": "one hundred fifty-seven"
+    },
     "diag_deghi_g10": {
       "auxiliary": false,
       "key": "diag_deghi_g10",

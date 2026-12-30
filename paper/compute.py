@@ -1028,6 +1028,8 @@ def main() -> None:
     e.check('diag_zero_survivors', diag_survivors_total == 0)
     e.check('diag_pairs_total_check', diag_pairs_total == 3831)
     e.emit('diag_max_g', diag_max_g, note='Maximum diagonal shift certified empty')
+    brackets = sum(int(row['k0']) - 1 for row in diag_rows)
+    e.emit('diag_brackets', brackets, note='One bracket per small column and step')
     e.emit('diag_pairs_total', diag_pairs_total, note='Total small-k diagonal pairs checked')
     e.emit('diag_survivors', diag_survivors_total, note='Total diagonal solutions in 2 <= g <= 10')
     for r in diag_rows:
