@@ -33,8 +33,8 @@ These files belong to the edition 2026-12-29-v8 of the paper.
 
 `SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
-- `inputs/lean/receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `7240b6ba23bda8f7064afd27fb2ba5a9893ad1fc8ed3313ef5363ff05a345b0f`; of this copy: `30c6c8e7c3da6f58a4c3f93933c7f854084c56b4072b8116088a87befac25397`.
+- `inputs/lean/receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `7240b6ba23bda8f7064afd27fb2ba5a9893ad1fc8ed3313ef5363ff05a345b0f`; of this copy: `fb0f1d746b1902e3c794e360ac5c19cb6ae7dec06e76dc99f9aade11cf079a29`.
 - `inputs/m1_receipt.json`: notes on our own work are left out. SHA-256 of the original: `069b9db70d80423ae3cd43a49beaeaf2ab937406852cc606cf40457d59d455a1`; of this copy: `3b7bf35466e77875f2a1a2e05f1c1b79cf614d6caec201a126ddd0c99445290f`.
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `b7707b4b7b47ad95b163e831f7c279516da3615d1787f25f820a6400f2470757`; of this copy: `932405c58056e3a0c66a22262dda99508a8909552e7c6327d5639d88cd626677`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `5578a23615177f555320f150c94aa2c9e13c7e4a982bcbbb709a754b1b91abf1`; of this copy: `5ed4857b29129e76e61fdac0cadfffec920caf0bb12b533b98408cf656c1ee2f`.
-- `receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `6755f130d73083da68063cb15fd721e55197e8261338dae1986bc4b6860ec9aa`; of this copy: `30c6c8e7c3da6f58a4c3f93933c7f854084c56b4072b8116088a87befac25397`.
+- `receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `6755f130d73083da68063cb15fd721e55197e8261338dae1986bc4b6860ec9aa`; of this copy: `fb0f1d746b1902e3c794e360ac5c19cb6ae7dec06e76dc99f9aade11cf079a29`.

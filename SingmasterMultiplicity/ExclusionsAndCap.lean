@@ -458,7 +458,7 @@ theorem X_k_3_affine_smooth {k : ℕ} (hk : 4 ≤ k) (x n : ℂ)
     linarith only [hsq_lt]
   linarith only [hprod_ge, hreal_sq', hsq_lt', hf2_pos]
 
-/-! ### Proposition 20 Elementary Polynomial Algebra & Geometric Irreducibility over `ℂ[X][Y]` -/
+/-! ### Propositions 20 and 21 Elementary Polynomial Algebra & Geometric Irreducibility over `ℂ[X][Y]` -/
 
 /-- Every root `z ∈ ℂ` of `8 * P_k(X) + k!` (`k ≥ 3`) is simple (derivative nonzero at `z`). -/
 lemma eval_deriv_eight_fallingPoly_add_fac_ne_zero {k : ℕ} (hk : 3 ≤ k) {z : ℂ}
@@ -556,7 +556,7 @@ theorem no_poly_sq_eq_eight_fallingPoly_add_factorial {k : ℕ} (hk : 3 ≤ k) (
   rw [heq] at hnd_lhs
   omega
 
-/-- **Proposition 20 (No Cubic Polynomial Section of `X_{k,3}`):**
+/-- **Proposition 21 (No Cubic Polynomial Section of `X_{k,3}`):**
 For every integer `k ≥ 4`, there is no polynomial `h ∈ ℂ[X]` solving
 `(h ^ 3 - h) * k! = 6 * P_k(X)` (equivalently `h ^ 3 - h = (6 / k!) * P_k(X)`). -/
 theorem no_poly_cubic_eq_fallingPoly {k : ℕ} (hk : 4 ≤ k) (h : ℂ[X]) :
@@ -720,7 +720,7 @@ theorem X_k_2_irreducible_over_polyC {k : ℕ} (hk : 3 ≤ k) :
       _ = (8 : ℂ[X]) * fallingPoly ℂ k + C (k.factorial : ℂ) := by rw [h8c]
   exact no_poly_sq_eq_eight_fallingPoly_add_factorial hk h hmul
 
-/-- **Proposition 20 (Geometric Irreducibility of `X_{k,3}` in `ℂ[X][Y]`):**
+/-- **Proposition 21 (Geometric Irreducibility of `X_{k,3}` in `ℂ[X][Y]`):**
 For every integer `k ≥ 4`, `Y ^ 3 - Y - (6 / k!) * P_k(X)` is unconditionally irreducible
 in `ℂ[X][Y]`. -/
 theorem X_k_3_irreducible_over_polyC {k : ℕ} (hk : 4 ≤ k) :

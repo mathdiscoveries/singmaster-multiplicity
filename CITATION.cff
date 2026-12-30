@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Fixed-Shift Uniqueness, Diagonal Runge Barriers, Curve Smoothness, and Multiplicity Bounds for Singmaster's Conjecture"
+title: "Singmaster's Conjecture: Unique Quadratic-Slope Infinite Shift (1,1) & Diagonal Runge Barrier"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

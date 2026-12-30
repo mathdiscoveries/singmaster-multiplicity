@@ -372,13 +372,13 @@ theorem X_k_2_irreducible_over_polyC {k : ℕ} (hk : 3 ≤ k) :
     Irreducible (X ^ 2 - C (C (8 / (k.factorial : ℂ)) * fallingPoly ℂ k + 1) : ℂ[X][X]) := by
   sorry
 
-/-- Proposition 20 (No Cubic Polynomial Section): no `h ∈ ℂ[X]` satisfies
+/-- Proposition 21 (No Cubic Polynomial Section): no `h ∈ ℂ[X]` satisfies
 `(h ^ 3 - h) * k! = 6 * P_k(X)` for `k ≥ 4`. -/
 theorem no_poly_cubic_eq_fallingPoly {k : ℕ} (hk : 4 ≤ k) (h : ℂ[X]) :
     (h ^ 3 - h) * C (k.factorial : ℂ) ≠ (6 : ℂ[X]) * fallingPoly ℂ k := by
   sorry
 
-/-- Proposition 20 (Geometric Irreducibility of `X_{k,3}`): `Y ^ 3 - Y - (6 / k!) * P_k(X)`
+/-- Proposition 21 (Geometric Irreducibility of `X_{k,3}`): `Y ^ 3 - Y - (6 / k!) * P_k(X)`
 is irreducible in `ℂ[X][Y]` for every `k ≥ 4`. -/
 theorem X_k_3_irreducible_over_polyC {k : ℕ} (hk : 4 ≤ k) :
     Irreducible (X ^ 3 - X - C (C (6 / (k.factorial : ℂ)) * fallingPoly ℂ k) : ℂ[X][X]) := by

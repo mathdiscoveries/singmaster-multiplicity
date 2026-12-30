@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Fixed-Shift Uniqueness, Diagonal Runge Barriers, Curve Smoothness, and Multiplicity Bounds for Singmaster's Conjecture"
+  name: "Singmaster's Conjecture: Unique Quadratic-Slope Infinite Shift (1,1) & Diagonal Runge Barrier"
   description: >-
     Let N(t) count interior occurrences of t >= 2 in Pascal's triangle (1 <= k <= n-1,
     C(n,k) = t). For every fixed shift (d,e) >= (1,1) in C(n,k) = C(n-d, k+e), this
@@ -29,7 +29,7 @@ classification:
   msc2020: ["11B65", "11D41", "11D09", "05A10"]
 
 sources:
-  - title: "Fixed-Shift Uniqueness, Diagonal Runge Barriers, Curve Smoothness, and Multiplicity Bounds for Singmaster's Conjecture"
+  - title: "Singmaster's Conjecture: Unique Quadratic-Slope Infinite Shift (1,1) & Diagonal Runge Barrier"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25110627"
@@ -68,7 +68,7 @@ sources:
     location: "Integers 16 (2016), #A69 (arXiv:1411.4111)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Introduced the asymptotic slope theta_{d,e} > 1 of g_{d,e}(z) = z^(d+e) - (z + 1)^d, ruled out quadratic minimal polynomials for the positive real slope root theta_{d,e} when d != e (independently proved in Lean 4 in slope_root_quadratic_iff_diag, slope_root_quadratic_iff_eq, slope_root_three_le_finrank_of_ne; Theorem 9; note this excludes quadratic minimal polynomials of theta_{d,e} > 1, not arbitrary non-real quadratic factors of g_{d,e}(z), e.g. z^2 + z + 1 divides g_{2,5}(z) = z^7 - (z + 1)^2), deduced off-diagonal integral finiteness via Maillet-Siegel (Corollary 11 / Barrier B1, outside Lean), and proved ineffective genus-3 finiteness at g = 2."
+    note: "Introduced the asymptotic slope theta_{d,e} > 1 of g_{d,e}(z) = z^(d+e) - (z + 1)^d, ruled out quadratic minimal polynomials for the positive real slope root theta_{d,e} when d != e (independently proved in Lean 4 in slope_root_quadratic_iff_diag, slope_root_quadratic_iff_eq, slope_root_three_le_finrank_of_ne; Theorem 9; note this excludes quadratic minimal polynomials of theta_{d,e} > 1, not arbitrary non-real quadratic factors of g_{d,e}(z), e.g. z^2 + z + 1 divides g_{2,5}(z) = z^7 - (z + 1)^2), deduced off-diagonal integral finiteness via Maillet-Siegel (the theorem in Section 2 of Jenkins, corresponding to Corollary 11 of the companion paper, Barrier B1 outside Lean), and proved ineffective genus-3 finiteness at g = 2."
   - title: "Über einige Anwendungen diophantischer Approximationen"
     authors:
       - "C. L. Siegel"
@@ -76,7 +76,7 @@ sources:
     location: "Abh. Preuss. Akad. Wiss. Phys.-Math. Kl. 1929, no. 1, 1-70"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Finiteness of integral points on affine geometrically irreducible curves with at least three places at infinity (Sec. 1, Sec. 2 / Barrier B1)."
+    note: "Background source for the integral-point theorem used outside Lean in Corollary 11. Finiteness of integral points on affine geometrically irreducible curves with at least three places at infinity (Sec. 1, Sec. 2 / Barrier B1)."
   - title: "Solution of a problem on figurate numbers"
     authors:
       - "E. T. Avanesov"
@@ -84,7 +84,7 @@ sources:
     location: "Acta Arithmetica 12 (1966/67), 409-420"
     relationship: background
     author_endorsement: not-contacted
-    note: "Classical complete determination of all positive-integer solutions to C(x, 2) = C(y, 3) (common values 1, 10, 120, 1540, 7140). Combined with elementary column-4 checks, Avanesov's result already implies the global absence of left-half (2, 3, 4) binomial triples without any 10^100 cutoff; the present Lean 4 formalization instead proves the elementary finite-range Z[sqrt(3)] descent up to 10^100 (col2_eq_col4_unique_le_10_pow_100, no_col234_triple_up_to_10_pow_100) self-contained inside the kernel."
+    note: "Classical complete determination of all solutions with positive common value and positive integer arguments to C(x, 2) = C(y, 3) (common values 1, 10, 120, 1540, 7140). Combined with elementary column-4 checks, Avanesov's result already implies the global absence of left-half (2, 3, 4) binomial triples without any 10^100 cutoff; the present Lean 4 formalization instead proves the elementary finite-range Z[sqrt(3)] descent up to 10^100 (col2_eq_col4_unique_le_10_pow_100, no_col234_triple_up_to_10_pow_100) self-contained inside the kernel."
   - title: "A note on the Diophantine equation (x choose 4) = (y choose 2)"
     authors:
       - "Á. Pintér"
@@ -159,7 +159,7 @@ sources:
     location: "Mathematics of Computation 68 (1999), no. 227, 1257-1281 (doi:10.1090/S0025-5718-99-01047-9)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Complete determination of integer solutions for elliptic binomial Diophantine equations via elliptic logarithms."
+    note: "Complete determination of solutions for elliptic binomial equations ((k, l) in {(2, 6), (2, 8), (3, 6), (4, 6), (4, 8)}) via elliptic logarithms."
   - title: "The Diophantine equation f(x) = g(y)"
     authors:
       - "Y. F. Bilu"
@@ -190,7 +190,7 @@ sources:
     location: "Algebra & Number Theory 2 (2008), no. 8, 859-885 (doi:10.2140/ant.2008.2.859)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Classical resolution of integral points on hyperelliptic curves including binomial equations C(x, 2) = C(y, 5) and C(x, 3) = C(y, 5)."
+    note: "Classical resolution of integral points on hyperelliptic curves including the binomial equation C(x, 2) = C(y, 5) (Theorem 2)."
   - title: "An improved upper bound on the number of representations of an integer as a binomial coefficient"
     authors:
       - "B. Whitmore"
@@ -210,6 +210,15 @@ sources:
     relationship: other
     author_endorsement: not-contacted
     note: "Later preprint on repeated-entry density in Pascal's triangle. Bibliographic metadata and abstract checked; full text unexamined here."
+  - title: "Effective all-lattice bounds for equal-step binomial curves of step at least two"
+    authors:
+      - "Z. He"
+    id: "https://doi.org/10.5281/zenodo.25030391"
+    type: paper
+    location: "Zenodo preprint (issued 2026-12-10; removed from Zenodo on 2026-12-18; abstract kept in the DataCite metadata of doi:10.5281/zenodo.25030391)"
+    relationship: other
+    author_endorsement: not-contacted
+    note: "The DataCite abstract claims n < 101 t^2 for every integer solution of C(n,k) = C(n-t,k+t) with t >= 2 and 1 <= k <= n-2t. Only the abstract was read; nothing is claimed here about its proof."
   - title: "singmaster-n6 and singmaster-intersect (per-column modular kill certificates for Fibonacci-Pell members)"
     authors:
       - "bigjokker"
@@ -265,14 +274,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (lake build, Verify.lean) and independent Palomar Comparator verification takes place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "Fifty-eight of 60 compared theorems are proved unconditionally in the Lean kernel; binomMult_le_six_to_10_pow_30 and unique_mult_ge_seven_to_10_pow_30 take the atomic external compute-scale predicate HighColCensus10Pow30 (companion materials report an external 3,014,786-pair zero-float Python census not included in or independently verifiable from this standalone package), while unconditional N(t) <= 6 is proved in-kernel on [2, 10^6] \\ {3003} (N(3003) = 8). On the 10^100 (2, 4) uniqueness theorem, Z[sqrt(3)] Pell descent parametrizes the candidate solutions, monotonicity reduces the range to Pell indices 0-88, and checkPell24Le88_true (exact kernel decide square test over 0-88) establishes uniqueness, with (2, 3, 4) triple exclusion following as a consequence. General arbitrary-digit Lucas verifier soundness, Frobenius/Bezout root-exclusion soundness, and all 92 Lucas exclusions with p <= 500 (all 65 pairs for 2 <= i <= 14 plus 27 extension pairs through i = 27) are proved unconditionally in-kernel (earlier member-specific modular computations by bigjokker/singmaster-n6 and singmaster-intersect covered i = 2..9 and k <= 20 at i = 10; companion materials report the remaining 278 large-prime p > 500 witnesses through i = 75 externally), geometric irreducibility of X_{k,2} (k >= 3) and X_{k,3} (k >= 4) over C[X][Y] is proved in-kernel, and Siegel 1929 off-diagonal positive-shift integral finiteness (d, e >= 1, d != e) plus smooth projective normalization and Riemann-Hurwitz geometric genus remain outside Mathlib (see BARRIERS.md)."
 
@@ -364,19 +373,19 @@ alignment:
     - name: "X_k_2_irreducible_over_polyC"
       informal: "Proposition 20 (geometric irreducibility of X_{k,2}): Y^2 - ((8 / k!) * P_k(X) + 1) is unconditionally irreducible in C[X][Y] for all k >= 3."
     - name: "no_poly_cubic_eq_fallingPoly"
-      informal: "Proposition 20 (no cubic polynomial section): no h in C[X] solves (h^3 - h) * k! = 6 * P_k(X) for any k >= 4."
+      informal: "Proposition 21 (no cubic polynomial section): no h in C[X] solves (h^3 - h) * k! = 6 * P_k(X) for any k >= 4."
     - name: "X_k_3_irreducible_over_polyC"
-      informal: "Proposition 20 (geometric irreducibility of X_{k,3}): Y^3 - Y - (6 / k!) * P_k(X) is unconditionally irreducible in C[X][Y] for all k >= 4."
+      informal: "Proposition 21 (geometric irreducibility of X_{k,3}): Y^3 - Y - (6 / k!) * P_k(X) is unconditionally irreducible in C[X][Y] for all k >= 4."
     - name: "two_pow_lt_pell_binom"
-      informal: "Theorem 21 (lower bound): doubly-exponential lower bound 2^(pellK j) < C(pellM j + pellK j, pellK j) for all j >= 1."
+      informal: "Proof of Theorem 23 (lower bound): doubly-exponential lower bound 2^(pellK j) < C(pellM j + pellK j, pellK j) for all j >= 1."
     - name: "no_exp_bounded_col_hit_pell"
-      informal: "Theorem 21: doubly-exponential growth barrier showing any exponentially bounded sequence x_j <= C * A^j hits C(pellM j + pellK j, pellK j) in fixed column r only finitely often."
+      informal: "Theorem 23: doubly-exponential growth barrier showing any exponentially bounded sequence x_j <= C * A^j hits C(pellM j + pellK j, pellK j) in fixed column r only finitely often."
     - name: "no_root_mod_prime_of_frobenius_bezout"
-      informal: "Theorem 22 (Frobenius/Bezout soundness): over F_p (p prime), u * f + v * (X^p - X) = 1 implies eval x f != 0 for all x in ZMod p."
+      informal: "Lean helper for the Lucas checks in §4 (Frobenius/Bezout soundness): over F_p (p prime), u * f + v * (X^p - X) = 1 implies eval x f != 0 for all x in ZMod p."
     - name: "pell_binom_not_col2_to_col6_le_14"
-      informal: "Theorem 22: carry-first Lucas exclusions ruling out C(pellM i + pellK i, pellK i) = C(x, r) for all 65 pairs with 2 <= i <= 14 and 2 <= r <= 6."
+      informal: "Theorem 24: carry-first Lucas exclusions ruling out C(pellM i + pellK i, pellK i) = C(x, r) for all 65 pairs with 2 <= i <= 14 and 2 <= r <= 6."
     - name: "pell_binom_not_col2_to_col6_ext_le_500"
-      informal: "Theorem 22 (extension): carry-first Lucas exclusions ruling out C(pellM i + pellK i, pellK i) = C(x, r) for all 27 extension pairs in 15 <= i <= 75, 2 <= r <= 6 with witness prime p <= 500."
+      informal: "Corollary 25 (extension): carry-first Lucas exclusions ruling out C(pellM i + pellK i, pellK i) = C(x, r) for all 27 extension pairs in 15 <= i <= 75, 2 <= r <= 6 with witness prime p <= 500."
     - name: "col2_iff_sq"
       informal: "Exact integer square test C(n, 2) = t <-> (2n - 1)^2 = 8t + 1 (n >= 2)."
     - name: "col3_iff_falling"
@@ -388,20 +397,20 @@ alignment:
     - name: "three_left_cols_of_binomMult_ge_seven"
       informal: "Pigeonhole reduction: N(t) >= 7 forces at least three distinct left-half columns 2 <= k_1 < k_2 < k_3 with 2 k_i <= n_i and C(n_i, k_i) = t."
     - name: "pell24_complete"
-      informal: "Theorem 24 (descent step): complete elementary Z[sqrt(3)] descent for all positive integers u, s >= 1 solving u^2 - 3 s^2 = -2."
+      informal: "Proof of Theorem 27 (descent step): complete elementary Z[sqrt(3)] descent for all positive integers u, s >= 1 solving u^2 - 3 s^2 = -2."
     - name: "col2_eq_col4_unique_le_10_pow_100"
-      informal: "Theorem 24: (x, z, t) = (21, 10, 210) is the unique left-half C(x, 2) = C(z, 4) solution with x >= 4, z >= 8, t <= 10^100."
+      informal: "Theorem 27: (x, z, t) = (21, 10, 210) is the unique left-half C(x, 2) = C(z, 4) solution with x >= 4, z >= 8, t <= 10^100."
     - name: "no_col234_triple_up_to_10_pow_100"
-      informal: "Corollary 25: no integer t <= 10^100 admits a left-half (2, 3, 4) binomial triple with x >= 4, y >= 6, z >= 8."
+      informal: "Corollary 28: no integer t <= 10^100 admits a left-half (2, 3, 4) binomial triple with x >= 4, y >= 6, z >= 8."
     - name: "binomMult_le_six_of_le_million"
-      informal: "Theorem 26: unconditional N(t) <= 6 for all 2 <= t <= 10^6 with t != 3003."
+      informal: "Theorem 29: unconditional N(t) <= 6 for all 2 <= t <= 10^6 with t != 3003."
     - name: "unique_mult_ge_seven_le_million"
-      informal: "Theorem 26 (uniqueness of 3003): 3003 is the unique integer in [2, 10^6] with N(t) >= 7."
+      informal: "Theorem 29 (uniqueness of 3003): 3003 is the unique integer in [2, 10^6] with N(t) >= 7."
     - name: "binomMult_le_six_to_10_pow_30"
-      informal: "Theorem 27: N(t) <= 6 on [2, 10^30] \\ {3003} from the atomic k >= 5 census HighColCensus10Pow30."
+      informal: "Theorem 30: N(t) <= 6 on [2, 10^30] \\ {3003} from the atomic k >= 5 census HighColCensus10Pow30."
     - name: "unique_mult_ge_seven_to_10_pow_30"
-      informal: "Theorem 27 (uniqueness of 3003): 3003 is the unique integer in [2, 10^30] with N(t) >= 7 from HighColCensus10Pow30."
+      informal: "Theorem 30 (uniqueness of 3003): 3003 is the unique integer in [2, 10^30] with N(t) >= 7 from HighColCensus10Pow30."
     - name: "prong3_archimedean_shift_sandwich"
-      informal: "Theorem 28: for 1 <= k_1 < k_2, 2 k_2 <= n_2, C(n_1, k_1) = C(n_2, k_2), row drop n_2 < n_1 and two-sided polynomial shift sandwich (I)-(II)."
+      informal: "Theorem 31: for 1 <= k_1 < k_2, 2 k_2 <= n_2, C(n_1, k_1) = C(n_2, k_2), row drop n_2 < n_1 and two-sided polynomial shift sandwich (I)-(II)."
     - name: "prong3_superlinear_row_blowup"
-      informal: "Theorem 29: for 2 <= k_1 < k_2, 2 k_2 <= n_2, C(n_1, k_1) = C(n_2, k_2), cleared-power superlinear row blow-up inequality (III)."
+      informal: "Theorem 32: for 2 <= k_1 < k_2, 2 k_2 <= n_2, C(n_1, k_1) = C(n_2, k_2), cleared-power superlinear row blow-up inequality (III)."
