@@ -465,25 +465,25 @@
         "claim_id": "B1",
         "fidelity": "unformalized",
         "outside_lean_class": "external_literature_not_in_mathlib",
-        "outside_lean_barrier": "The argument needs identification of the relevant component, passage from conjugate directions to places on its normalization, and Siegel’s integral-point theorem. The Laurent argument also needs an extension to the projective curve and control of poles. These steps are absent."
+        "outside_lean_barrier": "The missing argument must relate unbounded positive points to the positive direction, count places on the relevant normalized component, apply the integral-points theorem and handle maps with two possible poles. These geometric steps and the application of Siegel are absent."
       },
       {
         "claim_id": "B2",
         "fidelity": "unformalized",
         "outside_lean_class": "external_literature_not_in_mathlib",
-        "outside_lean_barrier": "The project lacks the smooth projective normalizations, branch counts for the two projections, local ramification at infinity and the Riemann–Hurwitz calculation that would turn these data into the stated genera."
+        "outside_lean_barrier": "Computing each genus requires smooth projective normalization, ramification counts including the contributions at infinity depending on parity or divisibility by three, and Riemann–Hurwitz. No such calculation is supplied in Lean."
       },
       {
         "claim_id": "B3",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The remaining 278 instances involve primes up to 344,251. The direct residue and digit checks would require much larger reductions than the supplied tables. There are no Lean certificates for these instances and no validated batch of polynomial identities for them."
+        "outside_lean_barrier": "The other 278 instances lack kernel-checked records. Their reported witnesses require residue tests across primes summing to 8,565,134 and substantially larger digit products. Independent integer checks cannot supply the missing Lean proofs or authenticate the original scripts."
       },
       {
         "claim_id": "B4",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The full box contains 3,014,786 pairs. The staged Boolean evaluation closes the million case only. No proof of the large certificate or of the census itself accompanies the external scan."
+        "outside_lean_barrier": "The exhaustive scan involves 3,014,786 high-column entries and cross-checks against other columns. No closed certificate for this range or direct kernel proof of SingmasterMultiplicity.HighColCensus10Pow30 is staged. The companion run is reported externally."
       }
     ]
   },
@@ -491,12 +491,12 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "SingmasterMultiplicity/Sanity.lean",
   "source_files": 8,
-  "sources_sha256": "9dff2c3f8aef889809ecb1f6a701d73c26477342478a9752dd6b689fabdea120",
+  "sources_sha256": "291b20220b8429fa7661eba61ea1335c51179200061357113ed656c70716ad2d",
   "per_file_sha256": {
     "SingmasterMultiplicity.lean": "7de2eb00f1686757cbfafe3ed6b3e4e7376b55c4e0f1e80f78e42dfeb86278a2",
     "SingmasterMultiplicity/Defs.lean": "8b60cb045bb0a8e46a9a73971998acfa2133028fe5d24c7490b62719be90881b",
-    "SingmasterMultiplicity/DiagonalRunge.lean": "b5961f36dd8fac7b303ba8ee9a0af5a75ab18b5b35f2e05a14af040ae9931ac4",
-    "SingmasterMultiplicity/ExclusionsAndCap.lean": "bc6b5ad011812968a8d5b11d2d675840f163911afebaf00058c43c87f4a7640e",
+    "SingmasterMultiplicity/DiagonalRunge.lean": "1b0d50ee84de143c11cbeac8e848716ed7a030be60163f10dea3027af519f06a",
+    "SingmasterMultiplicity/ExclusionsAndCap.lean": "04f4113300de21b9f8b75f0b4325777730959cac7ed82228786ad3ee5722e1aa",
     "SingmasterMultiplicity/FibonacciAndSlope.lean": "95aa43875120e171bc60c2ba51a6c3f71ca1b544de1383747c717b1930c7b77c",
     "SingmasterMultiplicity/Hardening.lean": "d448a4b720b0c9b7cfe997ae4a71859e2d1c29b94a1891e0f1d077da8fab8c49",
     "SingmasterMultiplicity/Sanity.lean": "a7d77587af1e86480f72b12ec5051b1475fb7ce1ab14bc15e9c53b3b07b6bb5e",
@@ -506,8 +506,8 @@
     "SingmasterMultiplicity/Verify.lean": "d7c03930cf335bc120d9ac2a547bb56e2c83ff71374698ed83f20deac46f437a",
     "SingmasterMultiplicity.lean": "7de2eb00f1686757cbfafe3ed6b3e4e7376b55c4e0f1e80f78e42dfeb86278a2",
     "SingmasterMultiplicity/Defs.lean": "8b60cb045bb0a8e46a9a73971998acfa2133028fe5d24c7490b62719be90881b",
-    "SingmasterMultiplicity/DiagonalRunge.lean": "b5961f36dd8fac7b303ba8ee9a0af5a75ab18b5b35f2e05a14af040ae9931ac4",
-    "SingmasterMultiplicity/ExclusionsAndCap.lean": "bc6b5ad011812968a8d5b11d2d675840f163911afebaf00058c43c87f4a7640e",
+    "SingmasterMultiplicity/DiagonalRunge.lean": "1b0d50ee84de143c11cbeac8e848716ed7a030be60163f10dea3027af519f06a",
+    "SingmasterMultiplicity/ExclusionsAndCap.lean": "04f4113300de21b9f8b75f0b4325777730959cac7ed82228786ad3ee5722e1aa",
     "SingmasterMultiplicity/FibonacciAndSlope.lean": "95aa43875120e171bc60c2ba51a6c3f71ca1b544de1383747c717b1930c7b77c",
     "SingmasterMultiplicity/Hardening.lean": "d448a4b720b0c9b7cfe997ae4a71859e2d1c29b94a1891e0f1d077da8fab8c49",
     "SingmasterMultiplicity/Sanity.lean": "a7d77587af1e86480f72b12ec5051b1475fb7ce1ab14bc15e9c53b3b07b6bb5e",

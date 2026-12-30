@@ -48,8 +48,8 @@ and all 60 compared main and supporting theorems for `SingmasterMultiplicity`:
   and geometric irreducibility of `X_{k,2}` (`k ≥ 3`) and `X_{k,3}` (`k ≥ 4`) over `ℂ`,
   doubly-exponential growth barrier against fixed-column hits by exponentially bounded sequences
   (`x j ≤ C * A ^ j`), finite-field Frobenius/Bézout root-exclusion soundness, and carry-first
-  Lucas exclusions for `2 ≤ i ≤ 14`, `2 ≤ r ≤ 6` (`65` contiguous pairs) plus `27` additional
-  `15 ≤ i ≤ 75` pairs with witness prime `p ≤ 500` (`92` pure-kernel pairs total).
+  Lucas exclusions for `2 ≤ i ≤ 14`, `2 ≤ r ≤ 6` (`65` contiguous pairs) plus `27` listed
+  `15 ≤ i ≤ 75` pairs with recorded witness prime `p ≤ 500` (`92` pure-kernel pairs total).
 * Elementary `ℤ[√3]` Pell descent solving left-half `C(x, 2) = C(z, 4)` (`x ≥ 4`, `z ≥ 8`)
   uniquely at `(x, z, t) = (21, 10, 210)` up to `10 ^ 100`, unconditional in-kernel `N(t) ≤ 6` cap for `2 ≤ t ≤ 10 ^ 6` (`t ≠ 3003`),
   `10 ^ 30` cap parameterized strictly by the atomic `k ≥ 5` box census `HighColCensus10Pow30`,
@@ -273,7 +273,7 @@ theorem slope_root_three_le_finrank_of_ne {d e : ℕ} (hd : 1 ≤ d) (he : 1 ≤
 
 /-! ## Section 3: Explicit Siegel-Free Diagonal Runge Invariant, Finiteness, & `2 ≤ g ≤ 10` Emptiness -/
 
-/-- Exact `g = 1` Pell equivalence `W 1 m k = 0 ↔ IsShiftSolution 1 1 m k`. -/
+/-- Exact `g = 1` Pell equivalence `W 1 m k = 0 ↔ IsShiftSolution 1 1 m k` for `1 ≤ k`, `2 ≤ m`. -/
 theorem W_one_eq_zero_iff_shift_1_1 {m k : ℕ} (hk : 1 ≤ k) (hm : 2 ≤ m) :
     W 1 (m : ℤ) (k : ℤ) = 0 ↔ IsShiftSolution 1 1 m k := by
   sorry
@@ -409,8 +409,8 @@ theorem pell_binom_not_col2_to_col6_le_14 {i r : ℕ} (hi2 : 2 ≤ i) (hi14 : i 
     Nat.choose (pellM i + pellK i) (pellK i) ≠ Nat.choose x r := by
   sorry
 
-/-- Extended carry-first Lucas exclusions for all `27` pairs in `15 ≤ i ≤ 75`, `2 ≤ r ≤ 6`
-with witness prime `p ≤ 500` (`92` pure-kernel pairs total together with `2 ≤ i ≤ 14`). -/
+/-- Extended carry-first Lucas exclusions for the `27` listed pairs in `15 ≤ i ≤ 75`, `2 ≤ r ≤ 6`,
+each with a recorded witness prime `p ≤ 500` (`92` pure-kernel pairs total together with `2 ≤ i ≤ 14`). -/
 theorem pell_binom_not_col2_to_col6_ext_le_500 {i r : ℕ}
     (hmem : (i, r) ∈ [ (16, 2), (16, 4), (16, 5), (17, 3), (17, 4), (17, 5), (17, 6),
       (19, 3), (19, 6), (20, 2), (20, 3), (20, 4), (20, 6),

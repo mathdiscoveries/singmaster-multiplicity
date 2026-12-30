@@ -57,9 +57,9 @@ sources:
       - "C. A. Tovey"
     type: paper
     location: "The Fibonacci Quarterly 23 (1985), no. 4, 356-358"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Classical analysis and Fibonacci-Pell parametrization of the (1, 1) collision equation C(n, k) = C(n - 1, k + 1). In Lean 4, this package proves the exact Pell hyperbola characterization (shift_1_1_iff_pell), constructs the infinite Fibonacci-Pell solution family (pell_isShiftSolution_1_1, shift_1_1_infinite), and establishes multiplicity at least 6 along it (six_le_binomMult_pell, infinitely_many_binomMult_ge_six); an exhaustive proof that every admissible (1, 1) solution belongs to that Fibonacci family is not formalized in Lean."
+    note: "Constructs the infinite Fibonacci-Pell family of solutions of the (1, 1) collision equation C(n, k) = C(n - 1, k + 1) and shows that it contains every solution. In Lean 4, pell_isShiftSolution_1_1 and shift_1_1_infinite independently prove that every member (pellM j, pellK j) with j >= 1 is a solution and that there are infinitely many solutions; shift_1_1_iff_pell gives the exact Pell hyperbola characterization, and six_le_binomMult_pell and infinitely_many_binomMult_ge_six give multiplicity at least 6 along the family. Tovey's exhaustive statement, that every admissible (1, 1) solution belongs to that Fibonacci family, is not formalized in Lean."
   - title: "Repeated binomial coefficients and high-degree curves"
     authors:
       - "H. Jenkins"
@@ -72,43 +72,53 @@ sources:
   - title: "Über einige Anwendungen diophantischer Approximationen"
     authors:
       - "C. L. Siegel"
+    id: "https://doi.org/10.1007/978-88-7642-520-2_2"
     type: paper
-    location: "Abh. Preuss. Akad. Wiss. Phys.-Math. Kl. 1929, no. 1, 1-70"
-    relationship: background
+    location: "Abh. Preuss. Akad. Wiss. Phys.-Math. Kl. 1929, no. 1, 1-70 (reprinted in On Some Applications of Diophantine Approximations, 2014, 81-138, doi:10.1007/978-88-7642-520-2_2)"
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source for the integral-point theorem used outside Lean in Corollary 11. Finiteness of integral points on affine geometrically irreducible curves with at least three places at infinity (Sec. 1, Sec. 2 / Barrier B1)."
+    note: "The companion paper's proof of Corollary 11 (finiteness of the positive integral points of C_{d,e} for distinct positive integers d and e) uses Siegel's theorem on integral points, as quoted in Levin, Section 2: an affine curve over a number field with more than two points at infinity has only finitely many S-integral points. The 1929 original was not read. Lean states and proves neither Siegel's theorem nor Corollary 11 (Barrier B1)."
+  - title: "Generalizations of Siegel's and Picard's theorems"
+    authors:
+      - "Aaron Levin"
+    id: "https://arxiv.org/abs/math/0503699"
+    type: paper
+    location: "Annals of Mathematics 170 (2009), no. 2, 609-655 (doi:10.4007/annals.2009.170.609; arXiv:math/0503699)"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Theorem 2.1A, read in arXiv:math/0503699v1 (published version: doi:10.4007/annals.2009.170.609), states the form of Siegel's theorem that the companion paper's proof of Corollary 11 uses: an affine curve over a number field with more than two points at infinity has only finitely many S-integral points. Lean states and proves neither that theorem nor Corollary 11 (Barrier B1)."
   - title: "Solution of a problem on figurate numbers"
     authors:
       - "E. T. Avanesov"
     type: paper
     location: "Acta Arithmetica 12 (1966/67), 409-420"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Classical complete determination of all solutions with positive common value and positive integer arguments to C(x, 2) = C(y, 3) (common values 1, 10, 120, 1540, 7140). Combined with elementary column-4 checks, Avanesov's result already implies the global absence of left-half (2, 3, 4) binomial triples without any 10^100 cutoff; the present Lean 4 formalization instead proves the elementary finite-range Z[sqrt(3)] descent up to 10^100 (col2_eq_col4_unique_le_10_pow_100, no_col234_triple_up_to_10_pow_100) self-contained inside the kernel."
+    note: "Complete determination of all solutions with positive common value and positive integer arguments to C(x, 2) = C(y, 3) (common values 1, 10, 120, 1540, 7140). Combined with elementary column-4 checks, it already implies the global absence of left-half (2, 3, 4) binomial triples without any 10^100 cutoff. The part of that consequence with t <= 10^100 is independently proved in Lean 4 in no_col234_triple_up_to_10_pow_100 by another argument: an elementary Z[sqrt(3)] descent for C(x, 2) = C(z, 4) (col2_eq_col4_unique_le_10_pow_100) leaves only t = 210, which is not in column 3. Avanesov's solution of C(x, 2) = C(y, 3) itself is not formalized."
   - title: "A note on the Diophantine equation (x choose 4) = (y choose 2)"
     authors:
       - "Á. Pintér"
     type: paper
     location: "Publicationes Mathematicae Debrecen 47 (1995), no. 3-4, 411-415"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Classical complete global solution of C(x, 2) = C(z, 4) via elliptic curves and linear forms in elliptic logarithms (proving (x, z, t) = (21, 10, 210) is the unique left-half solution with x >= 4, z >= 8 without any 10^100 bound). Cited to distinguish the stronger classical global result from the self-contained elementary finite-range Z[sqrt(3)] descent up to 10^100 (col2_eq_col4_unique_le_10_pow_100)."
+    note: "Complete global solution of C(x, 2) = C(z, 4) by a reduction to quartic Thue equations, solved by computer with Baker-Davenport reduction; (x, z, t) = (21, 10, 210) is the unique left-half solution with x >= 4, z >= 8, without any 10^100 bound. The part with t <= 10^100 is independently proved in Lean 4 in col2_eq_col4_unique_le_10_pow_100 by another argument, an elementary Z[sqrt(3)] Pell descent with a kernel square test. The global theorem is not formalized."
   - title: "A binomial Diophantine equation"
     authors:
       - "B. M. M. de Weger"
     type: paper
     location: "The Quarterly Journal of Mathematics (Oxford) 47 (1996), 221-231"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Classical complete global solution of C(x, 2) = C(z, 4) showing (x, z, t) = (21, 10, 210) is the unique non-trivial positive-integer solution with z >= 8 (without any 10^100 bound). Cited to distinguish the established global mathematical theorem from the self-contained elementary finite-range Lean 4 verification up to 10^100 (col2_eq_col4_unique_le_10_pow_100, no_col234_triple_up_to_10_pow_100)."
+    note: "Complete global solution of C(x, 2) = C(z, 4) showing (x, z, t) = (21, 10, 210) is the unique non-trivial positive-integer solution with z >= 8 (without any 10^100 bound). The part with t <= 10^100 is independently proved in Lean 4 in col2_eq_col4_unique_le_10_pow_100 by another argument, an elementary Z[sqrt(3)] Pell descent with a kernel square test; no_col234_triple_up_to_10_pow_100 follows from it. The global theorem is not formalized."
   - title: "Equal binomial coefficients: some elementary considerations"
     authors:
       - "B. M. M. de Weger"
     type: paper
     location: "Journal of Number Theory 63 (1997), no. 2, 373-386"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Classical elementary analysis and computational search for equal binomial coefficients and Singmaster multiplicity benchmarks."
+    note: "Elementary analysis of equal binomial coefficients with a computer search that, as Blokhuis, Brouwer and de Weger (2017) record, covered all common values up to 10^30. Its consequence that 3003 is the only t with 2 <= t <= 10^6 and N(t) >= 7 is independently proved in Lean 4 in binomMult_le_six_of_le_million and unique_mult_ge_seven_le_million. On the full range 2 <= t <= 10^30, binomMult_le_six_to_10_pow_30 and unique_mult_ge_seven_to_10_pow_30 prove it only under the hypothesis HighColCensus10Pow30."
   - title: "Improved bounds on the number of ways of expressing t as a binomial coefficient"
     authors:
       - "D. M. Kane"
@@ -225,9 +235,9 @@ sources:
     id: "https://github.com/bigjokker/singmaster-n6"
     type: other
     location: "GitHub repositories bigjokker/singmaster-n6 and bigjokker/singmaster-intersect (2026-09-01)"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Earlier member-specific modular kill computations proving N(C(n_i, k_i)) = 6 individually for Fibonacci-Pell binomial values (n_i = m_i + k_i = F_{2i+2} F_{2i+3}, k_i = F_{2i} F_{2i+3}) at i = 2..9 and columns k <= 20 at i = 10, overlapping the historical 45-pair library declaration pell_binom_not_col2_to_col6_le_10 (retained in Verify.lean and superseded in comparator.json by pell_binom_not_col2_to_col6_le_14 and pell_binom_not_col2_to_col6_ext_le_500); distinguished from this package's general arbitrary-digit pure-kernel Lucas verifier (lucas_witness_excludes_column_D), Frobenius/Bezout soundness, 92 kernel-certified pairs through i = 27, and the companion paper's separate extended carry-first table through i = 75."
+    note: "Earlier member-specific modular kill computations proving N(C(n_i, k_i)) = 6 individually for Fibonacci-Pell binomial values (n_i = m_i + k_i = F_{2i+2} F_{2i+3}, k_i = F_{2i} F_{2i+3}) at i = 2..9, and excluding columns 2 <= k <= 20 at i = 10. The part with columns 2 <= r <= 6 and 2 <= i <= 10 (45 pairs) is independently proved in Lean 4 in the compared theorem pell_binom_not_col2_to_col6_le_14, which covers 2 <= i <= 14, and in the library theorem pell_binom_not_col2_to_col6_le_10, both by this package's general pure-kernel Lucas verifier (lucas_witness_excludes_column_D); no code is imported. The equalities N(C(n_i, k_i)) = 6 are not formalized."
   - title: "Binomial collisions and near collisions"
     authors:
       - "A. Blokhuis"
@@ -236,9 +246,9 @@ sources:
     id: "https://arxiv.org/abs/1707.06893"
     type: paper
     location: "Integers 17 (2017), #A64 (arXiv:1707.06893)"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Published computational verification of binomial collisions up to 10^60 (establishing that 3003 is the only integer below 10^60 with binomial multiplicity exceeding 6, substantially exceeding both the unconditional 10^6 range and the conditional 10^30 range of this package). Cited to distinguish the self-contained Lean 4 verification (binomMult_le_six_of_le_million, binomMult_le_six_to_10_pow_30) from the previously established larger-range computational benchmark."
+    note: "Published computational verification of binomial collisions up to 10^60, establishing that 3003 is the only integer t with 2 <= t <= 10^60 and binomial multiplicity exceeding 6. The part with 2 <= t <= 10^6 is independently proved in Lean 4 in binomMult_le_six_of_le_million and unique_mult_ge_seven_le_million. The part with 2 <= t <= 10^30 is proved in binomMult_le_six_to_10_pow_30 and unique_mult_ge_seven_to_10_pow_30 only under the hypothesis HighColCensus10Pow30. The range up to 10^60 is not formalized."
 
 related_formalizations:
   - id: "https://github.com/CuteSurtr/singmaster-lean"
@@ -264,7 +274,7 @@ related_formalizations:
     note: "Companion earlier modular kill repository covering columns k <= 20 at Fibonacci-Pell index i = 10 alongside bigjokker/singmaster-n6 (overlapping the i = 10 sub-range in pell_binom_not_col2_to_col6_le_14; no code imported; distinct from this package's general kernel-verified arbitrary-digit Lucas verifier)."
 
 status:
-  scope: "Lean 4 + Mathlib formalization comparing 60 theorems in Solution.lean against Challenge.lean (Solution.lean and the audited library, including the 343 public theorems and lemmas explicitly listed in Verify.lean, contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean holds the 60 intentional Palomar Comparator sorry placeholders). Covers all elementary fixed-shift, polynomial-parametrization impossibility, diagonal Runge, affine smoothness and geometric irreducibility over C[X][Y], Frobenius/Bezout soundness, 92-pair pure-kernel Lucas exclusions (all p <= 500), growth-barrier, descent, and multiplicity-cap results; two 10^30 cap theorems parameterize the atomic external k >= 5 box census HighColCensus10Pow30."
+  scope: "Lean 4 + Mathlib formalization comparing 60 theorems in Solution.lean against Challenge.lean (Solution.lean and the audited library, including the 343 public theorems and lemmas explicitly listed in Verify.lean, contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean holds the 60 intentional Palomar Comparator sorry placeholders). Covers all elementary fixed-shift, polynomial-parametrization impossibility, diagonal Runge, affine smoothness and geometric irreducibility over C[X][Y], Frobenius/Bezout soundness, 92-pair pure-kernel Lucas exclusions (each with a recorded witness prime p <= 500), growth-barrier, descent, and multiplicity-cap results; two 10^30 cap theorems parameterize the atomic external k >= 5 box census HighColCensus10Pow30."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -283,7 +293,7 @@ automation:
   spend_usd: "not tracked"
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: "Fifty-eight of 60 compared theorems are proved unconditionally in the Lean kernel; binomMult_le_six_to_10_pow_30 and unique_mult_ge_seven_to_10_pow_30 take the atomic external compute-scale predicate HighColCensus10Pow30 (companion materials report an external 3,014,786-pair zero-float Python census not included in or independently verifiable from this standalone package), while unconditional N(t) <= 6 is proved in-kernel on [2, 10^6] \\ {3003} (N(3003) = 8). On the 10^100 (2, 4) uniqueness theorem, Z[sqrt(3)] Pell descent parametrizes the candidate solutions, monotonicity reduces the range to Pell indices 0-88, and checkPell24Le88_true (exact kernel decide square test over 0-88) establishes uniqueness, with (2, 3, 4) triple exclusion following as a consequence. General arbitrary-digit Lucas verifier soundness, Frobenius/Bezout root-exclusion soundness, and all 92 Lucas exclusions with p <= 500 (all 65 pairs for 2 <= i <= 14 plus 27 extension pairs through i = 27) are proved unconditionally in-kernel (earlier member-specific modular computations by bigjokker/singmaster-n6 and singmaster-intersect covered i = 2..9 and k <= 20 at i = 10; companion materials report the remaining 278 large-prime p > 500 witnesses through i = 75 externally), geometric irreducibility of X_{k,2} (k >= 3) and X_{k,3} (k >= 4) over C[X][Y] is proved in-kernel, and Siegel 1929 off-diagonal positive-shift integral finiteness (d, e >= 1, d != e) plus smooth projective normalization and Riemann-Hurwitz geometric genus remain outside Mathlib (see BARRIERS.md)."
+  divergences: "Fifty-eight of 60 compared theorems are proved unconditionally in the Lean kernel; binomMult_le_six_to_10_pow_30 and unique_mult_ge_seven_to_10_pow_30 take the atomic external compute-scale predicate HighColCensus10Pow30 (companion materials report an external 3,014,786-pair zero-float Python census not included in or independently verifiable from this standalone package), while unconditional N(t) <= 6 is proved in-kernel on [2, 10^6] \\ {3003} (N(3003) = 8). On the 10^100 (2, 4) uniqueness theorem, Z[sqrt(3)] Pell descent parametrizes the candidate solutions, monotonicity reduces the range to Pell indices 0-88, and checkPell24Le88_true (exact kernel decide square test over 0-88) establishes uniqueness, with (2, 3, 4) triple exclusion following as a consequence. General arbitrary-digit Lucas verifier soundness, Frobenius/Bezout root-exclusion soundness, and the 92 Lucas exclusions with recorded witness primes p <= 500 (all 65 pairs for 2 <= i <= 14 plus 27 extension pairs through i = 27) are proved unconditionally in-kernel (earlier member-specific modular computations by bigjokker/singmaster-n6 and singmaster-intersect covered i = 2..9 and k <= 20 at i = 10; companion materials report the remaining 278 large-prime p > 500 witnesses through i = 75 externally), geometric irreducibility of X_{k,2} (k >= 3) and X_{k,3} (k >= 4) over C[X][Y] is proved in-kernel, and Siegel 1929 off-diagonal positive-shift integral finiteness (d, e >= 1, d != e) plus smooth projective normalization and Riemann-Hurwitz geometric genus remain outside Mathlib (see BARRIERS.md)."
 
 review:
   status: agent-reviewed
@@ -349,11 +359,11 @@ alignment:
     - name: "diagonal_runge_finite_all_g"
       informal: "Theorem 13 (finiteness): unconditional Siegel-free finiteness of IsShiftSolution g g for every g >= 2."
     - name: "diagonal_shift_infinite_iff_eq_one"
-      informal: "Theorem 14 (diagonal dichotomy): diagonal shift (g, g) (g >= 1) has infinitely many integer solutions iff g = 1."
+      informal: "Theorem 14 (diagonal dichotomy): for g >= 1, the diagonal shift (g, g) has infinitely many positive-integer solutions (m, k) with m >= 2g iff g = 1."
     - name: "unique_quadratic_slope_infinite_shift_root"
       informal: "Theorem 14: (1, 1) is the unique positive shift (d, e) with d >= 1, e >= 1 and quadratic asymptotic slope ([Q(theta_{d,e}) : Q] <= 2) admitting infinitely many solutions."
     - name: "diagonal_shift_empty_2_to_10"
-      informal: "Theorem 15: complete emptiness (0 integer solutions) on diagonal shifts 2 <= g <= 10."
+      informal: "Theorem 15: complete emptiness on diagonal shifts 2 <= g <= 10: no positive-integer solution (m, k) with m >= 2g."
     - name: "diagonal_col_empty_of_degree_jump"
       informal: "Proposition 16: degree-jump exclusion showing no diagonal (g, g) solution in column k >= 1 whenever g >= (k + 1) * 2^k - k."
     - name: "diagonal_col1_empty_all_g"
@@ -385,7 +395,7 @@ alignment:
     - name: "pell_binom_not_col2_to_col6_le_14"
       informal: "Theorem 24: carry-first Lucas exclusions ruling out C(pellM i + pellK i, pellK i) = C(x, r) for all 65 pairs with 2 <= i <= 14 and 2 <= r <= 6."
     - name: "pell_binom_not_col2_to_col6_ext_le_500"
-      informal: "Corollary 25 (extension): carry-first Lucas exclusions ruling out C(pellM i + pellK i, pellK i) = C(x, r) for all 27 extension pairs in 15 <= i <= 75, 2 <= r <= 6 with witness prime p <= 500."
+      informal: "Corollary 25 (extension): carry-first Lucas exclusions ruling out C(pellM i + pellK i, pellK i) = C(x, r) for the 27 listed extension pairs in 15 <= i <= 75, 2 <= r <= 6, each with a recorded witness prime p <= 500."
     - name: "col2_iff_sq"
       informal: "Exact integer square test C(n, 2) = t <-> (2n - 1)^2 = 8t + 1 (n >= 2)."
     - name: "col3_iff_falling"

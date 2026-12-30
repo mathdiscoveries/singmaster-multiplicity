@@ -22,7 +22,7 @@ degree-jump exclusions:
      `W 1 m k = 0 ↔ IsShiftSolution 1 1 m k` for all `1 ≤ k`, `2 ≤ m`;
    - Exact four-value mod-`12` fractional spectrum:
      `12 * wLo g ≤ -(g - 1) * (25 * g + 1)` and `-(g - 1) * (25 * g + 1) + 3 ≤ 12 * wHi g`,
-     proving `wHi g - limitLg g ≥ 1 / 4` across **every** integer `g`.
+     proving `wHi g - limitLg g ≥ 1 / 4` for **every** natural number `g`.
 2. **Universal Shift-Ratio Monotonicity (`shiftRatio_strictMono` & Bracket Lemma):**
    - For all `d, e ≥ 1` and real `k > 0`, `m ↦ R_{d,e,k}(m)` is strictly increasing on
      `[d + e - 1, ∞)`, yielding sign
@@ -891,8 +891,8 @@ lemma E_le_one_of_gt_g3 {g M : ℝ} (hg : 2 ≤ g) (hM : g ^ 3 < M) :
   have hnum : g * (4 * g ^ 2 - 1) = 4 * g ^ 3 - g := by ring
   linarith
 
-/-- When `WReal g m₀ k < w`, we have `m₀ < rungeUpperRoot g w k` provided
-`4 * m₀ ≥ 2 * k + 5 * g - 1` or directly from `WReal g (k + 2g) k < w`. -/
+/-- For `g ≥ 2`, `k ≥ 5 * g ^ 3` and `w ≥ -(g - 1) * (25 * g + 1) / 12`, the upper root satisfies
+`k + 2 * g < rungeUpperRoot g w k`, and the discriminant under its square root is positive. -/
 lemma gt_k_add_two_g_of_rungeUpperRoot {g : ℕ} (hg : 2 ≤ g) {w k : ℝ}
     (hk : 5 * (g : ℝ) ^ 3 ≤ k) (hw : -((g : ℝ) - 1) * (25 * (g : ℝ) + 1) / 12 ≤ w) :
     k + 2 * (g : ℝ) < rungeUpperRoot g w k ∧
@@ -2008,7 +2008,7 @@ lemma surdNeg_of_surdNegBool {c a d : ℤ} (hd : 0 < (d : ℝ))
   push_cast at hp
   linarith
 
-/-- Boundary polynomial `W_g(2g - 1, k) - w_lo = -2k^2 - 4gk + (2g - 1)*(1 - g) - w_lo`. -/
+/-- Boundary polynomial `W_g(2g - 1, k) - w_lo = -2k^2 - 4gk - (2g - 1)*(g + 1) - w_lo`. -/
 def boundaryQPoly (g : ℕ) (w : ℤ) : List ℤ :=
   [2 * (2 * (g : ℤ) - 1) ^ 2 - (5 * (g : ℤ) - 1) * (2 * (g : ℤ) - 1) - w,
     -2 * (2 * (g : ℤ) - 1) - 2, -2]

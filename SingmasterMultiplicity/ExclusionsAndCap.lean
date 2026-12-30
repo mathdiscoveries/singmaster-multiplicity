@@ -48,7 +48,7 @@ Formalizes affine smoothness of `X_{k,2}` and `X_{k,3}`, carry-first Lucas exclu
    - `binomMult t ≤ 2 + 2 * (leftInteriorCols t).card`, forcing `≥ 3` distinct left-half columns
      `2 ≤ k₁ < k₂ < k₃` whenever `7 ≤ binomMult t`;
    - Exact algebraic characterizations of columns `k = 2`, `k = 3`, `k = 4`, and
-     `10 ^ 30 < Nat.choose 104 52` (`5 ≤ k ≤ 51` for `t ≤ 10 ^ 30`);
+     `10 ^ 30 < Nat.choose 104 52`, so among left-half pairs with `5 ≤ k` and `Nat.choose n k ≤ 10 ^ 30` we have `k ≤ 51`;
    - Complete integer Pell descent proving `(u_m, s_m)` exhausts the positive-integer solutions of
      `u^2 - 3*s^2 = -2`, combined with monotonicity reducing `t ≤ 10 ^ 100` to Pell indices
      `0 ≤ j ≤ 88` and the kernel `decide` square check `checkPell24Le88_true` over indices `0–88`,
@@ -1172,7 +1172,7 @@ set_option maxRecDepth 200000 in
 theorem checkPellKillsExtLe500B_true : checkPellKillsExtLe500B = true := by
   decide
 
-/-- **Extended Carry-First Lucas Exclusions (`15 ≤ i ≤ 75`, all `27` pairs with witness prime `p ≤ 500`):**
+/-- **Extended Carry-First Lucas Exclusions (`27` listed pairs in `15 ≤ i ≤ 75`, recorded witness primes `p ≤ 500`):**
 Together with `pell_binom_not_col2_to_col6_le_14` (`65` pairs), certifies `92` pairs in
 pure-kernel Lean 4 (`0 sorry`, `0 native_decide`), reaching `23`-digit row index `N_{27}`. -/
 theorem pell_binom_not_col2_to_col6_ext_le_500 {i r : ℕ}
@@ -1761,7 +1761,7 @@ theorem col2_eq_col4_unique_le_10_pow_100 {x z t : ℕ} (hx : 4 ≤ x) (hz : 8 �
   have ht210 : Nat.choose 21 2 = 210 := by decide
   exact ⟨rfl, rfl, hc2.symm.trans ht210⟩
 
-/-- Specialization of `col2_eq_col4_unique_le_10_pow_30` to `t ≤ 10 ^ 30`. -/
+/-- Specialization of `col2_eq_col4_unique_le_10_pow_100` to `t ≤ 10 ^ 30`. -/
 theorem col2_eq_col4_unique_le_10_pow_30 {x z t : ℕ} (hx : 4 ≤ x) (hz : 8 ≤ z)
     (hc2 : Nat.choose x 2 = t) (hc4 : Nat.choose z 4 = t) (ht : t ≤ 10 ^ 30) :
     x = 21 ∧ z = 10 ∧ t = 210 :=
@@ -1788,7 +1788,7 @@ theorem no_col234_triple_le_10_pow_100 {x y z t : ℕ} (hx : 4 ≤ x) (hy : 6 �
 
 /-! ## 5. Prong 2: Zero-Float `N(t) ≤ 6` Soundness Theorem & Unconditional `t ≤ 10^6` Proof -/
 
-/-- Exact integer square-root test for `k = 2` (`∃ x ≥ 4, Nat.choose x 2 = t`). -/
+/-- For `t ≤ 10 ^ 30`, exact integer square-root test for `k = 2` (`∃ x ≥ 4, Nat.choose x 2 = t`). -/
 def hasCol2Bool (t : ℕ) : Bool :=
   let sr := isqrtAux (8 * t + 1) 54 0
   decide (sr * sr = 8 * t + 1 ∧ 7 ≤ sr)
@@ -1807,8 +1807,8 @@ lemma hasCol2Bool_true_of_choose {x t : ℕ} (hx : 4 ≤ x) (h : Nat.choose x 2 
   rw [hsr, decide_eq_true_eq]
   exact ⟨by rw [← sq, hsq], by omega⟩
 
-/-- Exact integer test for `k = 3` (`∃ y ≥ 6, Nat.choose y 3 = t`) via binary search
-for `y` satisfying `y * (y - 1) * (y - 2) = 6 * t`. -/
+/-- Binary-search helper for the column-3 test. For `t ≤ 10 ^ 30`, the call with target `6 * t`, fuel 36
+and lower endpoint 6 lets `hasCol3Bool` test `∃ y ≥ 6, Nat.choose y 3 = t` exactly. -/
 def findCol3RowAux (target : ℕ) : ℕ → ℕ → ℕ
   | 0, lo => lo
   | fuel + 1, lo =>
@@ -1899,7 +1899,7 @@ lemma hasCol3Bool_true_of_choose {y t : ℕ} (hy : 6 ≤ y) (h : Nat.choose y 3 
   rw [hy_eq, decide_eq_true_eq]
   exact ⟨hy, hfall⟩
 
-/-- Exact integer double-square test for `k = 4` (`∃ z ≥ 8, Nat.choose z 4 = t`). -/
+/-- For `t ≤ 10 ^ 30`, exact integer double-square test for `k = 4` (`∃ z ≥ 8, Nat.choose z 4 = t`). -/
 def hasCol4Bool (t : ℕ) : Bool :=
   let u := isqrtAux (24 * t + 1) 54 0
   let w := isqrtAux (4 * u + 5) 30 0
@@ -1928,7 +1928,7 @@ lemma hasCol4Bool_true_of_choose {z t : ℕ} (hz : 8 ≤ z) (h : Nat.choose z 4 
   exact ⟨by rw [← sq, hu1], by rw [← sq, hu2], by omega, by omega⟩
 
 /-- Transparent finite certificate predicate for the `k ≥ 5` left-half box up to `T`:
-1. `T < C(2*(Kmax + 1), Kmax + 1)` (`5 ≤ k ≤ Kmax` for all `k ≥ 5`);
+1. `T < C(2*(Kmax + 1), Kmax + 1)` (hence `k ≤ Kmax` whenever `k ≥ 5`, `2*k ≤ n` and `C(n,k) ≤ T`);
 2. For each `5 ≤ k ≤ Kmax`, `2 * k ≤ rowCap k` and `T < C(rowCap k + 1, k)`;
 3. Every pair `(n, k)` in that finite box (`5 ≤ k ≤ Kmax`, `2k ≤ n ≤ rowCap k`) with
    `c := C(n, k) ≤ T` and `c ≠ 3003` hits at most `2` left-half columns in `{2, 3, 4} ∪ [5, Kmax]`. -/
